@@ -1,0 +1,127 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             |.text|, CODE, READONLY
+    2 00000000         
+    3 00000000         morse_map
+    4 00000000 3F 3F 45 
+              54 49 41 
+              4E 4D            DCB              '?', '?', 'E', 'T', 'I', 'A', '
+N', 'M'
+    5 00000008 53 55 52 
+              57 44 4B 
+              47 4F            DCB              'S', 'U', 'R', 'W', 'D', 'K', '
+G', 'O'
+    6 00000010 48 56 46 
+              3F 4C 3F 
+              50 4A            DCB              'H', 'V', 'F', '?', 'L', '?', '
+P', 'J'
+    7 00000018 42 58 43 
+              59 5A 51 
+              3F 3F            DCB              'B', 'X', 'C', 'Y', 'Z', 'Q', '
+?', '?'
+    8 00000020 35 34 3F 
+              33 3F 3F 
+              3F 32            DCB              '5', '4', '?', '3', '?', '?', '
+?', '2'
+    9 00000028 3F 3F 3F 
+              3F 3F 3F 
+              3F 31            DCB              '?', '?', '?', '?', '?', '?', '
+?', '1'
+   10 00000030 36 3F 3F 
+              3F 3F 3F 
+              3F 3F            DCB              '6', '?', '?', '?', '?', '?', '
+?', '?'
+   11 00000038 37 3F 3F 
+              3F 38 3F 
+              39 30            DCB              '7', '?', '?', '?', '8', '?', '
+9', '0'
+   12 00000040         
+   13 00000040                 ALIGN
+   14 00000040         
+   15 00000040         ; An ARM assembly subroutine that receives the binary re
+                       presentation of the Morse code sequence and its length.
+   16 00000040         ; char morse_decode(uint8_t code, uint8_t length);
+   17 00000040         ; code: binary representation of the Morse sequence.
+   18 00000040         ; length: number of symbols in the sequence.
+   19 00000040         ; Return value: the corresponding ASCII character, or '?
+                       ' for an invalid sequence.
+   20 00000040         morse_decode
+                               PROC
+   21 00000040                 EXPORT           morse_decode
+   22 00000040 E92D 4DF0       STMDB            sp!, {r4-r8, r10-r11, lr}
+   23 00000044         
+   24 00000044 F04F 033F       MOV              R3, #'?'
+   25 00000048 2905            CMP              R1, #5
+   26 0000004A D207            BHS              morse_decode_end
+   27 0000004C         
+   28 0000004C F04F 0201       MOV              R2, #1
+   29 00000050 FA02 F201       LSL              R2, R2, R1
+   30 00000054 4410            ADD              R0, R0, R2
+   31 00000056         
+   32 00000056 4903            LDR              R1, =morse_map
+
+
+
+ARM Macro Assembler    Page 2 
+
+
+   33 00000058 4401            ADD              R1, R1, R0
+   34 0000005A 780B            LDRB             R3, [R1]
+   35 0000005C         
+   36 0000005C         morse_decode_end
+   37 0000005C 4618            MOV              R0, R3
+   38 0000005E E8BD 8DF0       LDMIA            sp!, {r4-r8, r10-r11, pc}
+   39 00000062                 ENDP
+                       
+              00 00 00000000 
+Command Line: --debug --xref --diag_suppress=9931,A1950W --cpu=Cortex-M3 --depe
+nd=.\objects\sample_asm.d -o.\objects\sample_asm.o -I.\Source\button_EXINT -I.\
+Source\CMSIS_core -I.\Source\joystick -I.\Source\led -I.\Source\RIT -I.\Source\
+timer -I.\Source -IC:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.
+2\Device\Include --predefine="__EVAL SETA 1" --predefine="__UVISION_VERSION SET
+A 543" --predefine="LPC175x_6x SETA 1" --list=.\listings\sample_asm.lst sample_
+asm.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 1 in file sample_asm.s
+   Uses
+      None
+Comment: .text unused
+morse_decode 00000040
+
+Symbol: morse_decode
+   Definitions
+      At line 20 in file sample_asm.s
+   Uses
+      At line 21 in file sample_asm.s
+Comment: morse_decode used once
+morse_decode_end 0000005C
+
+Symbol: morse_decode_end
+   Definitions
+      At line 36 in file sample_asm.s
+   Uses
+      At line 26 in file sample_asm.s
+Comment: morse_decode_end used once
+morse_map 00000000
+
+Symbol: morse_map
+   Definitions
+      At line 3 in file sample_asm.s
+   Uses
+      At line 32 in file sample_asm.s
+Comment: morse_map used once
+4 symbols
+339 symbols in table

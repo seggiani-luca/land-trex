@@ -1,0 +1,95 @@
+#ifndef LCD_H
+#define LCD_H
+
+#include "LPC17xx.h"
+#include <stdarg.h>
+
+// LCD interface pins
+#define PIN_EN  (1 << 19)
+#define PIN_LE  (1 << 20)
+#define PIN_DIR (1 << 21)
+#define PIN_CS  (1 << 22)
+#define PIN_RS  (1 << 23)
+#define PIN_WR  (1 << 24)
+#define PIN_RD  (1 << 25)
+
+// LCD interface controls
+#define LCD_EN(x)  ((x) ? (LPC_GPIO0->FIOSET = PIN_EN)  : (LPC_GPIO0->FIOCLR = PIN_EN))
+#define LCD_LE(x)  ((x) ? (LPC_GPIO0->FIOSET = PIN_LE)  : (LPC_GPIO0->FIOCLR = PIN_LE))
+#define LCD_DIR(x) ((x) ? (LPC_GPIO0->FIOSET = PIN_DIR) : (LPC_GPIO0->FIOCLR = PIN_DIR))
+#define LCD_CS(x)  ((x) ? (LPC_GPIO0->FIOSET = PIN_CS)  : (LPC_GPIO0->FIOCLR = PIN_CS))
+#define LCD_RS(x)  ((x) ? (LPC_GPIO0->FIOSET = PIN_RS)  : (LPC_GPIO0->FIOCLR = PIN_RS))
+#define LCD_WR(x)  ((x) ? (LPC_GPIO0->FIOSET = PIN_WR)  : (LPC_GPIO0->FIOCLR = PIN_WR))
+#define LCD_RD(x)  ((x) ? (LPC_GPIO0->FIOSET = PIN_RD)  : (LPC_GPIO0->FIOCLR = PIN_RD))
+
+// Display orientation
+#define DISP_ORIENTATION 0
+
+// Display resolution
+#if (DISP_ORIENTATION == 90) || (DISP_ORIENTATION == 270)
+
+#define MAX_X 320
+#define MAX_Y 240
+
+#elif (DISP_ORIENTATION == 0) || (DISP_ORIENTATION == 180)
+
+#define MAX_X 240
+#define MAX_Y 320
+
+#endif
+
+// A color is but an a uint16_t in RGB565 format
+typedef uint16_t color;
+
+// LCD colors (RGB565)
+#define COLOR_WHITE       0xFFFF
+#define COLOR_BLACK       0x0000
+#define COLOR_GRAY        0x8410
+#define COLOR_LIGHT_GRAY  0xC618
+#define COLOR_DARK_GRAY   0x4208
+
+#define COLOR_RED         0xF800
+#define COLOR_GREEN       0x07E0
+#define COLOR_BLUE        0x001F
+
+#define COLOR_ORANGE      0xFD20
+#define COLOR_YELLOW      0xFFE0
+#define COLOR_LIME        0x87E0
+
+#define COLOR_CYAN        0x07FF
+#define COLOR_SKY_BLUE    0x867D
+#define COLOR_NAVY        0x000F
+
+#define COLOR_MAGENTA     0xF81F
+#define COLOR_PURPLE      0x801F
+#define COLOR_PINK        0xF97F
+
+#define COLOR_BROWN       0xA145
+#define COLOR_DARK_GREEN  0x03E0
+#define COLOR_TEAL        0x0410
+
+// Initializes the LCD
+void LcdInit(void);
+
+// Clears the LCD
+void LcdClear(color col);
+
+// Gets LCD point
+color LcdGetPoint(uint16_t x, uint16_t y);
+
+// Sets LCD point
+void LcdSetPoint(uint16_t x, uint16_t y, color col);
+
+// Puts a char on the LCD
+void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg);
+
+// Puts a number on the LCD
+uint16_t LcdPutNum(uint16_t x, uint16_t y, int num, color fg, color bg);
+
+// Puts a string on the LCD
+uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg);
+
+// Minimal printf() on the LCD
+void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...);
+
+#endif

@@ -1,0 +1,359 @@
+#include "lcd.h"
+#include "ascii.h"
+
+// Mask for LCD data
+#define LCD_DATA_MASK 0xFF
+
+// Configure LCD control pins
+static void LcdConfig(void) {
+    LPC_PINCON->PINSEL1 &= ~0x03FFF000;
+	LPC_GPIO0->FIODIR |= 0x03F80000;
+	LPC_GPIO0->FIOSET = 0x03F80000;
+}
+
+// Send data to LCD
+static void LcdSend(uint16_t data) {
+	LPC_GPIO2->FIODIR |= LCD_DATA_MASK;
+
+	LCD_DIR(1);
+	LCD_EN(0);
+    
+    LPC_GPIO2->FIOCLR = 0xFF;
+    LPC_GPIO2->FIOSET = data & 0xFF;
+
+	LCD_LE(1);
+    LCD_LE(0);
+    
+    LPC_GPIO2->FIOCLR = 0xFF;
+    LPC_GPIO2->FIOSET = (data >> 8) & 0xFF;
+}
+
+// Approximate delay in cycles
+static void WaitCycle(int count) {
+	while (count--);
+}
+
+// Read data from LCD
+static uint16_t LcdRead(void) {
+	uint16_t value;
+
+	LPC_GPIO2->FIODIR &= ~LCD_DATA_MASK;
+
+	LCD_DIR(0);
+	LCD_EN(0);
+	WaitCycle(30);
+
+	value = LPC_GPIO2->FIOPIN0;
+
+	LCD_EN(1);
+	WaitCycle(30);
+
+	value = (value << 8) | LPC_GPIO2->FIOPIN0;
+
+	LCD_DIR(1);
+
+	return value;
+}
+
+// Write register index
+static void LcdWriteIndex(uint16_t index) {
+	LCD_CS(0);
+	LCD_RS(0);
+	LCD_RD(1);
+
+	LcdSend(index);
+	WaitCycle(22);
+
+	LCD_WR(0);
+	WaitCycle(1);
+	LCD_WR(1);
+
+	LCD_CS(1);
+}
+
+// Write register data
+static void LcdWriteData(uint16_t data) {
+	LCD_CS(0);
+	LCD_RS(1);
+
+	LcdSend(data);
+
+	LCD_WR(0);
+	WaitCycle(1);
+	LCD_WR(1);
+
+	LCD_CS(1);
+}
+
+// Read register data
+static uint16_t LcdReadData(void) {
+	uint16_t value;
+
+	LCD_CS(0);
+	LCD_RS(1);
+	LCD_WR(1);
+	LCD_RD(0);
+
+	value = LcdRead();
+
+	LCD_RD(1);
+	LCD_CS(1);
+
+	return value;
+}
+
+// Write LCD register
+static void LcdWriteReg(uint16_t reg, uint16_t value) {
+	LcdWriteIndex(reg);
+	LcdWriteData(value);
+}
+
+// Read LCD register
+static uint16_t LcdReadReg(uint16_t reg) {
+	LcdWriteIndex(reg);
+	return LcdReadData();
+}
+
+// Set LCD cursor position
+static void LcdSetCursor(uint16_t x, uint16_t y) {
+	LcdWriteReg(0x0020, x);
+	LcdWriteReg(0x0021, y);
+}
+
+// Approximate delay in milliseconds
+static void WaitMs(uint16_t ms) {
+	uint16_t i;
+	uint16_t j;
+
+	for (i = 0; i < ms; i++) {
+		for (j = 0; j < 1141; j++);
+	}
+}
+
+void LcdInit(void) {
+	uint16_t deviceCode;
+
+	// Configure LCD control pins
+	LcdConfig();
+	WaitMs(100);
+
+	// Get device code
+	deviceCode = LcdReadReg(0x0000);
+	
+	// Ensure device code matches
+	if(deviceCode != 0x9325 && deviceCode != 0x9328) return;
+
+	// Setup LCD
+	LcdWriteReg(0x00E7, 0x0010);
+	LcdWriteReg(0x0000, 0x0001);
+	LcdWriteReg(0x0001, 0x0100);
+	LcdWriteReg(0x0002, 0x0700);
+	LcdWriteReg(0x0003, 0x1030);
+	LcdWriteReg(0x0004, 0x0000);
+	LcdWriteReg(0x0008, 0x0207);
+	LcdWriteReg(0x0009, 0x0000);
+	LcdWriteReg(0x000A, 0x0000);
+	LcdWriteReg(0x000C, 0x0001);
+	LcdWriteReg(0x000D, 0x0000);
+	LcdWriteReg(0x000F, 0x0000);
+
+	// Power-on sequence
+	LcdWriteReg(0x0010, 0x0000);
+	LcdWriteReg(0x0011, 0x0007);
+	LcdWriteReg(0x0012, 0x0000);
+	LcdWriteReg(0x0013, 0x0000);
+	WaitMs(50);
+
+	LcdWriteReg(0x0010, 0x1590);
+	LcdWriteReg(0x0011, 0x0227);
+	WaitMs(50);
+
+	LcdWriteReg(0x0012, 0x009C);
+	WaitMs(50);
+
+	LcdWriteReg(0x0013, 0x1900);
+	LcdWriteReg(0x0029, 0x0023);
+	LcdWriteReg(0x002B, 0x000E);
+	WaitMs(50);
+
+	LcdWriteReg(0x0020, 0x0000);
+	LcdWriteReg(0x0021, 0x0000);
+	WaitMs(50);
+
+	// Display configuration
+	LcdWriteReg(0x0030, 0x0007);
+	LcdWriteReg(0x0031, 0x0707);
+	LcdWriteReg(0x0032, 0x0006);
+	LcdWriteReg(0x0035, 0x0704);
+	LcdWriteReg(0x0036, 0x1F04);
+	LcdWriteReg(0x0037, 0x0004);
+	LcdWriteReg(0x0038, 0x0000);
+	LcdWriteReg(0x0039, 0x0706);
+	LcdWriteReg(0x003C, 0x0701);
+	LcdWriteReg(0x003D, 0x000F);
+	WaitMs(50);
+
+	// Display window
+	LcdWriteReg(0x0050, 0x0000);
+	LcdWriteReg(0x0051, 0x00EF);
+	LcdWriteReg(0x0052, 0x0000);
+	LcdWriteReg(0x0053, 0x013F);
+
+	LcdWriteReg(0x0060, 0xA700);
+	LcdWriteReg(0x0061, 0x0001);
+	LcdWriteReg(0x006A, 0x0000);
+
+	// Panel control
+	LcdWriteReg(0x0080, 0x0000);
+	LcdWriteReg(0x0081, 0x0000);
+	LcdWriteReg(0x0082, 0x0000);
+	LcdWriteReg(0x0083, 0x0000);
+	LcdWriteReg(0x0084, 0x0000);
+	LcdWriteReg(0x0085, 0x0000);
+
+	LcdWriteReg(0x0090, 0x0010);
+	LcdWriteReg(0x0092, 0x0000);
+	LcdWriteReg(0x0093, 0x0003);
+	LcdWriteReg(0x0095, 0x0110);
+	LcdWriteReg(0x0097, 0x0000);
+	LcdWriteReg(0x0098, 0x0000);
+
+	// Turn display on
+	LcdWriteReg(0x0007, 0x0133);
+
+	LcdWriteReg(0x0020, 0x0000);
+	LcdWriteReg(0x0021, 0x0000);
+}
+
+void LcdClear(color col) {
+	// Cursor to top
+	LcdSetCursor(0,0); 
+	
+	// Clear screen
+	LcdWriteIndex(0x0022);
+	uint32_t index;
+	for(index = 0; index < MAX_X * MAX_Y; index++) {
+		LcdWriteData(col);
+	}
+}
+
+color LcdGetPoint(uint16_t x, uint16_t y) {
+    // Cursor to point
+    LcdSetCursor(x, y);
+    
+    // Read screen
+	LcdWriteIndex(0x0022); 
+    color result;
+    result = LcdReadData(); // empty first read
+    result = LcdReadData(); 	
+    return result;
+}
+
+void LcdSetPoint(uint16_t x, uint16_t y, color col) {
+    if(x >= MAX_X || y >= MAX_Y) return;
+    
+	LcdSetCursor(x, y);
+	LcdWriteReg(0x0022, col);
+}
+
+void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg) {
+    uint16_t i, j;
+    
+    // Character data buffer
+    uint8_t char_buf[16], row_buf;
+    GetCharacterBuffer(char_buf, c);
+    
+    // Print character
+    for(i = 0; i < 16; i++) {
+        row_buf = char_buf[i];
+        
+        for(j = 0; j < 8; j++) {
+            if((row_buf >> (7 -j)) & 0x01) LcdSetPoint(x + j, y + i, fg);
+            else                           LcdSetPoint(x + j, y + i, bg);
+        }
+    }
+}
+
+uint16_t LcdPutNum(uint16_t x, uint16_t y, int num, color fg, color bg) {
+    if(num < 0) {
+        LcdPutChar(x, y, '-', fg, bg);
+        x += 8;
+        
+        num = -num;
+    }
+   
+    char buf[16];
+    int i = 0;
+    do {
+        buf[i++] = num % 10 + '0';
+        num /= 10;
+    } while(num);
+    
+    int j;
+    for(j = i - 1; j >= 0; j--) {
+        LcdPutChar(x, y, buf[j], fg, bg);
+        x += 8;
+    }
+    
+    return x;
+}
+
+uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg) {
+    uint8_t c;
+    
+    // Print all characters
+    while((c = *(str++))) {
+        LcdPutChar(x, y, c, fg, bg);
+        x += 8;
+    }
+    
+    return x;
+}
+
+void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    
+    while (*fmt) {
+        if (*fmt != '%') {
+            LcdPutChar(x, y, *fmt++, fg, bg);
+            x += 8;
+            continue;
+        }
+
+        fmt++;
+        
+        switch (*fmt++) {
+            case 's': {
+                char* str = va_arg(args, char*);
+
+                x = LcdPutString(x, y, str, fg, bg);
+                break;
+            }
+
+            case 'c': {
+                char c = (char)va_arg(args, int);
+                LcdPutChar(x, y, c, fg, bg);
+                x += 8;
+                break;
+            }
+
+            case 'd': {
+                int num = va_arg(args, int);
+                
+                x = LcdPutNum(x, y, num, fg, bg);
+                break;
+            }
+
+            case '%':
+                LcdPutChar(x, y, '%', fg, bg);
+                x += 8;
+                break;
+
+            default:
+                break;
+        }
+    }
+    
+    va_end(args);
+}
