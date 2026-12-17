@@ -1,6 +1,6 @@
 Dependencies for Project 'sample', Target 'LandTiger_LPC1768 (release)': (DO NOT MODIFY !)
 CompilerVersion: 6240000::V6.24::ARMCLANG
-F (.\Source\main\main.c)(0x6B22CF14)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -fno-function-sections -I ./Source/button -I ./Source/bsp -I ./Source/joystick -I ./Source/led -I ./Source/rit -I ./Source/timer -I ./Source -I ./Source/bsp/cmsis_core -I ./Source/lcd -I ./Source/adc-IC:/Users/seggi/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x-o ./objects/main.o -MMD)
+F (.\Source\main\main.c)(0x6B239E12)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -fno-function-sections -I ./Source/button -I ./Source/bsp -I ./Source/joystick -I ./Source/led -I ./Source/rit -I ./Source/timer -I ./Source -I ./Source/bsp/cmsis_core -I ./Source/lcd -I ./Source/adc-IC:/Users/seggi/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x-o ./objects/main.o -MMD)
 I (C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\LPC17xx.h)(0x6B070917)
 I (Source\bsp\cmsis_core\core_cm3.h)(0x6B19D458)
 I (C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6B070917)
@@ -75,15 +75,13 @@ I (C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\
 I (Source\rit\rit.h)(0x6B22ADD5)
 F (.\Source\rit\rit.h)(0x6B22ADD5)()
 F (.\Source\lcd\lcd.h)(0x6B22C826)()
-F (.\Source\lcd\lcd_lib.c)(0x6B22CEFB)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -fno-function-sections -I ./Source/button -I ./Source/bsp -I ./Source/joystick -I ./Source/led -I ./Source/rit -I ./Source/timer -I ./Source -I ./Source/bsp/cmsis_core -I ./Source/lcd -I ./Source/adc-IC:/Users/seggi/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x-o ./objects/lcd_lib.o -MMD)
+F (.\Source\lcd\lcd_lib.c)(0x6B23A24C)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -fno-function-sections -I ./Source/button -I ./Source/bsp -I ./Source/joystick -I ./Source/led -I ./Source/rit -I ./Source/timer -I ./Source -I ./Source/bsp/cmsis_core -I ./Source/lcd -I ./Source/adc-IC:/Users/seggi/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x-o ./objects/lcd_lib.o -MMD)
 I (Source\lcd\lcd.h)(0x6B22C826)
 I (C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\LPC17xx.h)(0x6B070917)
 I (Source\bsp\cmsis_core\core_cm3.h)(0x6B19D458)
 I (C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6B070917)
-I (Source\lcd\ascii.h)(0x6B22C37C)
-F (.\Source\lcd\ascii.c)(0x6B22C13F)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -fno-function-sections -I ./Source/button -I ./Source/bsp -I ./Source/joystick -I ./Source/led -I ./Source/rit -I ./Source/timer -I ./Source -I ./Source/bsp/cmsis_core -I ./Source/lcd -I ./Source/adc-IC:/Users/seggi/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x-o ./objects/ascii.o -MMD)
-I (Source\lcd\ascii.h)(0x6B22C37C)
-F (.\Source\lcd\ascii.h)(0x6B22C37C)()
+I (Source\lcd\atlas.h)(0x6B23A2D0)
+F (.\Source\lcd\atlas.h)(0x6B23A2D0)()
 F (.\Source\adc\adc.h)(0x6B22C877)()
 F (.\Source\adc\IRQ_adc.c)(0x6B22C4E9)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -fno-function-sections -I ./Source/button -I ./Source/bsp -I ./Source/joystick -I ./Source/led -I ./Source/rit -I ./Source/timer -I ./Source -I ./Source/bsp/cmsis_core -I ./Source/lcd -I ./Source/adc-IC:/Users/seggi/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x-o ./objects/irq_adc.o -MMD)
 I (C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\LPC17xx.h)(0x6B070917)

@@ -1,5 +1,6 @@
 #include "lcd.h"
 #include "atlas.h"
+#include <stddef.h>
 
 // Mask for LCD data
 #define LCD_DATA_MASK 0xFF
@@ -263,8 +264,8 @@ typedef struct {
 } AtlasRow;
 
 // Gets 8-bit row from atlas 
-static uint8_t GetAtlasRow(uint16_t u, uint16_t v) {
-	size_t idx = u + v * ATLAS_WIDTH;
+static AtlasRow GetAtlasRow(uint16_t u, uint16_t v) {
+	size_t idx = u + v * (ATLAS_WIDTH / 8);
 
 	AtlasRow result;
 	result.color = atlas_color[idx];
@@ -278,10 +279,11 @@ static void GetAtlasCharacter(AtlasRow* buf, char c) {
 	c -= 32;
 	if(c < 0) return;
 
-	size_t u = c % 8;
-	size_t v = (c / 8) * 16;
+	size_t u = c % (ATLAS_WIDTH / 8);
+	size_t v = (c / (ATLAS_WIDTH / 8)) * 16;
 
-	for(int i = 0; i < 16; i++) {
+    int i;
+	for(i = 0; i < 16; i++) {
 		buf[i] = GetAtlasRow(u, v + i);
 	}
 }
@@ -298,8 +300,12 @@ void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg) {
         row_buf = char_buf[i];
         
         for(j = 0; j < 8; j++) {
-            if((row_buf >> (7 -j)) & 0x01) LcdSetPoint(x + j, y + i, fg);
-            else                           LcdSetPoint(x + j, y + i, bg);
+            // alpha test
+            if(!((row_buf.alpha >> (7 - j)) & 0x01)) continue;
+            
+            // set color
+            if((row_buf.color >> (7 - j)) & 0x01) LcdSetPoint(x + j, y + i, fg);
+            else                                  LcdSetPoint(x + j, y + i, bg);
         }
     }
 }

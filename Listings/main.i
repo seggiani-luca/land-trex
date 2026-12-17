@@ -2008,7 +2008,7 @@ void ADC_IRQHandler(void);
 # 9 "Source/main/main.c" 2
 
 
-extern uint8_t ScaleFlag;
+
 
 
 // Minimum / maximum timer 1 ticks to do a game tick

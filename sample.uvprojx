@@ -541,14 +541,9 @@
               <FilePath>.\Source\lcd\lcd_lib.c</FilePath>
             </File>
             <File>
-              <FileName>ascii.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\lcd\ascii.c</FilePath>
-            </File>
-            <File>
-              <FileName>ascii.h</FileName>
+              <FileName>atlas.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\lcd\ascii.h</FilePath>
+              <FilePath>.\Source\lcd\atlas.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1108,14 +1103,9 @@
               <FilePath>.\Source\lcd\lcd_lib.c</FilePath>
             </File>
             <File>
-              <FileName>ascii.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\lcd\ascii.c</FilePath>
-            </File>
-            <File>
-              <FileName>ascii.h</FileName>
+              <FileName>atlas.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\lcd\ascii.h</FilePath>
+              <FilePath>.\Source\lcd\atlas.h</FilePath>
             </File>
           </Files>
         </Group>

@@ -35,9 +35,9 @@ for r in range(0, rows):
             idx = data_addr(r, c)
 
             if a >= 128:
-                alpha_data[idx] |= 1 << b
+                alpha_data[idx] |= 1 << (7 - b)
                 if pr + pg + pb >= 384:
-                    color_data[idx] |= 1 << b
+                    color_data[idx] |= 1 << (7 - b)
 
 # write to header
 with open(HEADER_PATH, "w") as f:
@@ -56,6 +56,6 @@ with open(HEADER_PATH, "w") as f:
         f.write(f"static const uint8_t {name}[] = {{\n")
         for i in range(0, len(data), 32):
             f.write("\t")
-            f.write(", ".join(f"0x{b:02X}" for b in data[i:i+16]))
-            f.write(",\n")
+            f.write(", ".join(f"0x{b:02X}" for b in data[i:i+32]))
+            f.write(",\n") 
         f.write("};\n\n")

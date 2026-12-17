@@ -12,7 +12,6 @@
 ".\objects\irq_rit.o"
 ".\objects\lib_rit.o"
 ".\objects\lcd_lib.o"
-".\objects\ascii.o"
 ".\objects\irq_adc.o"
 ".\objects\lib_adc.o"
 --strict --scatter ".\Objects\project.sct"
