@@ -1,5 +1,5 @@
 #include "lcd.h"
-#include "ascii.h"
+#include "atlas.h"
 
 // Mask for LCD data
 #define LCD_DATA_MASK 0xFF
@@ -256,12 +256,42 @@ void LcdSetPoint(uint16_t x, uint16_t y, color col) {
 	LcdWriteReg(0x0022, col);
 }
 
+// Struct for atlas color / alpha info
+typedef struct {
+	uint8_t color;
+	uint8_t alpha;
+} AtlasRow;
+
+// Gets 8-bit row from atlas 
+static uint8_t GetAtlasRow(uint16_t u, uint16_t v) {
+	size_t idx = u + v * ATLAS_WIDTH;
+
+	AtlasRow result;
+	result.color = atlas_color[idx];
+	result.alpha = atlas_alpha[idx];
+	return result;
+}
+
+// Gets character from atlas
+static void GetAtlasCharacter(AtlasRow* buf, char c) {
+	// Convert to range
+	c -= 32;
+	if(c < 0) return;
+
+	size_t u = c % 8;
+	size_t v = (c / 8) * 16;
+
+	for(int i = 0; i < 16; i++) {
+		buf[i] = GetAtlasRow(u, v + i);
+	}
+}
+
 void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg) {
     uint16_t i, j;
     
     // Character data buffer
-    uint8_t char_buf[16], row_buf;
-    GetCharacterBuffer(char_buf, c);
+    AtlasRow char_buf[16], row_buf;
+    GetAtlasCharacter(char_buf, c);
     
     // Print character
     for(i = 0; i < 16; i++) {
