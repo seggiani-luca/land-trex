@@ -288,6 +288,62 @@ static void GetAtlasCharacter(AtlasRow* buf, char c) {
 	}
 }
 
+// Gets sprite from atlas, 8x8
+static void GetAtlasSprite(
+	AtlasRow* buf,
+	uint16_t u, uint16_t v,
+	uint16_t w, uint16_t h
+) {
+	v *= 8;
+
+	int x, y;
+	size_t i = 0;
+	for(x = 0; x < w; x++) {
+		for(y = 0; y < h * 8; y++) {
+			buf[i++] = GetAtlasRow(u + x, v + y);
+		}
+	}
+}
+
+// Sets point according to atlas alpha blending
+static void LcdAtlasSetPoint(
+	int alpha, int color,
+	uint16_t x, uint16_t y,
+	color fg, color bg
+) {
+	// alpha test
+	if(!alpha) return;
+	
+	// set color
+	if(color) LcdSetPoint(x, y, fg);
+	else      LcdSetPoint(x, y, bg);
+}
+
+static void LcdPutSprite(
+	uint16_t u, uint16_t v,
+	uint16_t w, uint16_t h,
+	uint16_t x, uint16_t y,
+	color fg,   color bg
+) {
+	AtlasRow buf[w * h * 8], row_buf;
+	GetAtlasSprite(buf, u, v, w, h);
+
+	int i, j, k;
+	for(i = 0; i < w; i++) {
+		for(j = 0; j < h * 8; j++) {
+			row_buf = buf[i + j * w];
+
+			for(k = 0; k < 8; k++) {
+				LcdAtlasSetPoint(
+					row_buf.alpha >> (7 - k) & 0x01, row_buf.color >> (7 - k) & 0x01,
+					x + i * 8 + k, y + j,
+					fg, bg
+				);
+			}
+		}
+	}
+}
+
 void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg) {
     uint16_t i, j;
     
@@ -300,12 +356,11 @@ void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg) {
         row_buf = char_buf[i];
         
         for(j = 0; j < 8; j++) {
-            // alpha test
-            if(!((row_buf.alpha >> (7 - j)) & 0x01)) continue;
-            
-            // set color
-            if((row_buf.color >> (7 - j)) & 0x01) LcdSetPoint(x + j, y + i, fg);
-            else                                  LcdSetPoint(x + j, y + i, bg);
+			LcdAtlasSetPoint(
+				row_buf.alpha >> (7 - j) & 0x01, row_buf.color >> (7 - j) & 0x01,
+				x + j, y + i,
+				fg, bg
+			);
         }
     }
 }
@@ -350,8 +405,34 @@ void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...)
     va_list args;
     va_start(args, fmt);
     
-    while (*fmt) {
-        if (*fmt != '%') {
+    while(*fmt) {
+		// handle escapes here 
+		if(*fmt == '\\') {
+			fmt++;
+
+			switch(*fmt++) {
+				case 't': {
+					do {
+						x += 8
+					} while((x / 8) % TAB_SPACE != 0);
+					break;
+				}
+
+				case '\\': {
+                    LcdPutChar(x, y, '\\', fg, bg);
+                    x += 8;
+                    break;
+				}
+					
+				default:
+					break;
+			}
+
+			continue;
+		}
+
+		// if not a printf() identifier, print character
+        if(*fmt != '%') {
             LcdPutChar(x, y, *fmt++, fg, bg);
             x += 8;
             continue;
@@ -359,7 +440,8 @@ void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...)
 
         fmt++;
         
-        switch (*fmt++) {
+		// handle print identifiers here 
+        switch(*fmt++) {
             case 's': {
                 char* str = va_arg(args, char*);
 
@@ -369,6 +451,7 @@ void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...)
 
             case 'c': {
                 char c = (char)va_arg(args, int);
+
                 LcdPutChar(x, y, c, fg, bg);
                 x += 8;
                 break;

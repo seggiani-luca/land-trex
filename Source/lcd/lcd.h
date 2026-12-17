@@ -3,6 +3,26 @@
 
 #include "LPC17xx.h"
 #include <stdarg.h>
+#include <stdint.h>
+
+// Tablature space
+#define TAB_SPACE 5
+
+// Atlas sprite coordinates
+//      Sprite name      u   v   w   h
+#define DINO_IDLE        0,  6,  3,  3
+#define DINO_RUN_0       3,  6,  3,  3
+#define DINO_RUN_1       6,  6,  3,  3
+#define DINO_BAMBOOZLED  9,  6,  3,  3
+#define DINO_CROUCH_0    12, 6,  4,  2
+#define DINO_CROUCH_1    12, 8,  4,  2
+#define BIRD_0           16, 6,  3,  3
+#define BIRD_1           20, 6,  3,  3
+#define CACTUS_0         24, 6,  2,  4
+#define CACTUS_1         26, 6,  2,  4
+#define GROUND_0         0,  9,  4,  1
+#define GROUND_1         4,  9,  4,  1
+#define GROUND_2         8,  9,  4,  1
 
 // LCD interface pins
 #define PIN_EN  (1 << 19)
@@ -83,6 +103,15 @@ void LcdSetPoint(uint16_t x, uint16_t y, color col);
 // Puts a char on the LCD
 void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg);
 
+// puts sprite on screen from atlas, 8x8.
+// The macros above can be used as-is to provide u, v, w, h
+static void LcdPutSprite(
+	uint16_t u, uint16_t v,
+	uint16_t w, uint16_t h,
+	uint16_t x, uint16_t y,
+	color fg,   color bg
+);
+
 // Puts a number on the LCD
 uint16_t LcdPutNum(uint16_t x, uint16_t y, int num, color fg, color bg);
 
@@ -90,6 +119,10 @@ uint16_t LcdPutNum(uint16_t x, uint16_t y, int num, color fg, color bg);
 uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg);
 
 // Minimal printf() on the LCD
+// Supports escapes such as \t (single-line only), and printf() identifiers:
+// - %s: strings
+// - %c: chars
+// - %d: numbers (always signed)
 void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...);
 
 #endif
