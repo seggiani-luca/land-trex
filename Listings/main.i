@@ -1948,20 +1948,27 @@ void JoystickInit(void);
      typedef va_list __gnuc_va_list;
 # 6 "./Source/lcd\\lcd.h" 2
 
-// LCD interface pins
-# 16 "./Source/lcd\\lcd.h"
-// LCD interface controls
+
+// Tablature space
+
+
+// Atlas sprite coordinates
+// Sprite name u v w h
 # 25 "./Source/lcd\\lcd.h"
+// LCD interface pins
+# 34 "./Source/lcd\\lcd.h"
+// LCD interface controls
+# 43 "./Source/lcd\\lcd.h"
 // Display orientation
 
 
 // Display resolution
-# 41 "./Source/lcd\\lcd.h"
+# 59 "./Source/lcd\\lcd.h"
 // A color is but an a uint16_t in RGB565 format
 typedef uint16_t color;
 
 // LCD colors (RGB565)
-# 71 "./Source/lcd\\lcd.h"
+# 89 "./Source/lcd\\lcd.h"
 // Initializes the LCD
 void LcdInit(void);
 
@@ -1977,6 +1984,15 @@ void LcdSetPoint(uint16_t x, uint16_t y, color col);
 // Puts a char on the LCD
 void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg);
 
+// puts sprite on screen from atlas, 8x8.
+// The macros above can be used as-is to provide u, v, w, h
+void LcdPutSprite(
+ uint16_t u, uint16_t v,
+ uint16_t w, uint16_t h,
+ int x, int y,
+ color fg, color bg
+);
+
 // Puts a number on the LCD
 uint16_t LcdPutNum(uint16_t x, uint16_t y, int num, color fg, color bg);
 
@@ -1984,6 +2000,10 @@ uint16_t LcdPutNum(uint16_t x, uint16_t y, int num, color fg, color bg);
 uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg);
 
 // Minimal printf() on the LCD
+// Supports escapes such as \t (single-line only), and printf() identifiers:
+// - %s: strings
+// - %c: chars
+// - %d: numbers (always signed)
 void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...);
 # 8 "Source/main/main.c" 2
 # 1 "./Source/adc\\adc.h" 1
@@ -2011,23 +2031,244 @@ void ADC_IRQHandler(void);
 
 
 
-// Minimum / maximum timer 1 ticks to do a game tick
+// Random value helper
+uint16_t Random() {
+    // Number of LFSR taps
+
+
+    // LFSR taps
+    int taps[4] = { 10, 12, 13, 15 };
+
+    static uint16_t seed = 0x0112;
+
+    int in = 0;
+    int i;
+    for(i = 0; i < 4; i++) {
+        in ^= (seed >> taps[i]) & 0x1;
+    }
+
+    seed = (seed << 1) | in;
+    return seed;
+}
+
+// Linear mapping helper
+float Map(float inmin, float inmax, float outmin, float outmax, float val) {
+    return (val - inmin) * (outmax - outmin) / (inmax - inmin) + outmin;
+}
 
 
 
-// Timer 1 ticks to do a game tick
-volatile static int gameSubtickLimit = 0;
+// Bidimensional vector
+typedef struct {
+    int x; int y;
+} Vector2;
+
+// Sprite
+typedef struct {
+    uint16_t u, v, w, h;
+} Sprite;
+
+// Dinosaur states
+typedef enum {
+    DINOSAUR_IDLE,
+    DINOSAUR_RUNNING,
+    DINOSAUR_CROUCHING,
+    DINOSAUR_DEAD
+} DinosaurState;
+
+// Sprite data with hitbox
+typedef struct {
+    // Sprites
+    Sprite sprites[2];
+
+    // Hitbox bounds
+    Vector2 bounds;
+} SpriteData;
+
+// Dinosaur state data table
+SpriteData DinosaurDataTable[] = {
+    [DINOSAUR_IDLE] = {
+        .sprites = {
+            { 0, 6, 3, 3 },
+            { 0, 6, 3, 3 }
+        },
+        .bounds = { 3 * 8, 2 * 8 }
+    },
+
+    [DINOSAUR_RUNNING] = {
+        .sprites = {
+            { 3, 6, 3, 3 },
+            { 6, 6, 3, 3 }
+        },
+        .bounds = { 3 * 8, 2 * 8 }
+    },
+
+    [DINOSAUR_CROUCHING] = {
+        .sprites = {
+            { 12, 6, 4, 2 },
+            { 12, 8, 4, 2 }
+        },
+        .bounds = { 3 * 8, 1 * 8 }
+    },
+
+    [DINOSAUR_DEAD] = {
+        .sprites = {
+            { 9, 6, 3, 3 },
+            { 9, 6, 3, 3 }
+        },
+        .bounds = { 3 * 8, 1 * 8 }
+    }
+};
+
+// Definition of dinosaur
+typedef struct {
+    // Position of dinosaur
+    Vector2 position;
+
+    // Velocity
+    int verticalVelocity;
+
+    // Airborne state (number of jumps left)
+    int airborneState;
+
+    // Dinosaur state
+    DinosaurState state;
+
+  // Previous frame state
+  Vector2 oldPosition;
+  Sprite* oldSprite;
+} Dinosaur;
+
+// Obstacle types
+typedef enum {
+ OBSTACLE_CACTUS_0,
+ OBSTACLE_CACTUS_1,
+ OBSTACLE_BIRD,
+    NUM_OBSTACLE_TYPES
+} ObstacleType;
+
+// Obstacle data table
+SpriteData ObstacleDataTable[] = {
+    [OBSTACLE_CACTUS_0] = {
+        .sprites = {
+            { 22, 6, 2, 4 },
+            { 22, 6, 2, 4 }
+        },
+        .bounds = { 1 * 8, 3 * 8 }
+    },
+
+    [OBSTACLE_CACTUS_1] = {
+        .sprites = {
+            { 24, 6, 2, 4 },
+            { 24, 6, 2, 4 }
+        },
+        .bounds = { 1 * 8, 3 * 8 }
+    },
+
+    [OBSTACLE_BIRD] = {
+        .sprites = {
+            { 16, 6, 3, 3 },
+            { 19, 6, 3, 3 }
+        },
+        .bounds = { 2 * 8, 2 * 8 }
+    }
+};
+
+// Definition of obstacle
+typedef struct {
+  // Active flag
+  int active;
+
+    // Position of dinosaur
+    Vector2 position;
+
+  // Type of obstacle
+  ObstacleType type;
+
+  // Previous frame state
+  Vector2 oldPosition;
+  Sprite* oldSprite;
+} Obstacle;
+
+
+
+// Input hooks
+volatile int StartButtonPoll; // INT0
+volatile int PauseButtonPoll; // KEY1
+volatile int JumpButtonPoll; // KEY2
+
+// Input callbacks
+void StartButtonCallback(uint32_t ticks) {
+    (void)ticks;
+    StartButtonPoll = 1;
+}
+void PauseButtonCallback(uint32_t ticks) {
+    (void)ticks;
+    PauseButtonPoll = 1;
+}
+void JumpButtonCallback(uint32_t ticks) {
+    (void)ticks;
+    JumpButtonPoll = 1;
+}
+
+// Game tick time
+
+
+// Some game variables updated by the ADC have to be defined here
+
+// Game ground speed
+volatile int GroundSpeed;
+
+// Minimum ground speed
+
+
+// Maximum ground speed
+
+
+// Dinosaur jump velocity
+volatile int JumpVelocity;
+
+// Minimum dinosaur jump velocity
+
+
+// Maximum dinosaur jump velocity
+
+
+// Dinosaur gravity
+volatile int Gravity;
+
+// Minimum gravity
+
+
+// Maximum gravity
+
 
 // Timer 0 callback: handles ADC conversions
 void TimerCallback0(void) {
     AdcStartConversion();
 
     // Read previous result
-    gameSubtickLimit =
-        (4096 - AdcResult) * (100 // 100 ms per frame (10 FPS) - 16 // 16 ms per frame (approx. 60 FPS))
-        / (4096 - 0)
-        + 16 // 16 ms per frame (approx. 60 FPS);
+    GroundSpeed = Map(
+        0, 4096,
+        1, 5,
+        AdcResult
+    );
+    JumpVelocity = Map(
+        0, 4096,
+        5, 10,
+        AdcResult
+    );
+    Gravity = Map(
+        0, 4096,
+        5, 1,
+        AdcResult
+    );
 }
+
+
+
+// Current game tick
+volatile int GameTick;
 
 // Game score
 volatile static int gameScore = 0;
@@ -2035,38 +2276,334 @@ volatile static int gameScore = 0;
 // Game score multiplier
 volatile static int gameMultiplier = 1;
 
+// Game state
+enum {
+    GAME_READY,
+    GAME_RUN,
+    GAME_PAUSE
+} GameState = GAME_READY;
+
+
+
+// Ready state handler
+void GameReady() {
+    LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Gioco pronto");
+}
+
+// Our friendly dinosaur
+Dinosaur Dino;
+
+// Dino's horizontal position
+
+
+// Number of obstacles
+
+
+// Minimum ticks between obstacles
+
+
+// Chance of obstacle at tick (%)
+
+
+// Minimum bird height
+
+
+// Maximum bird height
+
+
+// Time to mourn when Dino dies
+
+
+// The obstacles Dino has to face
+Obstacle Obstacles[8];
+
+// Ground vertical position (from MIN_Y)
+
+
 // Minimum / maximum speed
 
 
 
 // Draws the game UI
-void GameUI() {
-    uint32_t speed =
-        (AdcResult - 0) * (180 - 25)
-        / (4096 - 0)
-        + 25;
+void GameRunUI() {
+    uint32_t speed = Map(
+        0, 4096,
+        25, 180,
+        AdcResult
+    );
 
-    LcdPrintf(0, 0, 0x0000, 0xFFFF, "%d km/h ", speed);
-    LcdPrintf(15 * 8, 0, 0x0000, 0xFFFF, "Punti: %d  ", gameScore);
-    LcdPrintf(15 * 8, 16, 0x0000, 0xFFFF, "Multi: %dx", gameMultiplier);
+    if(speed > 180 - 10) {
+        LcdPrintf(0, 0, 0x0000, 0xFFFF, "Troppo forte!\tPunti: %d\t", gameScore);
+    } else if (speed < 25 + 10) {
+        LcdPrintf(0, 0, 0x0000, 0xFFFF, "Tartaruga...\tPunti: %d\t", gameScore);
+    } else {
+        LcdPrintf(0, 0, 0x0000, 0xFFFF, "%d km/h\t\tPunti: %d\t", speed, gameScore);
+    }
+
+    LcdPrintf(0, 16, 0x0000, 0xFFFF, "\t\t\tMulti: %dx", gameMultiplier);
+        LcdPrintf(0, 32, 0x0000, 0xFFFF, "X: %d, Y: %d, DY: %d", Dino.position.x, Dino.position.y, Dino.verticalVelocity);
 }
+
+// Drawing helper which clears the previous sprite
+void PutSpriteClearing(
+    Sprite* newSprite, Vector2 newPosition,
+    Sprite* oldSprite, Vector2 oldPosition,
+    color fg, color bg
+) {
+    // clear old sprite
+    LcdPutSprite(
+        oldSprite->u, oldSprite->v,
+        oldSprite->w, oldSprite->h,
+        oldPosition.x,
+         oldPosition.y,
+         bg, bg
+    );
+
+    // put new sprite
+    LcdPutSprite(
+        newSprite->u, newSprite->v,
+        newSprite->w, newSprite->h,
+        newPosition.x,
+        newPosition.y,
+        fg, bg
+    );
+}
+
+// Debug helper to show hitboxes
+void DebugCollider(
+    Vector2 position,
+    Vector2 bounds,
+    color col
+) {
+# 367 "Source/main/main.c"
+}
+
+// Collision detection helper
+int Collided(
+    Vector2 aPosition, Vector2 aBounds,
+    Vector2 bPosition, Vector2 bBounds
+) {
+    return
+        aPosition.x < bPosition.x + bBounds.x &&
+        aPosition.x + aBounds.x > bPosition.x &&
+        aPosition.y < bPosition.y + bBounds.y &&
+        aPosition.y + aBounds.y > bPosition.y;
+}
+
+// Helper to get position on ground
+Vector2 PositionOnGround(Vector2 position){
+    position.y = 320 - position.y;
+    return position;
+}
+
+// Input block for the run state handler
+struct {
+    int jumped;
+} GameRunInput;
+
+// Full cleanup on game reset
+void GameReset() {
+    LcdClear(0xFFFF);
+
+    Dino.state = 0, 6, 3, 3;
+
+    int i;
+    for(i = 0; i < 8; i++) {
+        Obstacles[i].active = 0;
+    }
+}
+
+// Run state handler
+void GameRun() {
+    LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Gioco in esecuzione");
+
+    // Draw UI
+    GameRunUI();
+
+    // If dead, wait there
+    static int deadTimer = 0;
+
+    if(Dino.state == DINOSAUR_DEAD) {
+        LcdPutSprite(
+            9, 6, 3, 3,
+            Dino.position.x,
+            320 - Dino.position.y,
+            0x0000, 0xFFFF
+        );
+
+        deadTimer--;
+        if(deadTimer == 0) {
+            GameReset();
+            GameState = GAME_READY;
+        }
+
+        return;
+    }
+
+    // Update Dino
+    {
+        if(Dino.state == DINOSAUR_IDLE) {
+            Dino.state = DINOSAUR_RUNNING;
+
+            Dino.position.y = 100;
+            Dino.position.x = 40;
+            Dino.verticalVelocity = 0;
+            Dino.airborneState = 2; // Double jump!
+
+            Dino.oldPosition = Dino.position;
+            Dino.oldSprite = &DinosaurDataTable[DINOSAUR_IDLE].sprites[0];
+        }
+
+        // Jump
+        static int gravityTick = 0;
+        if(GameRunInput.jumped && Dino.airborneState) {
+            Dino.verticalVelocity = JumpVelocity;
+            Dino.airborneState--;
+            gravityTick = 0;
+        }
+
+        // Integrate velocity
+        Dino.position.y += Dino.verticalVelocity;
+
+        // Apply gravity
+        if((gravityTick % Gravity) == 0) Dino.verticalVelocity -= 1;
+        gravityTick++;
+
+        // Ground collision
+        if(Dino.position.y <= 100) {
+            Dino.position.y = 100;
+            Dino.verticalVelocity = 0;
+            Dino.airborneState = 2;
+        }
+    }
+
+    // Update obstacles
+    {
+        static int lastUpdate = 0;
+        if(lastUpdate > 0) lastUpdate--;
+
+        int i;
+        for(i = 0; i < 8; i++) {
+            Obstacle* ob = &Obstacles[i];
+
+            if(ob->active) {
+                // Update position
+                ob->position.x -= GroundSpeed;
+                if(ob->position.x < -3 * 8) ob->active = 0;
+
+                // Get sprite
+                SpriteData* data = &ObstacleDataTable[ob->type];
+                Sprite* sprite = &data->sprites[GameTick % 2];
+
+                // Draw sprite
+                DebugCollider(PositionOnGround(ob->position), data->bounds, 0xF800);
+                PutSpriteClearing(
+                    sprite, PositionOnGround(ob->position),
+                    ob->oldSprite, PositionOnGround(ob->oldPosition),
+                    0x0000, 0xFFFF
+                );
+
+                // Do collision
+                if(Collided(
+                    Dino.position, DinosaurDataTable[Dino.state].bounds,
+                    ob->position, data->bounds
+                )) {
+                    deadTimer = 100;
+                    Dino.state = DINOSAUR_DEAD;
+                }
+
+                // Update last frame state
+                ob->oldPosition = ob->position;
+                ob->oldSprite = sprite;
+            } else {
+                // Chance to spawn
+                if(lastUpdate != 0) continue;
+                if(Random() % 100 >= 50) continue;
+
+                lastUpdate = 50;
+
+                // Spawn obstacle
+                ob->active = 1;
+                ob->type = Random() % NUM_OBSTACLE_TYPES;
+
+                // Birds fly
+                int dy = 0;
+                if(ob->type == OBSTACLE_BIRD) dy =
+                    Random() % (50 - 0) + 0;
+
+                ob->position.x = 240;
+                ob->position.y = 100 + dy;
+                ob->oldPosition = ob->position;
+                ob->oldSprite = &ObstacleDataTable[ob->type].sprites[0];
+            }
+        }
+    }
+
+    // Draw Dino
+    {
+        // Get sprite
+        static int dinoTick = 0;
+        if(Dino.airborneState == 2) dinoTick++;
+
+        SpriteData* data = &DinosaurDataTable[Dino.state];
+        Sprite* sprite = &data->sprites[dinoTick % 2];
+
+        // Draw sprite
+        DebugCollider(PositionOnGround(Dino.position), data->bounds, 0x001F);
+        PutSpriteClearing(
+            sprite, PositionOnGround(Dino.position),
+            Dino.oldSprite, PositionOnGround(Dino.oldPosition),
+            0x0000, 0xFFFF
+        );
+
+        // Update last frame state
+        Dino.oldPosition = Dino.position;
+        Dino.oldSprite = sprite;
+    }
+
+    // Draw ground
+    {
+        // Get sprite
+        Sprite ground = { 0, 9, 12, 1 };
+
+        // Ground scroll offset
+        int tileWidth = ground.w * 8;
+        static int groundDx = 0;
+        groundDx = (groundDx - GroundSpeed) % tileWidth;
+
+        int i;
+        for(i = 0; i <= 240 / tileWidth + 1; i++) {
+            LcdPutSprite(
+                ground.u, ground.v, ground.w, ground.h,
+                i * tileWidth + groundDx,
+                320 - 100 + 3 * 8,
+                0x0000, 0xFFFF
+            );
+        }
+    }
+}
+
+// Pause state handler
+void GamePause() {
+    LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Gioco in pausa");
+}
+
+
+
+// Signals to render at a new tick
+volatile int GameTickReady = 0;
 
 // Timer 1 callback: handles game tick
 void TimerCallback1(void) {
-    // wait to reach the ADC result value to do a tick
-    static int gameSubtick = 0;
-    if(gameSubtick++ < gameSubtickLimit) return;
+    // do an actual game tick, but not here
+    GameTick++;
 
-    // do an actual game tick
-    gameSubtick = 0;
-    static int gameTick = 0;
-    gameTick++;
-
-  GameUI();
+    // alert main()
+    GameTickReady = 1;
 }
 
 // Main program entry point
-int main (void) {
+int main(void) {
     SystemInit(); // System initialization
     LedInit(); // Led initialization
     ButtonInit(); // Button initialization
@@ -2082,7 +2619,7 @@ int main (void) {
     // Setup timer 0
     TimerInit(
         0,
-        10,
+        10, // enough for ADC readings
         TIMER_REPEAT,
         TimerCallback0
     );
@@ -2091,21 +2628,51 @@ int main (void) {
     // Setup timer 1
     TimerInit(
         1,
-        1,
+        16 // 16 ms per frame (approx. 60 FPS),
         TIMER_REPEAT,
         TimerCallback1
     );
     TimerEnable(1);
 
+    // Setup button callbacks
+    RitSetInputCallback(StartButtonCallback, BUTTON_INT0, INPUT_PRESS);
+    RitSetInputCallback(PauseButtonCallback, BUTTON_KEY1, INPUT_PRESS);
+    RitSetInputCallback(JumpButtonCallback, BUTTON_KEY2, INPUT_PRESS);
+
     // Set power-down mode
     ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON |= 0x1;
     ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON &= ~(0x2);
 
-    // Set sleep on exit
-    ((SCB_Type *) ((0xE000E000UL) + 0x0D00UL) )->SCR |= 0x2;
-
-    // Go to sleep
+    // Enter game loop
     while (1) {
-        __asm("wfi");
+            // Wait for tick ready flag
+            while(!GameTickReady) __asm("wfi");
+            GameTickReady = 0;
+
+            // Poll jump button
+            if(JumpButtonPoll) GameRunInput.jumped = 1;
+            else GameRunInput.jumped = 0;
+            JumpButtonPoll = 0;
+
+            // Poll start button
+            if(StartButtonPoll && GameState == GAME_READY) {
+                    GameState = GAME_RUN;
+            }
+            StartButtonPoll = 0;
+
+            // Poll pause button
+            if(PauseButtonPoll && GameState != GAME_READY) {
+                    if(GameState == GAME_RUN) GameState = GAME_PAUSE;
+                    else if(GameState == GAME_PAUSE) GameState = GAME_RUN;
+            }
+            PauseButtonPoll = 0;
+
+            switch(GameState) {
+                    case GAME_READY: GameReady(); break;
+                    case GAME_RUN: GameRun(); break;
+                    case GAME_PAUSE: GamePause(); break;
+
+                    default: break;
+            }
     }
 }

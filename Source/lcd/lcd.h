@@ -17,12 +17,10 @@
 #define DINO_CROUCH_0    12, 6,  4,  2
 #define DINO_CROUCH_1    12, 8,  4,  2
 #define BIRD_0           16, 6,  3,  3
-#define BIRD_1           20, 6,  3,  3
-#define CACTUS_0         24, 6,  2,  4
-#define CACTUS_1         26, 6,  2,  4
-#define GROUND_0         0,  9,  4,  1
-#define GROUND_1         4,  9,  4,  1
-#define GROUND_2         8,  9,  4,  1
+#define BIRD_1           19, 6,  3,  3
+#define CACTUS_0         22, 6,  2,  4
+#define CACTUS_1         24, 6,  2,  4
+#define GROUND           0,  9, 12,  1
 
 // LCD interface pins
 #define PIN_EN  (1 << 19)
@@ -105,10 +103,10 @@ void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg);
 
 // puts sprite on screen from atlas, 8x8.
 // The macros above can be used as-is to provide u, v, w, h
-static void LcdPutSprite(
+void LcdPutSprite(
 	uint16_t u, uint16_t v,
 	uint16_t w, uint16_t h,
-	uint16_t x, uint16_t y,
+	int x,      int y,
 	color fg,   color bg
 );
 

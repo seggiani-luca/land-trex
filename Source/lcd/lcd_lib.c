@@ -30,7 +30,7 @@ static void LcdSend(uint16_t data) {
 }
 
 // Approximate delay in cycles
-static void WaitCycle(int count) {
+static void WaitCycle(volatile int count) {
 	while (count--);
 }
 
@@ -123,8 +123,8 @@ static void LcdSetCursor(uint16_t x, uint16_t y) {
 
 // Approximate delay in milliseconds
 static void WaitMs(uint16_t ms) {
-	uint16_t i;
-	uint16_t j;
+	volatile uint16_t i;
+	volatile uint16_t j;
 
 	for (i = 0; i < ms; i++) {
 		for (j = 0; j < 1141; j++);
@@ -305,63 +305,109 @@ static void GetAtlasSprite(
 	}
 }
 
-// Sets point according to atlas alpha blending
-static void LcdAtlasSetPoint(
-	int alpha, int color,
-	uint16_t x, uint16_t y,
-	color fg, color bg
-) {
-	// alpha test
-	if(!alpha) return;
-	
-	// set color
-	if(color) LcdSetPoint(x, y, fg);
-	else      LcdSetPoint(x, y, bg);
-}
-
-static void LcdPutSprite(
-	uint16_t u, uint16_t v,
-	uint16_t w, uint16_t h,
-	uint16_t x, uint16_t y,
-	color fg,   color bg
-) {
-	AtlasRow buf[w * h * 8], row_buf;
-	GetAtlasSprite(buf, u, v, w, h);
-
-	int i, j, k;
-	for(i = 0; i < w; i++) {
-		for(j = 0; j < h * 8; j++) {
-			row_buf = buf[i + j * w];
-
-			for(k = 0; k < 8; k++) {
-				LcdAtlasSetPoint(
-					row_buf.alpha >> (7 - k) & 0x01, row_buf.color >> (7 - k) & 0x01,
-					x + i * 8 + k, y + j,
-					fg, bg
-				);
-			}
-		}
-	}
-}
-
-void LcdPutChar(uint16_t x, uint16_t y, char c, color fg, color bg) {
-    uint16_t i, j;
-    
-    // Character data buffer
-    AtlasRow char_buf[16], row_buf;
-    GetAtlasCharacter(char_buf, c);
-    
-    // Print character
-    for(i = 0; i < 16; i++) {
-        row_buf = char_buf[i];
+// Faster row writer, uses auto advancement
+static void LcdWriteRow(
+    int x,
+    int y,
+    uint16_t width,
+    const color* pixels
+) {	
+    uint16_t i;
+    uint16_t offset;
         
-        for(j = 0; j < 8; j++) {
-			LcdAtlasSetPoint(
-				row_buf.alpha >> (7 - j) & 0x01, row_buf.color >> (7 - j) & 0x01,
-				x + j, y + i,
-				fg, bg
-			);
+    // Early checks
+    if (y < 0 || y >= MAX_Y || x >= MAX_X) return;
+
+    // Clip left edge
+    if (x < 0) {
+        offset = -x;
+        if (offset >= width) return;
+        width -= offset;
+        x = 0;
+    }
+
+    // Clip right edge
+    if (x + width > MAX_X)
+        width = MAX_X - x;
+
+    if (width == 0) return;
+		
+    LcdSetCursor(x, y);
+    LcdWriteIndex(0x0022);
+    
+    for(i = 0; i < width; i++) {
+        LcdWriteData(pixels[offset + i]);
+    }
+}
+
+// Decodes an atlas row with transparency,
+// foreground and background colors
+static void LcdDecodeRow(
+    color* dst,
+    AtlasRow row,
+    uint16_t width,
+    color fg,
+    color bg
+) {
+    uint16_t x;
+    uint8_t mask;
+
+    for(x = 0; x < width; x++) {
+        mask = 1U << (7 - (x % 8));
+
+        dst[x] = !(row.alpha & mask)
+            ? bg
+            : ((row.color & mask) ? fg : bg);
+    }
+}
+
+void LcdPutChar(
+    uint16_t x,
+    uint16_t y,
+    char c,
+    color fg,
+    color bg
+) {
+    AtlasRow char_buf[16];
+    color pixels[8];
+    uint16_t row;
+
+    GetAtlasCharacter(char_buf, c);
+
+    for(row = 0; row < 16; row++) {
+        LcdDecodeRow(pixels, char_buf[row], 8, fg, bg);
+        LcdWriteRow(x, y + row, 8, pixels);
+    }
+}
+
+void LcdPutSprite(
+    uint16_t u, uint16_t v,
+    uint16_t w, uint16_t h,
+    int x,      int y,
+    color fg, color bg
+) {
+    AtlasRow buf[w * h * 8];
+    color pixels[w * 8];
+    uint16_t row, col, bit;
+    uint8_t mask;
+    AtlasRow atlasRow;
+
+    GetAtlasSprite(buf, u, v, w, h);
+
+    for (row = 0; row < h * 8; row++) {
+        for (col = 0; col < w; col++) {
+            atlasRow = buf[col * h * 8 + row];
+
+            for (bit = 0; bit < 8; bit++) {
+                mask = 1U << (7 - bit);
+
+                pixels[col * 8 + bit] = !(atlasRow.alpha & mask)
+                    ? bg
+                    : ((atlasRow.color & mask) ? fg : bg);
+            }
         }
+
+        LcdWriteRow(x, y + row, w * 8, pixels);
     }
 }
 
@@ -407,29 +453,20 @@ void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...)
     
     while(*fmt) {
 		// handle escapes here 
-		if(*fmt == '\\') {
-			fmt++;
-
-			switch(*fmt++) {
-				case 't': {
-					do {
-						x += 8
-					} while((x / 8) % TAB_SPACE != 0);
-					break;
-				}
-
-				case '\\': {
-                    LcdPutChar(x, y, '\\', fg, bg);
+        switch(*fmt) {
+            case '\t': {
+                do {
+                    LcdPutChar(x, y, ' ', fg, bg);
                     x += 8;
-                    break;
-				}
-					
-				default:
-					break;
-			}
-
-			continue;
-		}
+                } while((x / 8) % TAB_SPACE != 0);
+                
+                fmt++;
+                continue;
+            }
+                
+            default:
+                break;
+        }
 
 		// if not a printf() identifier, print character
         if(*fmt != '%') {
@@ -472,6 +509,12 @@ void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...)
             default:
                 break;
         }
+    }
+    
+    // Clear rest of line
+    while(x < MAX_X) {
+        LcdPutChar(x, y, ' ', fg, bg);
+        x += 8;
     }
     
     va_end(args);
