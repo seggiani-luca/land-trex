@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source\button;.\Source\bsp;.\Source\joystick;.\Source\led;.\Source\rit;.\Source\timer;.\Source;.\Source\bsp\cmsis_core;.\Source\lcd;.\Source\adc</IncludePath>
+              <IncludePath>.\Source\button;.\Source\bsp;.\Source\joystick;.\Source\led;.\Source\rit;.\Source\timer;.\Source;.\Source\bsp\cmsis_core;.\Source\lcd;.\Source\adc;.\Source\touch</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -564,6 +564,21 @@
               <FileName>lib_adc.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\adc\lib_adc.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>touch</GroupName>
+          <Files>
+            <File>
+              <FileName>touch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\touch\touch.c</FilePath>
+            </File>
+            <File>
+              <FileName>touch.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\touch\touch.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1126,6 +1141,21 @@
               <FileName>lib_adc.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\adc\lib_adc.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>touch</GroupName>
+          <Files>
+            <File>
+              <FileName>touch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\touch\touch.c</FilePath>
+            </File>
+            <File>
+              <FileName>touch.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\touch\touch.h</FilePath>
             </File>
           </Files>
         </Group>

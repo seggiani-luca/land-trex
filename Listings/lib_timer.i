@@ -1891,6 +1891,14 @@ void TimerInit(
 
     if (!SelectTimer(timerNum, &timer, &irq)) return;
 
+    // Force timers on
+    switch(timerNum) {
+        case 0: ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCONP |= (1 << 1); break;
+        case 1: ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCONP |= (1 << 2); break;
+        case 2: ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCONP |= (1 << 22); break;
+        case 3: ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCONP |= (1 << 23); break;
+    }
+
     // Reset timer
     timer->TCR = 2;
     timer->TC = 0;

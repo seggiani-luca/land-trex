@@ -447,11 +447,8 @@ uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg) {
     return x;
 }
 
-void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...) {
-    va_list args;
-    va_start(args, fmt);
-    
-    while(*fmt) {
+void vLcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, va_list args) {
+      while(*fmt) {
 		// handle escapes here 
         switch(*fmt) {
             case '\t': {
@@ -516,6 +513,45 @@ void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...)
         LcdPutChar(x, y, ' ', fg, bg);
         x += 8;
     }
+}
+
+void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    
+    vLcdPrintf(x, y, fg, bg, fmt, args);
     
     va_end(args);
+}
+
+void LcdRectangle(
+    int x, int y,
+    int w, int h,
+    color fg, color bg
+) {
+    int i, j;
+    int tilesX, tilesY;
+
+    if(w < 16 || h < 16) return;
+
+    tilesX = (w - 16) / 8;
+    tilesY = (h - 16) / 8;
+
+    // Put corners
+    LcdPutSprite(TABLE_CORNER_TOP_LEFT,  x,         y,         fg, bg);
+    LcdPutSprite(TABLE_CORNER_TOP_RIGHT, x + w - 8, y,         fg, bg);
+    LcdPutSprite(TABLE_CORNER_BOT_LEFT,  x,         y + h - 8, fg, bg);
+    LcdPutSprite(TABLE_CORNER_BOT_RIGHT, x + w - 8, y + h - 8, fg, bg);
+
+    // Put horizontal edges
+    for(i = 0; i < tilesX; i++) {
+        LcdPutSprite(TABLE_CORNER_HORIZ, x + 8 + i * 8, y,         fg, bg);
+        LcdPutSprite(TABLE_CORNER_HORIZ_SHA, x + 8 + i * 8, y + h - 8, fg, bg);
+    }
+
+    // Put vertical edges
+    for(i = 0; i < tilesY; i++) {
+        LcdPutSprite(TABLE_CORNER_VERTI, x,         y + 8 + i * 8, fg, bg);
+        LcdPutSprite(TABLE_CORNER_VERTI, x + w - 8, y + 8 + i * 8, fg, bg);
+    }
 }

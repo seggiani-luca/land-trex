@@ -1,0 +1,5 @@
+./objects/touch.o: Source\touch\touch.c Source\touch\touch.h \
+  C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\LPC17xx.h \
+  Source\bsp\cmsis_core\core_cm3.h \
+  C:\Users\seggi\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h \
+  Source\lcd\lcd.h

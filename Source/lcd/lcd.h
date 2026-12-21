@@ -22,6 +22,16 @@
 #define CACTUS_1         24, 6,  2,  4
 #define GROUND           0,  9, 12,  1
 
+// Table drawing elements (8x8)
+//      Element                u   v
+#define TABLE_CORNER_TOP_LEFT  26, 6, 1,1
+#define TABLE_CORNER_TOP_RIGHT 27, 6, 1,1
+#define TABLE_CORNER_BOT_LEFT  26, 7, 1,1
+#define TABLE_CORNER_BOT_RIGHT 27, 7, 1,1
+#define TABLE_CORNER_HORIZ_SHA 27, 8, 1,1
+#define TABLE_CORNER_HORIZ     28, 8, 1,1
+#define TABLE_CORNER_VERTI     26, 8, 1,1
+
 // LCD interface pins
 #define PIN_EN  (1 << 19)
 #define PIN_LE  (1 << 20)
@@ -122,5 +132,15 @@ uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg);
 // - %c: chars
 // - %d: numbers (always signed)
 void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...);
+
+// Same as the above function, but accepts a va_list
+void vLcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, va_list args);
+
+// Draws a rectangle on the LCD
+void LcdRectangle(
+    int x, int y,
+    int w, int h,
+    color fg, color bg
+);
 
 #endif

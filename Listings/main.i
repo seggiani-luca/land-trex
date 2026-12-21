@@ -1955,20 +1955,23 @@ void JoystickInit(void);
 // Atlas sprite coordinates
 // Sprite name u v w h
 # 25 "./Source/lcd\\lcd.h"
+// Table drawing elements (8x8)
+// Element u v
+# 35 "./Source/lcd\\lcd.h"
 // LCD interface pins
-# 34 "./Source/lcd\\lcd.h"
+# 44 "./Source/lcd\\lcd.h"
 // LCD interface controls
-# 43 "./Source/lcd\\lcd.h"
+# 53 "./Source/lcd\\lcd.h"
 // Display orientation
 
 
 // Display resolution
-# 59 "./Source/lcd\\lcd.h"
+# 69 "./Source/lcd\\lcd.h"
 // A color is but an a uint16_t in RGB565 format
 typedef uint16_t color;
 
 // LCD colors (RGB565)
-# 89 "./Source/lcd\\lcd.h"
+# 99 "./Source/lcd\\lcd.h"
 // Initializes the LCD
 void LcdInit(void);
 
@@ -2005,6 +2008,16 @@ uint16_t LcdPutString(uint16_t x, uint16_t y, char* str, color fg, color bg);
 // - %c: chars
 // - %d: numbers (always signed)
 void LcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, ...);
+
+// Same as the above function, but accepts a va_list
+void vLcdPrintf(uint16_t x, uint16_t y, color fg, color bg, const char* fmt, va_list args);
+
+// Draws a rectangle on the LCD
+void LcdRectangle(
+    int x, int y,
+    int w, int h,
+    color fg, color bg
+);
 # 8 "Source/main/main.c" 2
 # 1 "./Source/adc\\adc.h" 1
 
@@ -2026,8 +2039,112 @@ extern volatile uint16_t AdcResult;
 // ADC interrupt handler
 void ADC_IRQHandler(void);
 # 9 "Source/main/main.c" 2
+# 1 "./Source/touch\\touch.h" 1
 
 
+
+
+
+
+// Touch panel coordinates
+typedef struct {
+    uint16_t x;
+    uint16_t y;
+} Coordinate;
+
+// Touch panel calibration matrix
+typedef struct {
+    long double An, Bn, Cn;
+    long double Dn, En, Fn;
+    long double Divider;
+} Matrix;
+
+// Calibration data
+extern Coordinate ScreenSample[3];
+extern Coordinate DisplaySample[3];
+extern Matrix matrix;
+extern Coordinate display;
+
+// Calibration threshold
+
+
+// Touch panel channels
+
+
+
+// SPI status flags
+
+
+
+// SPI clock divider (PCLK / CPSR)
+
+
+
+
+
+
+// Touch panel interface
+
+
+
+
+// Touch panel interrupt
+
+
+// Initializes the touch panel
+void TouchInit(void);
+
+// Reads touch panel coordinates
+Coordinate* TouchRead(void);
+
+// Calibrates the touch panel
+void TouchCalibrate(void);
+
+// Sets the calibration matrix
+uint8_t TouchSetCalibrationMatrix(
+    Coordinate* displayPtr,
+    Coordinate* screenPtr,
+    Matrix* matrixPtr
+);
+
+// Converts screen coordinates to display coordinates
+uint8_t TouchGetDisplayPoint(
+    Coordinate* displayPtr,
+    Coordinate* screenPtr,
+    Matrix* matrixPtr
+);
+
+// Type for touch panel callback
+typedef void (*TouchCallback)();
+
+// Creates a button on the touch panel
+void TouchButton(
+    int x, int y,
+    int w, int h,
+    const char* label,
+    color fg, color bg,
+    TouchCallback cback
+);
+# 10 "Source/main/main.c" 2
+
+
+
+
+
+
+
+// Forward definition of game reset functions
+void GameRecord();
+void GameReset();
+
+// SVC handler, shadows [weak] definition in bsp/startup_LPC17xx.s
+void SVC_Handler(void) {
+    // Record high score
+    GameRecord();
+
+    // Full reset of game
+    GameReset();
+}
 
 
 
@@ -2176,26 +2293,75 @@ SpriteData ObstacleDataTable[] = {
 
 // Definition of obstacle
 typedef struct {
-  // Active flag
-  int active;
+    // Active flag
+    int active;
+
+    // Scored flag
+    int scored;
 
     // Position of dinosaur
     Vector2 position;
 
-  // Type of obstacle
-  ObstacleType type;
+    // Type of obstacle
+    ObstacleType type;
 
-  // Previous frame state
-  Vector2 oldPosition;
-  Sprite* oldSprite;
+    // Previous frame state
+    Vector2 oldPosition;
+    Sprite* oldSprite;
 } Obstacle;
 
+// Game state
+enum {
+    GAME_READY,
+    GAME_RUN,
+    GAME_PAUSE,
+    GAME_STATISTIC
+} GameState = GAME_READY;
 
+
+
+// Popup duration
+
+
+// Popup height
+
+
+// Current popup priority
+volatile int PopupPrio;
+
+// Popup timer
+static uint32_t PopupTimer;
+
+// Shows popup, higher prio doesn't get overridden
+void ShowPopup(uint32_t time, int prio, const char* fmt, ...) {
+    if(prio < PopupPrio) return;
+    PopupPrio = prio;
+
+    va_list args;
+    __builtin_va_start(args, fmt);
+
+    vLcdPrintf(0, 64, 0xFD20, 0xFFFF, fmt, args);
+    PopupTimer = time;
+
+    __builtin_va_end(args);
+}
+
+// Clears popup
+void ClearPopup() {
+    LcdPrintf(0, 64, 0xFFFF, 0xFFFF, "");
+    PopupPrio = 0;
+}
 
 // Input hooks
 volatile int StartButtonPoll; // INT0
 volatile int PauseButtonPoll; // KEY1
 volatile int JumpButtonPoll; // KEY2
+
+volatile int JoystickCenterPoll;
+volatile int JoystickDownPoll;
+volatile int JoystickUpPoll;
+volatile int JoystickLeftPoll;
+volatile int JoystickRightPoll;
 
 // Input callbacks
 void StartButtonCallback(uint32_t ticks) {
@@ -2209,6 +2375,50 @@ void PauseButtonCallback(uint32_t ticks) {
 void JumpButtonCallback(uint32_t ticks) {
     (void)ticks;
     JumpButtonPoll = 1;
+}
+
+// Joystick press callbacks
+void CallbackCenter(uint32_t ticks) {
+    (void)ticks;
+    JoystickCenterPoll = 1;
+}
+void CallbackDown(uint32_t ticks) {
+    (void)ticks;
+    JoystickDownPoll = 1;
+}
+void CallbackUp(uint32_t ticks) {
+    (void)ticks;
+    JoystickUpPoll = 1;
+}
+void CallbackLeft(uint32_t ticks) {
+    (void)ticks;
+    JoystickLeftPoll = 1;
+}
+void CallbackRight(uint32_t ticks) {
+    (void)ticks;
+    JoystickRightPoll = 1;
+}
+
+// Joystick release callbacks
+void CallbackCenterRelease(uint32_t ticks) {
+    (void)ticks;
+    JoystickCenterPoll = 0;
+}
+void CallbackDownRelease(uint32_t ticks) {
+    (void)ticks;
+    JoystickDownPoll = 0;
+}
+void CallbackUpRelease(uint32_t ticks) {
+    (void)ticks;
+    JoystickUpPoll = 0;
+}
+void CallbackLeftRelease(uint32_t ticks) {
+    (void)ticks;
+    JoystickLeftPoll = 0;
+}
+void CallbackRightRelease(uint32_t ticks) {
+    (void)ticks;
+    JoystickRightPoll = 0;
 }
 
 // Game tick time
@@ -2265,29 +2475,111 @@ void TimerCallback0(void) {
     );
 }
 
+// Global clock value (in ms)
+uint32_t ClockTime;
+
+// Timeout flag
+volatile int TimeOut;
+
+// Game time (in ms)
+
+
+// Clock tick
+
+
+// Timer 2 callback: handles timeout
+void TimerCallback2(void) {
+    if(GameState != GAME_RUN || TimeOut) return;
+
+    // Count down
+    if(ClockTime == 0) TimeOut = 1;
+    else ClockTime -= 100 // enough to count seconds;
+}
+
+// Cooldown for extra time button
+
+
+// Total extra time added during session
+static uint32_t ExtraTime = 0;
+
+// Crude debouncing via cooldown for extra time button
+static uint32_t ExtraTimeTimer = 0;
+
+// Extra time button callback: adds extra time
+void TouchExtratimeCallback(void) {
+    if(GameState != GAME_RUN || TimeOut) return;
+    if(ExtraTimeTimer != 0) return;
+
+    ExtraTimeTimer = 50;
+    ClockTime += (10 * 1000);
+    ExtraTime += (10 * 1000);
+    ShowPopup(20, 1,
+        "         Tempo extra!         "
+    );
+}
+
+// Flag for statistics screen
+volatile int StatisticPoll;
+
+// Statistics button callback: goes to statistics screen
+void TouchStatisticCallback(void) {
+    if(GameState != GAME_RUN || TimeOut) return;
+
+    StatisticPoll = 1;
+}
+
 
 
 // Current game tick
 volatile int GameTick;
 
 // Game score
-volatile static int gameScore = 0;
+volatile static int GameScore = 0;
+
+// Record of game score
+volatile static int GameScoreRecord = 0;
 
 // Game score multiplier
-volatile static int gameMultiplier = 1;
+volatile static int GameMultiplier = 1;
 
-// Game state
-enum {
-    GAME_READY,
-    GAME_RUN,
-    GAME_PAUSE
-} GameState = GAME_READY;
+// Maximum game score multiplier
 
 
+
+
+// Flag for GameReady() and GameStats(), signals screen was drawn
+volatile int FixedScreenDrawn;
 
 // Ready state handler
 void GameReady() {
     LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Gioco pronto");
+
+    if(FixedScreenDrawn) return;
+    FixedScreenDrawn = 1;
+
+    // Draw title screen
+    LcdClear(0xFFFF);
+
+    LcdPrintf(0, 64, 0xF800, 0xFFFF, "    Dino e gli pterodattili   ");
+    LcdRectangle(16, 48, 240 - 32, 96, 0x0000, 0xFFFF);
+
+    // Draw dinosaur
+    LcdPutSprite(
+        0, 6, 3, 3,
+        45, 114,
+        0x0000, 0xFFFF
+    );
+
+    // Draw pterodactyl
+    LcdPutSprite(
+        16, 6, 3, 3,
+        240 - 75, 90,
+        0x0000, 0xFFFF
+    );
+
+    LcdPrintf(0, 192, 0x0000, 0xFFFF, "   - INT0 - Inizia gioco");
+    LcdPrintf(0, 192 + 16, 0x0000, 0xFFFF, "   - KEY2 - Salta");
+    LcdPrintf(0, 192 + 32, 0x0000, 0xFFFF, "   - KEY1 - Pausa");
 }
 
 // Our friendly dinosaur
@@ -2320,8 +2612,37 @@ Obstacle Obstacles[8];
 // Ground vertical position (from MIN_Y)
 
 
+// Dinosaur max height
+
+
 // Minimum / maximum speed
 
+
+
+// Death messages
+// "                              "
+
+
+
+
+// Bird message
+
+
+// Base points given by cactus
+
+
+// Base points given by bird, 10 to adhere to given specs
+// Note: the game is a lot more fun if birds give bonus points
+// (as they require more skilled, high jumps)
+
+
+// Minimum ticks between special events
+
+
+// Length of special event
+
+
+// Special event chance at tick (%)
 
 
 // Draws the game UI
@@ -2332,16 +2653,52 @@ void GameRunUI() {
         AdcResult
     );
 
-    if(speed > 180 - 10) {
-        LcdPrintf(0, 0, 0x0000, 0xFFFF, "Troppo forte!\tPunti: %d\t", gameScore);
+    if(Dino.state == DINOSAUR_DEAD) {
+        LcdPrintf(0, 0, 0x0000, 0xFFFF,
+            "Stecchito...\tPunti: %d\t",
+            GameScore
+        );
+    }
+    else if(speed > 180 - 10) {
+        LcdPrintf(0, 0, 0x0000, 0xFFFF,
+            "Troppo forte!\tPunti: %d\t",
+            GameScore
+        );
     } else if (speed < 25 + 10) {
-        LcdPrintf(0, 0, 0x0000, 0xFFFF, "Tartaruga...\tPunti: %d\t", gameScore);
+        LcdPrintf(0, 0, 0x0000, 0xFFFF,
+            "Tartaruga...\tPunti: %d\t",
+            GameScore
+        );
     } else {
-        LcdPrintf(0, 0, 0x0000, 0xFFFF, "%d km/h\t\tPunti: %d\t", speed, gameScore);
+        LcdPrintf(0, 0, 0x0000, 0xFFFF,
+            "%d km/h\t\tPunti: %d\t",
+            speed,
+            GameScore
+        );
     }
 
-    LcdPrintf(0, 16, 0x0000, 0xFFFF, "\t\t\tMulti: %dx", gameMultiplier);
-        LcdPrintf(0, 32, 0x0000, 0xFFFF, "X: %d, Y: %d, DY: %d", Dino.position.x, Dino.position.y, Dino.verticalVelocity);
+    LcdPrintf(0, 16, 0x0000, 0xFFFF,
+        "Tempo: %d.%d s\tMulti: %dx",
+        ClockTime / 1000,
+        (ClockTime % 1000) / 100,
+        GameMultiplier
+    );
+# 577 "Source/main/main.c"
+    // Touch panel buttons
+    TouchButton(
+        8, 236,
+        104, 64,
+        "Tempo Extra",
+        0x0000, 0xFFFF,
+        TouchExtratimeCallback
+    );
+    TouchButton(
+        128, 236,
+        104, 64,
+        "Statistiche",
+        0x0000, 0xFFFF,
+        TouchStatisticCallback
+    );
 }
 
 // Drawing helper which clears the previous sprite
@@ -2375,7 +2732,7 @@ void DebugCollider(
     Vector2 bounds,
     color col
 ) {
-# 367 "Source/main/main.c"
+# 634 "Source/main/main.c"
 }
 
 // Collision detection helper
@@ -2401,16 +2758,109 @@ struct {
     int jumped;
 } GameRunInput;
 
-// Full cleanup on game reset
+// Typedef for special events type
+typedef enum {
+    SPECIAL_CENTER,
+    SPECIAL_UP,
+    SPECIAL_DOWN,
+    SPECIAL_LEFT,
+    SPECIAL_RIGHT,
+    SPECIAL_NONE // doubles as count
+} SpecialEventType;
+
+// Current special event
+SpecialEventType CurrentSpecial = SPECIAL_NONE;
+
+// Gets special event display string
+const char* SpecialString(SpecialEventType event) {
+    switch(event) {
+        case SPECIAL_CENTER: return "CENTRO";
+        case SPECIAL_UP: return "SU";
+        case SPECIAL_DOWN: return "GIU";
+        case SPECIAL_LEFT: return "SINISTRA";
+        case SPECIAL_RIGHT: return "DESTRA";
+        default: return "";
+    }
+}
+
+// Checks whether special event was completed
+// Checks whether special event was completed
+int SpecialDone(SpecialEventType event) {
+    // event to poll map
+    int polls[] = {
+        JoystickCenterPoll,
+        JoystickUpPoll,
+        JoystickDownPoll,
+        JoystickLeftPoll,
+        JoystickRightPoll
+    };
+
+    // check only for desired poll
+    int i;
+    for(i = 0; i < SPECIAL_NONE; i++) {
+        if(polls[i])
+            return (i == event) ? 1 : -1;
+    }
+
+    return 0;
+}
+
+// Updates game score record
+void GameRecord() {
+    if(GameScore > GameScoreRecord)
+        GameScoreRecord = GameScore;
+}
+
+// Full cleanup on game reset, called by SVC,
+// Likely far too strict but best keep it safe
 void GameReset() {
+    // Clear screen
     LcdClear(0xFFFF);
+    ClearPopup();
 
+    // Set Dino to idle
     Dino.state = 0, 6, 3, 3;
+    GameRunInput.jumped = 0;
 
+    // Deactivate all obstacles
     int i;
     for(i = 0; i < 8; i++) {
         Obstacles[i].active = 0;
+        Obstacles[i].scored = 0;
     }
+
+    // Reset clock
+    ClockTime = (10 * 1000);
+    TimeOut = 0;
+    ExtraTimeTimer = 0;
+
+    // Reset score
+    GameScore = 0;
+    GameMultiplier = 1;
+
+    // Reset special event
+    CurrentSpecial = SPECIAL_NONE;
+
+    // Reset game timers and state
+    GameTick = 0;
+    PopupPrio = 0;
+
+    // Clear pending input events
+    StartButtonPoll = 0;
+    StatisticPoll = 0;
+    JoystickCenterPoll = 0;
+    JoystickUpPoll = 0;
+    JoystickDownPoll = 0;
+    JoystickLeftPoll = 0;
+    JoystickRightPoll = 0;
+
+    // Set game back to READY
+    GameState = GAME_READY;
+}
+
+// Makes SVC call for game reset
+void GameResetCall() {
+    __asm("svc 0");
 }
 
 // Run state handler
@@ -2420,9 +2870,68 @@ void GameRun() {
     // Draw UI
     GameRunUI();
 
-    // If dead, wait there
-    static int deadTimer = 0;
+    // Handle popups
+    if(PopupTimer) {
+        PopupTimer--;
 
+        if(PopupTimer == 0) {
+            ClearPopup();
+        }
+    }
+
+    // Handle special events
+    static uint32_t specialTimer = 0;
+    if((CurrentSpecial == SPECIAL_NONE)
+    && (GameTick % 50 == 0)
+    && (Random() % 100 <= 25)) {
+        // Got a new special event
+        CurrentSpecial = Random() % SPECIAL_NONE;
+        specialTimer = 50;
+
+        // Show popup
+        ShowPopup(50, 2, "Premi il joystick %s!", SpecialString(CurrentSpecial));
+    }
+    if(CurrentSpecial != SPECIAL_NONE) {
+        // Check special
+        int ret = SpecialDone(CurrentSpecial);
+        switch(ret) {
+            case 1:
+                GameMultiplier++;
+                if(GameMultiplier > 3) GameMultiplier = 3;
+                CurrentSpecial = SPECIAL_NONE;
+                ClearPopup();
+                break;
+
+            case -1:
+                GameMultiplier = 1;
+                CurrentSpecial = SPECIAL_NONE;
+                ClearPopup();
+                break;
+
+            default:
+                break;
+        }
+
+        specialTimer--;
+
+        if(specialTimer == 0) {
+            CurrentSpecial = SPECIAL_NONE;
+        }
+    }
+
+
+    // Death variables
+    static uint32_t deadTimer = 0;
+    static const char* deathCause = 0;
+
+    // If timeout, same as dead
+    if(TimeOut && Dino.state != DINOSAUR_DEAD) {
+        deadTimer = 60;
+        deathCause = "    Hai esaurito il tempo!    ";
+        Dino.state = DINOSAUR_DEAD;
+    }
+
+    // If dead, show death screen
     if(Dino.state == DINOSAUR_DEAD) {
         LcdPutSprite(
             9, 6, 3, 3,
@@ -2431,10 +2940,14 @@ void GameRun() {
             0x0000, 0xFFFF
         );
 
+        // Show death cause
+        LcdPrintf(0, 64, 0xF800, 0xFFFF,
+            "%s", deathCause
+        );
+
         deadTimer--;
         if(deadTimer == 0) {
-            GameReset();
-            GameState = GAME_READY;
+            GameResetCall();
         }
 
         return;
@@ -2445,7 +2958,7 @@ void GameRun() {
         if(Dino.state == DINOSAUR_IDLE) {
             Dino.state = DINOSAUR_RUNNING;
 
-            Dino.position.y = 100;
+            Dino.position.y = 120;
             Dino.position.x = 40;
             Dino.verticalVelocity = 0;
             Dino.airborneState = 2; // Double jump!
@@ -2470,10 +2983,15 @@ void GameRun() {
         gravityTick++;
 
         // Ground collision
-        if(Dino.position.y <= 100) {
-            Dino.position.y = 100;
+        if(Dino.position.y <= 120) {
+            Dino.position.y = 120;
             Dino.verticalVelocity = 0;
             Dino.airborneState = 2;
+        }
+
+        // Sky collision
+        if(Dino.position.y >= 120 + 120) {
+            Dino.position.y = 120 + 120;
         }
     }
 
@@ -2489,7 +3007,14 @@ void GameRun() {
             if(ob->active) {
                 // Update position
                 ob->position.x -= GroundSpeed;
-                if(ob->position.x < -3 * 8) ob->active = 0;
+
+                // When off the screen
+                if(ob->position.x < -3 * 8) {
+                    // Deactivate
+                    ob->active = 0;
+                    ob->scored = 0;
+                    continue;
+                }
 
                 // Get sprite
                 SpriteData* data = &ObstacleDataTable[ob->type];
@@ -2508,8 +3033,26 @@ void GameRun() {
                     Dino.position, DinosaurDataTable[Dino.state].bounds,
                     ob->position, data->bounds
                 )) {
-                    deadTimer = 100;
+                    // Dino is dead by obstacle
+                    TimeOut = 1;
+                    deadTimer = 60;
+                    deathCause = (ob->type == OBSTACLE_BIRD) ?
+                        "Hai colpito uno pterodattilo! " : " Ti sei punto con un cactus!  ";
                     Dino.state = DINOSAUR_DEAD;
+                }
+
+                // After jump
+                if(!ob->scored
+                && ob->position.x + ObstacleDataTable[ob->type].bounds.x < Dino.position.x
+                && ob->position.y < Dino.position.y) {
+                    // Add score
+                    GameScore += GameMultiplier
+                        * (ob->type == OBSTACLE_BIRD ? 10 : 10);
+
+                    ob->scored = 1;
+
+                    if(ob->type == OBSTACLE_BIRD)
+                        ShowPopup(20, 1, "     Bonus pterodattilo!      ");
                 }
 
                 // Update last frame state
@@ -2524,7 +3067,12 @@ void GameRun() {
 
                 // Spawn obstacle
                 ob->active = 1;
-                ob->type = Random() % NUM_OBSTACLE_TYPES;
+                ob->scored = 0;
+
+                // Force more birds to appear
+                int bird = (Random() % 100 > 20);
+                if(bird) ob->type = OBSTACLE_BIRD;
+                else ob->type = Random() % NUM_OBSTACLE_TYPES;
 
                 // Birds fly
                 int dy = 0;
@@ -2532,7 +3080,7 @@ void GameRun() {
                     Random() % (50 - 0) + 0;
 
                 ob->position.x = 240;
-                ob->position.y = 100 + dy;
+                ob->position.y = 120 + dy;
                 ob->oldPosition = ob->position;
                 ob->oldSprite = &ObstacleDataTable[ob->type].sprites[0];
             }
@@ -2576,7 +3124,7 @@ void GameRun() {
             LcdPutSprite(
                 ground.u, ground.v, ground.w, ground.h,
                 i * tileWidth + groundDx,
-                320 - 100 + 3 * 8,
+                320 - 120 + 3 * 8,
                 0x0000, 0xFFFF
             );
         }
@@ -2586,6 +3134,30 @@ void GameRun() {
 // Pause state handler
 void GamePause() {
     LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Gioco in pausa");
+}
+
+// Statistic screen handler
+void GameStats() {
+    LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Schermata statistiche");
+
+    if(FixedScreenDrawn) return;
+    FixedScreenDrawn = 1;
+
+    // Draw stats screen
+    LcdClear(0xFFFF);
+
+    LcdPrintf(0, 64, 0xF800, 0xFFFF, "          Statistiche         ");
+    LcdPrintf(16 + 8, 64 + 32, 0x0000, 0xFFFF, "Record: %d", GameScoreRecord);
+    LcdPrintf(16 + 8, 64 + 48, 0x0000, 0xFFFF, "Tempo extra: %d.%d",
+        ExtraTime / 1000,
+        (ExtraTime % 1000) / 100
+    );
+    LcdRectangle(16, 48, 240 - 32, 128, 0x0000, 0xFFFF);
+
+
+    LcdPrintf(0, 192, 0x0000, 0xFFFF, "   - INT0 - Riprendi");
+    LcdPrintf(0, 192 + 16, 0x0000, 0xFFFF, "   - KEY2 - Salta");
+    LcdPrintf(0, 192 + 32, 0x0000, 0xFFFF, "   - KEY1 - Pausa");
 }
 
 
@@ -2612,8 +3184,11 @@ int main(void) {
     RitEnable();
     LcdInit(); // LCD initialization
     AdcInit(); // ADC initialization
+    TouchInit(); // Touch panel initialization
 
-    // Setup LCD
+    // Setup LCD and touch panel
+    LcdClear(0xFFFF);
+    TouchCalibrate();
     LcdClear(0xFFFF);
 
     // Setup timer 0
@@ -2634,10 +3209,36 @@ int main(void) {
     );
     TimerEnable(1);
 
+    // Setup timer 2
+    TimerInit(
+        2,
+        100 // enough to count seconds,
+        TIMER_REPEAT,
+        TimerCallback2
+    );
+    TimerEnable(2);
+
     // Setup button callbacks
     RitSetInputCallback(StartButtonCallback, BUTTON_INT0, INPUT_PRESS);
     RitSetInputCallback(PauseButtonCallback, BUTTON_KEY1, INPUT_PRESS);
     RitSetInputCallback(JumpButtonCallback, BUTTON_KEY2, INPUT_PRESS);
+
+    // Setup joystick press
+    RitSetInputCallback(CallbackCenter, JOYSTICK_SELECT, INPUT_PRESS);
+    RitSetInputCallback(CallbackUp, JOYSTICK_UP, INPUT_PRESS);
+    RitSetInputCallback(CallbackDown, JOYSTICK_DOWN, INPUT_PRESS);
+    RitSetInputCallback(CallbackLeft, JOYSTICK_LEFT, INPUT_PRESS);
+    RitSetInputCallback(CallbackRight, JOYSTICK_RIGHT, INPUT_PRESS);
+
+    // Setup joystick release
+    RitSetInputCallback(CallbackCenterRelease, JOYSTICK_SELECT, INPUT_RELEASE);
+    RitSetInputCallback(CallbackUpRelease, JOYSTICK_UP, INPUT_RELEASE);
+    RitSetInputCallback(CallbackDownRelease, JOYSTICK_DOWN, INPUT_RELEASE);
+    RitSetInputCallback(CallbackLeftRelease, JOYSTICK_LEFT, INPUT_RELEASE);
+    RitSetInputCallback(CallbackRightRelease, JOYSTICK_RIGHT, INPUT_RELEASE);
+
+    // First reset, just to be safe
+    GameResetCall();
 
     // Set power-down mode
     ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON |= 0x1;
@@ -2655,8 +3256,10 @@ int main(void) {
             JumpButtonPoll = 0;
 
             // Poll start button
-            if(StartButtonPoll && GameState == GAME_READY) {
-                    GameState = GAME_RUN;
+            if(StartButtonPoll
+            && (GameState == GAME_READY || GameState == GAME_STATISTIC)) {
+                GameState = GAME_RUN;
+                LcdClear(0xFFFF);
             }
             StartButtonPoll = 0;
 
@@ -2667,10 +3270,25 @@ int main(void) {
             }
             PauseButtonPoll = 0;
 
+            // Debounce extra time button
+            if(ExtraTimeTimer > 0) ExtraTimeTimer--;
+
+            // Poll statistic button
+            if(StatisticPoll && GameState == GAME_RUN) {
+                GameState = GAME_STATISTIC;
+            }
+            StatisticPoll = 0;
+
+            // Update screen drawn flag
+            if(GameState != GAME_READY && GameState != GAME_STATISTIC) {
+                FixedScreenDrawn = 0;
+            }
+
             switch(GameState) {
                     case GAME_READY: GameReady(); break;
                     case GAME_RUN: GameRun(); break;
                     case GAME_PAUSE: GamePause(); break;
+                    case GAME_STATISTIC: GameStats(); break;
 
                     default: break;
             }
