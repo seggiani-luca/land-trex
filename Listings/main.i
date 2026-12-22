@@ -5,8 +5,8 @@
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/main/main.c" 2
-# 1 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
-# 41 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 1 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
@@ -58,7 +58,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 106 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 # 1 "./Source/bsp/cmsis_core\\core_cm3.h" 1
 # 29 "./Source/bsp/cmsis_core\\core_cm3.h" 3
 
@@ -66,8 +66,8 @@ typedef enum IRQn
 
 
 
-# 1 "C:\\users\\luca\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\users\\luca\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\f515-ej011t\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\f515-ej011t\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -968,9 +968,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 1 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -987,8 +987,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 120 "C:/users/luca/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 108 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Users/f515-ej011t/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1850,7 +1850,7 @@ typedef void (*TimerCallback)(void);
 // Initialize timer
 void TimerInit(
     uint8_t timerNum,
-    uint32_t timerPeriod,
+    uint32_t timerPeriod, // in us
     TimerType type,
     TimerCallback cback
 );
@@ -1941,10 +1941,10 @@ void JoystickInit(void);
 
 
 
-# 1 "C:\\users\\luca\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdarg.h" 1 3
-# 40 "C:\\users\\luca\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdarg.h" 3
+# 1 "C:\\Users\\f515-ej011t\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdarg.h" 1 3
+# 40 "C:\\Users\\f515-ej011t\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdarg.h" 3
   typedef __builtin_va_list va_list;
-# 134 "C:\\users\\luca\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdarg.h" 3
+# 134 "C:\\Users\\f515-ej011t\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdarg.h" 3
      typedef va_list __gnuc_va_list;
 # 6 "./Source/lcd\\lcd.h" 2
 
@@ -2126,6 +2126,2521 @@ void TouchButton(
     TouchCallback cback
 );
 # 10 "Source/main/main.c" 2
+# 1 "./Source/dac\\dac.h" 1
+
+
+
+
+
+// Initializes the DAC
+void DacInit(void);
+
+// Writes value 0-1023 to DAC
+void DacWrite(uint16_t val);
+
+// Sample rate of DAC (in Hz)
+
+
+// Type for audio sampler functions
+typedef struct DacAudioChannel DacAudioChannel;
+typedef uint32_t (*DacSampler)(DacAudioChannel* channel);
+
+// Definition of settings per audio channel
+typedef struct {
+ // Normal channel settings
+ uint32_t frequency; // in Hertz, below half the sampling rate to make Nyquist happy
+ uint32_t velocity; // velocity, must be in range [0-1023]
+
+ // Sampler-specific settings
+ uint32_t pwm; // PWM of pulse wave, over 100
+} DacChannelSettings;
+
+// Definition of audio channel
+struct DacAudioChannel {
+ // Sampler function
+ DacSampler sampler;
+
+ // Channel settings
+ DacChannelSettings settings;
+
+ // Channel phase
+ uint32_t phase;
+};
+
+// Sawtooth wave sampler
+uint32_t SawtoothSampler(DacAudioChannel* channel);
+
+// Pulse wave sampler
+uint32_t PulseSampler(DacAudioChannel* channel);
+
+// Triangle wave sampler
+uint32_t TriangleSampler(DacAudioChannel* channel);
+
+// Number of DAC audio channels
+
+
+// Channel table
+extern DacAudioChannel DacChannelTable[3];
+
+// Possible affected values by note event
+
+
+
+
+
+// Global volume divisor
+
+
+// Definition of note event
+typedef struct __attribute__((packed)) {
+    uint16_t tick : 12;
+    uint16_t channel: 2;
+    uint16_t effect : 3;
+    uint16_t value : 7;
+} DacNoteEvent;
+
+// Sentinel for end of sequence
+
+
+// Update rate of DAC sequencer (in Hz)
+
+
+// Channel designated to SFX
+
+
+// A sequence is a series of note events
+typedef DacNoteEvent* DacSequence;
+
+// Callback for sequence playback
+// Just call this in a timer at 22050 // not CD quality but low enough to keep the game code running and listen to the music
+void DacSequenceCallback();
+
+// Stops current DAC sequence
+void DacSequenceStop();
+
+// Sets current DAC sequence
+void DacSetSequence(DacSequence sequence);
+
+// Plays sound on top of music
+void DacSoundEffect(DacSequence sequence);
+# 11 "Source/main/main.c" 2
+# 1 "./Source/dac\\sequence.h" 1
+
+
+// Auto-generated by Scripts/Midi/convert_midi.py
+// Sequences in this file are:
+// Commando_High_Score.mid
+// Monty_On_The_Run.mid
+// The_M_U_L_E.mid
+
+DacNoteEvent Commando_High_Score[] = {
+    { 0 , 1 , 3 , 12 },
+    { 0 , 2 , 3 , 25 },
+    { 0 , 0 , 1 , 43 }, // Measure: 1, Beat: 1: Sixteenth: 1
+    { 0 , 0 , 2 , 115 },
+    { 0 , 2 , 1 , 55 },
+    { 0 , 2 , 2 , 115 },
+                                                        // Measure: 1, Beat: 1: Sixteenth: 2
+    { 2 , 2 , 2 , 78 }, // Measure: 1, Beat: 1: Sixteenth: 3
+                                                        // Measure: 1, Beat: 1: Sixteenth: 4
+    { 4 , 0 , 2 , 0 }, // Measure: 1, Beat: 2: Sixteenth: 1
+    { 4 , 2 , 1 , 62 },
+    { 4 , 2 , 2 , 115 },
+                                                        // Measure: 1, Beat: 2: Sixteenth: 2
+    { 6 , 2 , 2 , 78 }, // Measure: 1, Beat: 2: Sixteenth: 3
+                                                        // Measure: 1, Beat: 2: Sixteenth: 4
+    { 8 , 0 , 1 , 55 }, // Measure: 1, Beat: 3: Sixteenth: 1
+    { 8 , 0 , 2 , 115 },
+    { 8 , 2 , 1 , 67 },
+    { 8 , 2 , 2 , 115 },
+    { 9 , 0 , 2 , 0 }, // Measure: 1, Beat: 3: Sixteenth: 2
+    { 10 , 2 , 2 , 78 }, // Measure: 1, Beat: 3: Sixteenth: 3
+                                                        // Measure: 1, Beat: 3: Sixteenth: 4
+    { 12 , 0 , 1 , 43 }, // Measure: 1, Beat: 4: Sixteenth: 1
+    { 12 , 0 , 2 , 115 },
+    { 12 , 2 , 1 , 62 },
+    { 12 , 2 , 2 , 115 },
+                                                        // Measure: 1, Beat: 4: Sixteenth: 2
+    { 14 , 0 , 2 , 0 }, // Measure: 1, Beat: 4: Sixteenth: 3
+    { 14 , 2 , 2 , 78 },
+                                                        // Measure: 1, Beat: 4: Sixteenth: 4
+    { 16 , 0 , 2 , 115 }, // Measure: 2, Beat: 1: Sixteenth: 1
+    { 16 , 2 , 1 , 67 },
+    { 16 , 2 , 2 , 115 },
+                                                        // Measure: 2, Beat: 1: Sixteenth: 2
+    { 18 , 2 , 2 , 78 }, // Measure: 2, Beat: 1: Sixteenth: 3
+                                                        // Measure: 2, Beat: 1: Sixteenth: 4
+    { 20 , 0 , 2 , 0 }, // Measure: 2, Beat: 2: Sixteenth: 1
+    { 20 , 2 , 2 , 115 },
+                                                        // Measure: 2, Beat: 2: Sixteenth: 2
+    { 22 , 2 , 2 , 78 }, // Measure: 2, Beat: 2: Sixteenth: 3
+                                                        // Measure: 2, Beat: 2: Sixteenth: 4
+    { 24 , 0 , 1 , 55 }, // Measure: 2, Beat: 3: Sixteenth: 1
+    { 24 , 0 , 2 , 115 },
+    { 24 , 2 , 1 , 62 },
+    { 24 , 2 , 2 , 115 },
+    { 25 , 0 , 2 , 0 }, // Measure: 2, Beat: 3: Sixteenth: 2
+    { 26 , 2 , 2 , 78 }, // Measure: 2, Beat: 3: Sixteenth: 3
+                                                        // Measure: 2, Beat: 3: Sixteenth: 4
+    { 28 , 2 , 1 , 67 }, // Measure: 2, Beat: 4: Sixteenth: 1
+    { 28 , 2 , 2 , 115 },
+                                                        // Measure: 2, Beat: 4: Sixteenth: 2
+    { 30 , 2 , 2 , 78 }, // Measure: 2, Beat: 4: Sixteenth: 3
+                                                        // Measure: 2, Beat: 4: Sixteenth: 4
+    { 32 , 0 , 1 , 43 }, // Measure: 3, Beat: 1: Sixteenth: 1
+    { 32 , 0 , 2 , 115 },
+    { 32 , 2 , 1 , 55 },
+    { 32 , 2 , 2 , 115 },
+                                                        // Measure: 3, Beat: 1: Sixteenth: 2
+    { 34 , 2 , 2 , 78 }, // Measure: 3, Beat: 1: Sixteenth: 3
+                                                        // Measure: 3, Beat: 1: Sixteenth: 4
+    { 36 , 0 , 2 , 0 }, // Measure: 3, Beat: 2: Sixteenth: 1
+    { 36 , 2 , 1 , 62 },
+    { 36 , 2 , 2 , 115 },
+                                                        // Measure: 3, Beat: 2: Sixteenth: 2
+    { 38 , 2 , 2 , 78 }, // Measure: 3, Beat: 2: Sixteenth: 3
+                                                        // Measure: 3, Beat: 2: Sixteenth: 4
+    { 40 , 0 , 1 , 55 }, // Measure: 3, Beat: 3: Sixteenth: 1
+    { 40 , 0 , 2 , 115 },
+    { 40 , 2 , 1 , 67 },
+    { 40 , 2 , 2 , 115 },
+    { 41 , 0 , 2 , 0 }, // Measure: 3, Beat: 3: Sixteenth: 2
+    { 42 , 2 , 2 , 78 }, // Measure: 3, Beat: 3: Sixteenth: 3
+                                                        // Measure: 3, Beat: 3: Sixteenth: 4
+    { 44 , 0 , 1 , 43 }, // Measure: 3, Beat: 4: Sixteenth: 1
+    { 44 , 0 , 2 , 115 },
+    { 44 , 2 , 1 , 62 },
+    { 44 , 2 , 2 , 115 },
+                                                        // Measure: 3, Beat: 4: Sixteenth: 2
+    { 46 , 0 , 2 , 0 }, // Measure: 3, Beat: 4: Sixteenth: 3
+    { 46 , 2 , 2 , 78 },
+                                                        // Measure: 3, Beat: 4: Sixteenth: 4
+    { 48 , 0 , 2 , 115 }, // Measure: 4, Beat: 1: Sixteenth: 1
+    { 48 , 2 , 1 , 67 },
+    { 48 , 2 , 2 , 115 },
+                                                        // Measure: 4, Beat: 1: Sixteenth: 2
+    { 50 , 2 , 2 , 78 }, // Measure: 4, Beat: 1: Sixteenth: 3
+                                                        // Measure: 4, Beat: 1: Sixteenth: 4
+    { 52 , 0 , 2 , 0 }, // Measure: 4, Beat: 2: Sixteenth: 1
+    { 52 , 2 , 2 , 115 },
+                                                        // Measure: 4, Beat: 2: Sixteenth: 2
+    { 54 , 2 , 2 , 78 }, // Measure: 4, Beat: 2: Sixteenth: 3
+                                                        // Measure: 4, Beat: 2: Sixteenth: 4
+    { 56 , 0 , 1 , 55 }, // Measure: 4, Beat: 3: Sixteenth: 1
+    { 56 , 0 , 2 , 115 },
+    { 56 , 2 , 1 , 62 },
+    { 56 , 2 , 2 , 115 },
+    { 57 , 0 , 2 , 0 }, // Measure: 4, Beat: 3: Sixteenth: 2
+    { 58 , 2 , 2 , 78 }, // Measure: 4, Beat: 3: Sixteenth: 3
+                                                        // Measure: 4, Beat: 3: Sixteenth: 4
+    { 60 , 2 , 1 , 67 }, // Measure: 4, Beat: 4: Sixteenth: 1
+    { 60 , 2 , 2 , 115 },
+                                                        // Measure: 4, Beat: 4: Sixteenth: 2
+    { 62 , 2 , 2 , 78 }, // Measure: 4, Beat: 4: Sixteenth: 3
+                                                        // Measure: 4, Beat: 4: Sixteenth: 4
+    { 64 , 0 , 1 , 43 }, // Measure: 5, Beat: 1: Sixteenth: 1
+    { 64 , 0 , 2 , 115 },
+    { 64 , 1 , 1 , 95 },
+    { 64 , 1 , 2 , 127 },
+    { 64 , 2 , 1 , 55 },
+    { 64 , 2 , 2 , 115 },
+    { 65 , 1 , 1 , 83 }, // Measure: 5, Beat: 1: Sixteenth: 2
+    { 66 , 2 , 2 , 78 }, // Measure: 5, Beat: 1: Sixteenth: 3
+                                                        // Measure: 5, Beat: 1: Sixteenth: 4
+    { 68 , 0 , 2 , 0 }, // Measure: 5, Beat: 2: Sixteenth: 1
+    { 68 , 2 , 1 , 62 },
+    { 68 , 2 , 2 , 115 },
+                                                        // Measure: 5, Beat: 2: Sixteenth: 2
+    { 70 , 2 , 2 , 78 }, // Measure: 5, Beat: 2: Sixteenth: 3
+                                                        // Measure: 5, Beat: 2: Sixteenth: 4
+    { 72 , 0 , 1 , 55 }, // Measure: 5, Beat: 3: Sixteenth: 1
+    { 72 , 0 , 2 , 115 },
+    { 72 , 2 , 1 , 67 },
+    { 72 , 2 , 2 , 115 },
+    { 73 , 0 , 2 , 0 }, // Measure: 5, Beat: 3: Sixteenth: 2
+    { 74 , 2 , 2 , 78 }, // Measure: 5, Beat: 3: Sixteenth: 3
+                                                        // Measure: 5, Beat: 3: Sixteenth: 4
+    { 76 , 0 , 1 , 43 }, // Measure: 5, Beat: 4: Sixteenth: 1
+    { 76 , 0 , 2 , 115 },
+    { 76 , 2 , 1 , 62 },
+    { 76 , 2 , 2 , 115 },
+                                                        // Measure: 5, Beat: 4: Sixteenth: 2
+    { 78 , 0 , 2 , 0 }, // Measure: 5, Beat: 4: Sixteenth: 3
+    { 78 , 2 , 2 , 78 },
+                                                        // Measure: 5, Beat: 4: Sixteenth: 4
+    { 80 , 0 , 2 , 115 }, // Measure: 6, Beat: 1: Sixteenth: 1
+    { 80 , 2 , 1 , 67 },
+    { 80 , 2 , 2 , 115 },
+                                                        // Measure: 6, Beat: 1: Sixteenth: 2
+    { 82 , 2 , 2 , 78 }, // Measure: 6, Beat: 1: Sixteenth: 3
+    { 83 , 0 , 2 , 0 }, // Measure: 6, Beat: 1: Sixteenth: 4
+    { 84 , 0 , 2 , 115 }, // Measure: 6, Beat: 2: Sixteenth: 1
+    { 84 , 2 , 2 , 115 },
+                                                        // Measure: 6, Beat: 2: Sixteenth: 2
+    { 86 , 0 , 2 , 0 }, // Measure: 6, Beat: 2: Sixteenth: 3
+    { 86 , 2 , 2 , 78 },
+                                                        // Measure: 6, Beat: 2: Sixteenth: 4
+    { 88 , 0 , 1 , 55 }, // Measure: 6, Beat: 3: Sixteenth: 1
+    { 88 , 0 , 2 , 115 },
+    { 88 , 1 , 1 , 93 },
+    { 88 , 2 , 1 , 62 },
+    { 88 , 2 , 2 , 115 },
+    { 89 , 0 , 2 , 0 }, // Measure: 6, Beat: 3: Sixteenth: 2
+    { 89 , 1 , 1 , 81 },
+    { 90 , 2 , 2 , 78 }, // Measure: 6, Beat: 3: Sixteenth: 3
+                                                        // Measure: 6, Beat: 3: Sixteenth: 4
+    { 92 , 0 , 1 , 43 }, // Measure: 6, Beat: 4: Sixteenth: 1
+    { 92 , 0 , 2 , 115 },
+    { 92 , 2 , 1 , 67 },
+    { 92 , 2 , 2 , 115 },
+                                                        // Measure: 6, Beat: 4: Sixteenth: 2
+    { 94 , 0 , 2 , 0 }, // Measure: 6, Beat: 4: Sixteenth: 3
+    { 94 , 2 , 2 , 78 },
+                                                        // Measure: 6, Beat: 4: Sixteenth: 4
+    { 96 , 0 , 1 , 41 }, // Measure: 7, Beat: 1: Sixteenth: 1
+    { 96 , 0 , 2 , 115 },
+    { 96 , 1 , 1 , 96 },
+    { 96 , 2 , 1 , 53 },
+    { 96 , 2 , 2 , 115 },
+    { 97 , 1 , 1 , 84 }, // Measure: 7, Beat: 1: Sixteenth: 2
+    { 98 , 2 , 2 , 78 }, // Measure: 7, Beat: 1: Sixteenth: 3
+                                                        // Measure: 7, Beat: 1: Sixteenth: 4
+    { 100 , 0 , 2 , 0 }, // Measure: 7, Beat: 2: Sixteenth: 1
+    { 100 , 1 , 1 , 95 },
+    { 100 , 2 , 1 , 62 },
+    { 100 , 2 , 2 , 115 },
+    { 101 , 1 , 1 , 83 }, // Measure: 7, Beat: 2: Sixteenth: 2
+    { 102 , 2 , 2 , 78 }, // Measure: 7, Beat: 2: Sixteenth: 3
+                                                        // Measure: 7, Beat: 2: Sixteenth: 4
+    { 104 , 0 , 1 , 53 }, // Measure: 7, Beat: 3: Sixteenth: 1
+    { 104 , 0 , 2 , 115 },
+    { 104 , 2 , 1 , 67 },
+    { 104 , 2 , 2 , 115 },
+    { 105 , 0 , 2 , 0 }, // Measure: 7, Beat: 3: Sixteenth: 2
+    { 106 , 2 , 2 , 78 }, // Measure: 7, Beat: 3: Sixteenth: 3
+                                                        // Measure: 7, Beat: 3: Sixteenth: 4
+    { 108 , 0 , 1 , 41 }, // Measure: 7, Beat: 4: Sixteenth: 1
+    { 108 , 0 , 2 , 115 },
+    { 108 , 1 , 1 , 93 },
+    { 108 , 2 , 1 , 62 },
+    { 108 , 2 , 2 , 115 },
+    { 109 , 1 , 1 , 81 }, // Measure: 7, Beat: 4: Sixteenth: 2
+    { 110 , 0 , 2 , 0 }, // Measure: 7, Beat: 4: Sixteenth: 3
+    { 110 , 2 , 2 , 78 },
+                                                        // Measure: 7, Beat: 4: Sixteenth: 4
+    { 112 , 0 , 2 , 115 }, // Measure: 8, Beat: 1: Sixteenth: 1
+    { 112 , 2 , 1 , 67 },
+    { 112 , 2 , 2 , 115 },
+                                                        // Measure: 8, Beat: 1: Sixteenth: 2
+    { 114 , 2 , 2 , 78 }, // Measure: 8, Beat: 1: Sixteenth: 3
+    { 115 , 0 , 2 , 0 }, // Measure: 8, Beat: 1: Sixteenth: 4
+    { 116 , 0 , 2 , 115 }, // Measure: 8, Beat: 2: Sixteenth: 1
+    { 116 , 2 , 2 , 115 },
+                                                        // Measure: 8, Beat: 2: Sixteenth: 2
+    { 118 , 0 , 2 , 0 }, // Measure: 8, Beat: 2: Sixteenth: 3
+    { 118 , 2 , 2 , 78 },
+                                                        // Measure: 8, Beat: 2: Sixteenth: 4
+    { 120 , 0 , 1 , 53 }, // Measure: 8, Beat: 3: Sixteenth: 1
+    { 120 , 0 , 2 , 115 },
+    { 120 , 1 , 1 , 95 },
+    { 120 , 2 , 1 , 62 },
+    { 120 , 2 , 2 , 115 },
+    { 121 , 0 , 2 , 0 }, // Measure: 8, Beat: 3: Sixteenth: 2
+    { 121 , 1 , 1 , 83 },
+    { 122 , 2 , 2 , 78 }, // Measure: 8, Beat: 3: Sixteenth: 3
+                                                        // Measure: 8, Beat: 3: Sixteenth: 4
+    { 124 , 0 , 1 , 41 }, // Measure: 8, Beat: 4: Sixteenth: 1
+    { 124 , 0 , 2 , 115 },
+    { 124 , 1 , 1 , 91 },
+    { 124 , 2 , 1 , 67 },
+    { 124 , 2 , 2 , 115 },
+    { 125 , 1 , 1 , 79 }, // Measure: 8, Beat: 4: Sixteenth: 2
+    { 126 , 0 , 2 , 0 }, // Measure: 8, Beat: 4: Sixteenth: 3
+    { 126 , 2 , 2 , 78 },
+                                                        // Measure: 8, Beat: 4: Sixteenth: 4
+    { 128 , 0 , 1 , 36 }, // Measure: 9, Beat: 1: Sixteenth: 1
+    { 128 , 0 , 2 , 115 },
+    { 128 , 2 , 1 , 48 },
+    { 128 , 2 , 2 , 115 },
+                                                        // Measure: 9, Beat: 1: Sixteenth: 2
+    { 130 , 2 , 2 , 78 }, // Measure: 9, Beat: 1: Sixteenth: 3
+                                                        // Measure: 9, Beat: 1: Sixteenth: 4
+    { 132 , 0 , 2 , 0 }, // Measure: 9, Beat: 2: Sixteenth: 1
+    { 132 , 2 , 1 , 62 },
+    { 132 , 2 , 2 , 115 },
+                                                        // Measure: 9, Beat: 2: Sixteenth: 2
+    { 134 , 2 , 2 , 78 }, // Measure: 9, Beat: 2: Sixteenth: 3
+                                                        // Measure: 9, Beat: 2: Sixteenth: 4
+    { 136 , 0 , 1 , 52 }, // Measure: 9, Beat: 3: Sixteenth: 1
+    { 136 , 0 , 2 , 115 },
+    { 136 , 2 , 1 , 67 },
+    { 136 , 2 , 2 , 115 },
+    { 137 , 0 , 2 , 0 }, // Measure: 9, Beat: 3: Sixteenth: 2
+    { 138 , 2 , 2 , 78 }, // Measure: 9, Beat: 3: Sixteenth: 3
+                                                        // Measure: 9, Beat: 3: Sixteenth: 4
+    { 140 , 0 , 1 , 36 }, // Measure: 9, Beat: 4: Sixteenth: 1
+    { 140 , 0 , 2 , 115 },
+    { 140 , 2 , 1 , 62 },
+    { 140 , 2 , 2 , 115 },
+                                                        // Measure: 9, Beat: 4: Sixteenth: 2
+    { 142 , 0 , 2 , 0 }, // Measure: 9, Beat: 4: Sixteenth: 3
+    { 142 , 2 , 2 , 78 },
+                                                        // Measure: 9, Beat: 4: Sixteenth: 4
+    { 144 , 0 , 2 , 115 }, // Measure: 10, Beat: 1: Sixteenth: 1
+    { 144 , 2 , 1 , 67 },
+    { 144 , 2 , 2 , 115 },
+                                                        // Measure: 10, Beat: 1: Sixteenth: 2
+    { 146 , 2 , 2 , 78 }, // Measure: 10, Beat: 1: Sixteenth: 3
+    { 147 , 0 , 2 , 0 }, // Measure: 10, Beat: 1: Sixteenth: 4
+    { 148 , 0 , 2 , 115 }, // Measure: 10, Beat: 2: Sixteenth: 1
+    { 148 , 2 , 2 , 115 },
+                                                        // Measure: 10, Beat: 2: Sixteenth: 2
+    { 150 , 0 , 2 , 0 }, // Measure: 10, Beat: 2: Sixteenth: 3
+    { 150 , 2 , 2 , 78 },
+                                                        // Measure: 10, Beat: 2: Sixteenth: 4
+    { 152 , 0 , 1 , 52 }, // Measure: 10, Beat: 3: Sixteenth: 1
+    { 152 , 0 , 2 , 115 },
+    { 152 , 1 , 1 , 91 },
+    { 152 , 2 , 1 , 62 },
+    { 152 , 2 , 2 , 115 },
+    { 153 , 0 , 2 , 0 }, // Measure: 10, Beat: 3: Sixteenth: 2
+    { 153 , 1 , 1 , 79 },
+    { 154 , 2 , 2 , 78 }, // Measure: 10, Beat: 3: Sixteenth: 3
+                                                        // Measure: 10, Beat: 3: Sixteenth: 4
+    { 156 , 0 , 1 , 36 }, // Measure: 10, Beat: 4: Sixteenth: 1
+    { 156 , 0 , 2 , 115 },
+    { 156 , 2 , 1 , 67 },
+    { 156 , 2 , 2 , 115 },
+                                                        // Measure: 10, Beat: 4: Sixteenth: 2
+    { 158 , 0 , 2 , 0 }, // Measure: 10, Beat: 4: Sixteenth: 3
+    { 158 , 2 , 2 , 78 },
+                                                        // Measure: 10, Beat: 4: Sixteenth: 4
+    { 160 , 0 , 1 , 38 }, // Measure: 11, Beat: 1: Sixteenth: 1
+    { 160 , 0 , 2 , 115 },
+    { 160 , 1 , 1 , 91 },
+    { 160 , 2 , 1 , 50 },
+    { 160 , 2 , 2 , 115 },
+    { 161 , 1 , 1 , 79 }, // Measure: 11, Beat: 1: Sixteenth: 2
+    { 162 , 2 , 2 , 78 }, // Measure: 11, Beat: 1: Sixteenth: 3
+                                                        // Measure: 11, Beat: 1: Sixteenth: 4
+    { 164 , 0 , 2 , 0 }, // Measure: 11, Beat: 2: Sixteenth: 1
+    { 164 , 1 , 1 , 90 },
+    { 164 , 2 , 1 , 62 },
+    { 164 , 2 , 2 , 115 },
+    { 165 , 1 , 1 , 78 }, // Measure: 11, Beat: 2: Sixteenth: 2
+    { 166 , 2 , 2 , 78 }, // Measure: 11, Beat: 2: Sixteenth: 3
+                                                        // Measure: 11, Beat: 2: Sixteenth: 4
+    { 168 , 0 , 1 , 50 }, // Measure: 11, Beat: 3: Sixteenth: 1
+    { 168 , 0 , 2 , 115 },
+    { 168 , 2 , 1 , 67 },
+    { 168 , 2 , 2 , 115 },
+    { 169 , 0 , 2 , 0 }, // Measure: 11, Beat: 3: Sixteenth: 2
+    { 170 , 2 , 2 , 78 }, // Measure: 11, Beat: 3: Sixteenth: 3
+                                                        // Measure: 11, Beat: 3: Sixteenth: 4
+    { 172 , 0 , 1 , 38 }, // Measure: 11, Beat: 4: Sixteenth: 1
+    { 172 , 0 , 2 , 115 },
+    { 172 , 1 , 1 , 88 },
+    { 172 , 2 , 1 , 62 },
+    { 172 , 2 , 2 , 115 },
+    { 173 , 1 , 1 , 76 }, // Measure: 11, Beat: 4: Sixteenth: 2
+    { 174 , 0 , 2 , 0 }, // Measure: 11, Beat: 4: Sixteenth: 3
+    { 174 , 2 , 2 , 78 },
+                                                        // Measure: 11, Beat: 4: Sixteenth: 4
+    { 176 , 0 , 2 , 115 }, // Measure: 12, Beat: 1: Sixteenth: 1
+    { 176 , 2 , 1 , 67 },
+    { 176 , 2 , 2 , 115 },
+                                                        // Measure: 12, Beat: 1: Sixteenth: 2
+    { 178 , 2 , 2 , 78 }, // Measure: 12, Beat: 1: Sixteenth: 3
+    { 179 , 0 , 2 , 0 }, // Measure: 12, Beat: 1: Sixteenth: 4
+    { 180 , 0 , 2 , 115 }, // Measure: 12, Beat: 2: Sixteenth: 1
+    { 180 , 2 , 2 , 115 },
+                                                        // Measure: 12, Beat: 2: Sixteenth: 2
+    { 182 , 0 , 2 , 0 }, // Measure: 12, Beat: 2: Sixteenth: 3
+    { 182 , 2 , 2 , 78 },
+                                                        // Measure: 12, Beat: 2: Sixteenth: 4
+    { 184 , 0 , 1 , 50 }, // Measure: 12, Beat: 3: Sixteenth: 1
+    { 184 , 0 , 2 , 115 },
+    { 184 , 1 , 1 , 91 },
+    { 184 , 2 , 1 , 62 },
+    { 184 , 2 , 2 , 115 },
+    { 185 , 0 , 2 , 0 }, // Measure: 12, Beat: 3: Sixteenth: 2
+    { 185 , 1 , 1 , 79 },
+    { 186 , 2 , 2 , 78 }, // Measure: 12, Beat: 3: Sixteenth: 3
+                                                        // Measure: 12, Beat: 3: Sixteenth: 4
+    { 188 , 0 , 1 , 38 }, // Measure: 12, Beat: 4: Sixteenth: 1
+    { 188 , 0 , 2 , 115 },
+    { 188 , 1 , 1 , 93 },
+    { 188 , 2 , 1 , 67 },
+    { 188 , 2 , 2 , 115 },
+    { 189 , 1 , 1 , 81 }, // Measure: 12, Beat: 4: Sixteenth: 2
+    { 190 , 0 , 2 , 0 }, // Measure: 12, Beat: 4: Sixteenth: 3
+    { 190 , 2 , 2 , 78 },
+                                                        // Measure: 12, Beat: 4: Sixteenth: 4
+    { 192 , 0 , 1 , 43 }, // Measure: 13, Beat: 1: Sixteenth: 1
+    { 192 , 0 , 2 , 115 },
+    { 192 , 1 , 1 , 95 },
+    { 192 , 2 , 1 , 55 },
+    { 192 , 2 , 2 , 115 },
+    { 193 , 1 , 1 , 83 }, // Measure: 13, Beat: 1: Sixteenth: 2
+    { 194 , 2 , 2 , 78 }, // Measure: 13, Beat: 1: Sixteenth: 3
+                                                        // Measure: 13, Beat: 1: Sixteenth: 4
+    { 196 , 0 , 2 , 0 }, // Measure: 13, Beat: 2: Sixteenth: 1
+    { 196 , 2 , 1 , 62 },
+    { 196 , 2 , 2 , 115 },
+                                                        // Measure: 13, Beat: 2: Sixteenth: 2
+    { 198 , 2 , 2 , 78 }, // Measure: 13, Beat: 2: Sixteenth: 3
+                                                        // Measure: 13, Beat: 2: Sixteenth: 4
+    { 200 , 0 , 1 , 55 }, // Measure: 13, Beat: 3: Sixteenth: 1
+    { 200 , 0 , 2 , 115 },
+    { 200 , 2 , 1 , 67 },
+    { 200 , 2 , 2 , 115 },
+    { 201 , 0 , 2 , 0 }, // Measure: 13, Beat: 3: Sixteenth: 2
+    { 202 , 2 , 2 , 78 }, // Measure: 13, Beat: 3: Sixteenth: 3
+                                                        // Measure: 13, Beat: 3: Sixteenth: 4
+    { 204 , 0 , 1 , 43 }, // Measure: 13, Beat: 4: Sixteenth: 1
+    { 204 , 0 , 2 , 115 },
+    { 204 , 2 , 1 , 62 },
+    { 204 , 2 , 2 , 115 },
+                                                        // Measure: 13, Beat: 4: Sixteenth: 2
+    { 206 , 0 , 2 , 0 }, // Measure: 13, Beat: 4: Sixteenth: 3
+    { 206 , 2 , 2 , 78 },
+                                                        // Measure: 13, Beat: 4: Sixteenth: 4
+    { 208 , 0 , 2 , 115 }, // Measure: 14, Beat: 1: Sixteenth: 1
+    { 208 , 2 , 1 , 67 },
+    { 208 , 2 , 2 , 115 },
+                                                        // Measure: 14, Beat: 1: Sixteenth: 2
+    { 210 , 2 , 2 , 78 }, // Measure: 14, Beat: 1: Sixteenth: 3
+    { 211 , 0 , 2 , 0 }, // Measure: 14, Beat: 1: Sixteenth: 4
+    { 212 , 0 , 2 , 115 }, // Measure: 14, Beat: 2: Sixteenth: 1
+    { 212 , 2 , 2 , 115 },
+                                                        // Measure: 14, Beat: 2: Sixteenth: 2
+    { 214 , 0 , 2 , 0 }, // Measure: 14, Beat: 2: Sixteenth: 3
+    { 214 , 2 , 2 , 78 },
+                                                        // Measure: 14, Beat: 2: Sixteenth: 4
+    { 216 , 0 , 1 , 55 }, // Measure: 14, Beat: 3: Sixteenth: 1
+    { 216 , 0 , 2 , 115 },
+    { 216 , 1 , 1 , 93 },
+    { 216 , 2 , 1 , 62 },
+    { 216 , 2 , 2 , 115 },
+    { 217 , 0 , 2 , 0 }, // Measure: 14, Beat: 3: Sixteenth: 2
+    { 217 , 1 , 1 , 81 },
+    { 218 , 2 , 2 , 78 }, // Measure: 14, Beat: 3: Sixteenth: 3
+                                                        // Measure: 14, Beat: 3: Sixteenth: 4
+    { 220 , 0 , 1 , 43 }, // Measure: 14, Beat: 4: Sixteenth: 1
+    { 220 , 0 , 2 , 115 },
+    { 220 , 2 , 1 , 67 },
+    { 220 , 2 , 2 , 115 },
+                                                        // Measure: 14, Beat: 4: Sixteenth: 2
+    { 222 , 0 , 2 , 0 }, // Measure: 14, Beat: 4: Sixteenth: 3
+    { 222 , 2 , 2 , 78 },
+                                                        // Measure: 14, Beat: 4: Sixteenth: 4
+    { 224 , 0 , 1 , 41 }, // Measure: 15, Beat: 1: Sixteenth: 1
+    { 224 , 0 , 2 , 115 },
+    { 224 , 1 , 1 , 96 },
+    { 224 , 2 , 1 , 53 },
+    { 224 , 2 , 2 , 115 },
+    { 225 , 1 , 1 , 84 }, // Measure: 15, Beat: 1: Sixteenth: 2
+    { 226 , 2 , 2 , 78 }, // Measure: 15, Beat: 1: Sixteenth: 3
+                                                        // Measure: 15, Beat: 1: Sixteenth: 4
+    { 228 , 0 , 2 , 0 }, // Measure: 15, Beat: 2: Sixteenth: 1
+    { 228 , 1 , 1 , 95 },
+    { 228 , 2 , 1 , 62 },
+    { 228 , 2 , 2 , 115 },
+    { 229 , 1 , 1 , 83 }, // Measure: 15, Beat: 2: Sixteenth: 2
+    { 230 , 2 , 2 , 78 }, // Measure: 15, Beat: 2: Sixteenth: 3
+                                                        // Measure: 15, Beat: 2: Sixteenth: 4
+    { 232 , 0 , 1 , 53 }, // Measure: 15, Beat: 3: Sixteenth: 1
+    { 232 , 0 , 2 , 115 },
+    { 232 , 2 , 1 , 67 },
+    { 232 , 2 , 2 , 115 },
+    { 233 , 0 , 2 , 0 }, // Measure: 15, Beat: 3: Sixteenth: 2
+    { 234 , 2 , 2 , 78 }, // Measure: 15, Beat: 3: Sixteenth: 3
+                                                        // Measure: 15, Beat: 3: Sixteenth: 4
+    { 236 , 0 , 1 , 41 }, // Measure: 15, Beat: 4: Sixteenth: 1
+    { 236 , 0 , 2 , 115 },
+    { 236 , 1 , 1 , 93 },
+    { 236 , 2 , 1 , 62 },
+    { 236 , 2 , 2 , 115 },
+    { 237 , 1 , 1 , 81 }, // Measure: 15, Beat: 4: Sixteenth: 2
+    { 238 , 0 , 2 , 0 }, // Measure: 15, Beat: 4: Sixteenth: 3
+    { 238 , 2 , 2 , 78 },
+                                                        // Measure: 15, Beat: 4: Sixteenth: 4
+    { 240 , 0 , 2 , 115 }, // Measure: 16, Beat: 1: Sixteenth: 1
+    { 240 , 2 , 1 , 67 },
+    { 240 , 2 , 2 , 115 },
+                                                        // Measure: 16, Beat: 1: Sixteenth: 2
+    { 242 , 2 , 2 , 78 }, // Measure: 16, Beat: 1: Sixteenth: 3
+    { 243 , 0 , 2 , 0 }, // Measure: 16, Beat: 1: Sixteenth: 4
+    { 244 , 0 , 2 , 115 }, // Measure: 16, Beat: 2: Sixteenth: 1
+    { 244 , 2 , 2 , 115 },
+                                                        // Measure: 16, Beat: 2: Sixteenth: 2
+    { 246 , 0 , 2 , 0 }, // Measure: 16, Beat: 2: Sixteenth: 3
+    { 246 , 2 , 2 , 78 },
+                                                        // Measure: 16, Beat: 2: Sixteenth: 4
+    { 248 , 0 , 1 , 53 }, // Measure: 16, Beat: 3: Sixteenth: 1
+    { 248 , 0 , 2 , 115 },
+    { 248 , 1 , 1 , 95 },
+    { 248 , 2 , 1 , 62 },
+    { 248 , 2 , 2 , 115 },
+    { 249 , 0 , 2 , 0 }, // Measure: 16, Beat: 3: Sixteenth: 2
+    { 249 , 1 , 1 , 83 },
+    { 250 , 2 , 2 , 78 }, // Measure: 16, Beat: 3: Sixteenth: 3
+                                                        // Measure: 16, Beat: 3: Sixteenth: 4
+    { 252 , 0 , 1 , 41 }, // Measure: 16, Beat: 4: Sixteenth: 1
+    { 252 , 0 , 2 , 115 },
+    { 252 , 1 , 1 , 91 },
+    { 252 , 2 , 1 , 67 },
+    { 252 , 2 , 2 , 115 },
+    { 253 , 1 , 1 , 79 }, // Measure: 16, Beat: 4: Sixteenth: 2
+    { 254 , 0 , 2 , 0 }, // Measure: 16, Beat: 4: Sixteenth: 3
+    { 254 , 2 , 2 , 78 },
+                                                        // Measure: 16, Beat: 4: Sixteenth: 4
+    { 256 , 0 , 1 , 36 }, // Measure: 17, Beat: 1: Sixteenth: 1
+    { 256 , 0 , 2 , 115 },
+    { 256 , 2 , 1 , 48 },
+    { 256 , 2 , 2 , 115 },
+                                                        // Measure: 17, Beat: 1: Sixteenth: 2
+    { 258 , 2 , 2 , 78 }, // Measure: 17, Beat: 1: Sixteenth: 3
+                                                        // Measure: 17, Beat: 1: Sixteenth: 4
+    { 260 , 0 , 2 , 0 }, // Measure: 17, Beat: 2: Sixteenth: 1
+    { 260 , 2 , 1 , 62 },
+    { 260 , 2 , 2 , 115 },
+                                                        // Measure: 17, Beat: 2: Sixteenth: 2
+    { 262 , 2 , 2 , 78 }, // Measure: 17, Beat: 2: Sixteenth: 3
+                                                        // Measure: 17, Beat: 2: Sixteenth: 4
+    { 264 , 0 , 1 , 52 }, // Measure: 17, Beat: 3: Sixteenth: 1
+    { 264 , 0 , 2 , 115 },
+    { 264 , 2 , 1 , 67 },
+    { 264 , 2 , 2 , 115 },
+    { 265 , 0 , 2 , 0 }, // Measure: 17, Beat: 3: Sixteenth: 2
+    { 266 , 2 , 2 , 78 }, // Measure: 17, Beat: 3: Sixteenth: 3
+                                                        // Measure: 17, Beat: 3: Sixteenth: 4
+    { 268 , 0 , 1 , 36 }, // Measure: 17, Beat: 4: Sixteenth: 1
+    { 268 , 0 , 2 , 115 },
+    { 268 , 2 , 1 , 62 },
+    { 268 , 2 , 2 , 115 },
+                                                        // Measure: 17, Beat: 4: Sixteenth: 2
+    { 270 , 0 , 2 , 0 }, // Measure: 17, Beat: 4: Sixteenth: 3
+    { 270 , 2 , 2 , 78 },
+                                                        // Measure: 17, Beat: 4: Sixteenth: 4
+    { 272 , 0 , 2 , 115 }, // Measure: 18, Beat: 1: Sixteenth: 1
+    { 272 , 2 , 1 , 67 },
+    { 272 , 2 , 2 , 115 },
+                                                        // Measure: 18, Beat: 1: Sixteenth: 2
+    { 274 , 2 , 2 , 78 }, // Measure: 18, Beat: 1: Sixteenth: 3
+    { 275 , 0 , 2 , 0 }, // Measure: 18, Beat: 1: Sixteenth: 4
+    { 276 , 0 , 2 , 115 }, // Measure: 18, Beat: 2: Sixteenth: 1
+    { 276 , 2 , 2 , 115 },
+                                                        // Measure: 18, Beat: 2: Sixteenth: 2
+    { 278 , 0 , 2 , 0 }, // Measure: 18, Beat: 2: Sixteenth: 3
+    { 278 , 2 , 2 , 78 },
+                                                        // Measure: 18, Beat: 2: Sixteenth: 4
+    { 280 , 0 , 1 , 52 }, // Measure: 18, Beat: 3: Sixteenth: 1
+    { 280 , 0 , 2 , 115 },
+    { 280 , 1 , 1 , 91 },
+    { 280 , 2 , 1 , 62 },
+    { 280 , 2 , 2 , 115 },
+    { 281 , 0 , 2 , 0 }, // Measure: 18, Beat: 3: Sixteenth: 2
+    { 281 , 1 , 1 , 79 },
+    { 282 , 2 , 2 , 78 }, // Measure: 18, Beat: 3: Sixteenth: 3
+                                                        // Measure: 18, Beat: 3: Sixteenth: 4
+    { 284 , 0 , 1 , 36 }, // Measure: 18, Beat: 4: Sixteenth: 1
+    { 284 , 0 , 2 , 115 },
+    { 284 , 2 , 1 , 67 },
+    { 284 , 2 , 2 , 115 },
+                                                        // Measure: 18, Beat: 4: Sixteenth: 2
+    { 286 , 0 , 2 , 0 }, // Measure: 18, Beat: 4: Sixteenth: 3
+    { 286 , 2 , 2 , 78 },
+                                                        // Measure: 18, Beat: 4: Sixteenth: 4
+    { 288 , 0 , 1 , 38 }, // Measure: 19, Beat: 1: Sixteenth: 1
+    { 288 , 0 , 2 , 115 },
+    { 288 , 1 , 1 , 91 },
+    { 288 , 2 , 1 , 50 },
+    { 288 , 2 , 2 , 115 },
+    { 289 , 1 , 1 , 79 }, // Measure: 19, Beat: 1: Sixteenth: 2
+    { 290 , 2 , 2 , 78 }, // Measure: 19, Beat: 1: Sixteenth: 3
+                                                        // Measure: 19, Beat: 1: Sixteenth: 4
+    { 292 , 0 , 2 , 0 }, // Measure: 19, Beat: 2: Sixteenth: 1
+    { 292 , 1 , 1 , 90 },
+    { 292 , 2 , 1 , 62 },
+    { 292 , 2 , 2 , 115 },
+    { 293 , 1 , 1 , 78 }, // Measure: 19, Beat: 2: Sixteenth: 2
+    { 294 , 2 , 2 , 78 }, // Measure: 19, Beat: 2: Sixteenth: 3
+                                                        // Measure: 19, Beat: 2: Sixteenth: 4
+    { 296 , 0 , 1 , 50 }, // Measure: 19, Beat: 3: Sixteenth: 1
+    { 296 , 0 , 2 , 115 },
+    { 296 , 2 , 1 , 67 },
+    { 296 , 2 , 2 , 115 },
+    { 297 , 0 , 2 , 0 }, // Measure: 19, Beat: 3: Sixteenth: 2
+    { 298 , 2 , 2 , 78 }, // Measure: 19, Beat: 3: Sixteenth: 3
+                                                        // Measure: 19, Beat: 3: Sixteenth: 4
+    { 300 , 0 , 1 , 38 }, // Measure: 19, Beat: 4: Sixteenth: 1
+    { 300 , 0 , 2 , 115 },
+    { 300 , 1 , 1 , 88 },
+    { 300 , 2 , 1 , 62 },
+    { 300 , 2 , 2 , 115 },
+    { 301 , 1 , 1 , 76 }, // Measure: 19, Beat: 4: Sixteenth: 2
+    { 302 , 0 , 2 , 0 }, // Measure: 19, Beat: 4: Sixteenth: 3
+    { 302 , 2 , 2 , 78 },
+                                                        // Measure: 19, Beat: 4: Sixteenth: 4
+    { 304 , 0 , 2 , 115 }, // Measure: 20, Beat: 1: Sixteenth: 1
+    { 304 , 2 , 1 , 67 },
+    { 304 , 2 , 2 , 115 },
+                                                        // Measure: 20, Beat: 1: Sixteenth: 2
+    { 306 , 2 , 2 , 78 }, // Measure: 20, Beat: 1: Sixteenth: 3
+    { 307 , 0 , 2 , 0 }, // Measure: 20, Beat: 1: Sixteenth: 4
+    { 308 , 0 , 2 , 115 }, // Measure: 20, Beat: 2: Sixteenth: 1
+    { 308 , 1 , 1 , 86 },
+    { 308 , 2 , 2 , 115 },
+    { 309 , 1 , 1 , 74 }, // Measure: 20, Beat: 2: Sixteenth: 2
+    { 310 , 0 , 2 , 0 }, // Measure: 20, Beat: 2: Sixteenth: 3
+    { 310 , 2 , 2 , 78 },
+                                                        // Measure: 20, Beat: 2: Sixteenth: 4
+    { 312 , 0 , 1 , 50 }, // Measure: 20, Beat: 3: Sixteenth: 1
+    { 312 , 0 , 2 , 115 },
+    { 312 , 2 , 1 , 62 },
+    { 312 , 2 , 2 , 115 },
+    { 313 , 0 , 2 , 0 }, // Measure: 20, Beat: 3: Sixteenth: 2
+    { 314 , 2 , 2 , 78 }, // Measure: 20, Beat: 3: Sixteenth: 3
+                                                        // Measure: 20, Beat: 3: Sixteenth: 4
+    { 316 , 0 , 1 , 38 }, // Measure: 20, Beat: 4: Sixteenth: 1
+    { 316 , 0 , 2 , 115 },
+    { 316 , 2 , 1 , 67 },
+    { 316 , 2 , 2 , 115 },
+                                                        // Measure: 20, Beat: 4: Sixteenth: 2
+    { 318 , 0 , 2 , 0 }, // Measure: 20, Beat: 4: Sixteenth: 3
+    { 318 , 2 , 2 , 78 },
+                                                        // Measure: 20, Beat: 4: Sixteenth: 4
+    { 320 , 1 , 2 , 0 }, // Measure: 21, Beat: 1: Sixteenth: 1
+    { 320 , 2 , 2 , 0 },
+    { 0, 0, 4, 0 }
+};
+DacNoteEvent Monty_On_The_Run[] = {
+    { 0 , 1 , 3 , 12 },
+    { 0 , 2 , 3 , 25 },
+    { 0 , 0 , 1 , 43 }, // Measure: 1, Beat: 1: Sixteenth: 1
+    { 0 , 0 , 2 , 100 },
+    { 0 , 1 , 1 , 58 },
+    { 0 , 1 , 2 , 100 },
+    { 0 , 2 , 1 , 55 },
+    { 0 , 2 , 2 , 100 },
+                                                        // Measure: 1, Beat: 1: Sixteenth: 2
+                                                        // Measure: 1, Beat: 1: Sixteenth: 3
+                                                        // Measure: 1, Beat: 1: Sixteenth: 4
+                                                        // Measure: 1, Beat: 2: Sixteenth: 1
+                                                        // Measure: 1, Beat: 2: Sixteenth: 2
+                                                        // Measure: 1, Beat: 2: Sixteenth: 3
+                                                        // Measure: 1, Beat: 2: Sixteenth: 4
+                                                        // Measure: 1, Beat: 3: Sixteenth: 1
+                                                        // Measure: 1, Beat: 3: Sixteenth: 2
+                                                        // Measure: 1, Beat: 3: Sixteenth: 3
+    { 11 , 1 , 2 , 0 }, // Measure: 1, Beat: 3: Sixteenth: 4
+    { 11 , 2 , 2 , 0 },
+    { 12 , 1 , 2 , 100 }, // Measure: 1, Beat: 4: Sixteenth: 1
+    { 12 , 2 , 2 , 100 },
+    { 13 , 1 , 2 , 0 }, // Measure: 1, Beat: 4: Sixteenth: 2
+    { 13 , 2 , 2 , 0 },
+    { 14 , 1 , 1 , 62 }, // Measure: 1, Beat: 4: Sixteenth: 3
+    { 14 , 1 , 2 , 100 },
+    { 14 , 2 , 1 , 58 },
+    { 14 , 2 , 2 , 100 },
+                                                        // Measure: 1, Beat: 4: Sixteenth: 4
+                                                        // Measure: 2, Beat: 1: Sixteenth: 1
+                                                        // Measure: 2, Beat: 1: Sixteenth: 2
+                                                        // Measure: 2, Beat: 1: Sixteenth: 3
+                                                        // Measure: 2, Beat: 1: Sixteenth: 4
+                                                        // Measure: 2, Beat: 2: Sixteenth: 1
+                                                        // Measure: 2, Beat: 2: Sixteenth: 2
+                                                        // Measure: 2, Beat: 2: Sixteenth: 3
+                                                        // Measure: 2, Beat: 2: Sixteenth: 4
+                                                        // Measure: 2, Beat: 3: Sixteenth: 1
+                                                        // Measure: 2, Beat: 3: Sixteenth: 2
+                                                        // Measure: 2, Beat: 3: Sixteenth: 3
+    { 27 , 1 , 2 , 0 }, // Measure: 2, Beat: 3: Sixteenth: 4
+    { 27 , 2 , 2 , 0 },
+    { 28 , 1 , 2 , 100 }, // Measure: 2, Beat: 4: Sixteenth: 1
+    { 28 , 2 , 2 , 100 },
+    { 29 , 1 , 2 , 0 }, // Measure: 2, Beat: 4: Sixteenth: 2
+    { 29 , 2 , 2 , 0 },
+    { 30 , 1 , 1 , 61 }, // Measure: 2, Beat: 4: Sixteenth: 3
+    { 30 , 1 , 2 , 100 },
+    { 30 , 2 , 1 , 57 },
+    { 30 , 2 , 2 , 100 },
+                                                        // Measure: 2, Beat: 4: Sixteenth: 4
+                                                        // Measure: 3, Beat: 1: Sixteenth: 1
+                                                        // Measure: 3, Beat: 1: Sixteenth: 2
+                                                        // Measure: 3, Beat: 1: Sixteenth: 3
+                                                        // Measure: 3, Beat: 1: Sixteenth: 4
+                                                        // Measure: 3, Beat: 2: Sixteenth: 1
+                                                        // Measure: 3, Beat: 2: Sixteenth: 2
+                                                        // Measure: 3, Beat: 2: Sixteenth: 3
+                                                        // Measure: 3, Beat: 2: Sixteenth: 4
+                                                        // Measure: 3, Beat: 3: Sixteenth: 1
+                                                        // Measure: 3, Beat: 3: Sixteenth: 2
+                                                        // Measure: 3, Beat: 3: Sixteenth: 3
+    { 43 , 1 , 2 , 0 }, // Measure: 3, Beat: 3: Sixteenth: 4
+    { 43 , 2 , 2 , 0 },
+    { 44 , 1 , 2 , 100 }, // Measure: 3, Beat: 4: Sixteenth: 1
+    { 44 , 2 , 2 , 100 },
+    { 45 , 1 , 2 , 0 }, // Measure: 3, Beat: 4: Sixteenth: 2
+    { 45 , 2 , 2 , 0 },
+    { 46 , 1 , 1 , 64 }, // Measure: 3, Beat: 4: Sixteenth: 3
+    { 46 , 1 , 2 , 100 },
+    { 46 , 2 , 1 , 61 },
+    { 46 , 2 , 2 , 100 },
+                                                        // Measure: 3, Beat: 4: Sixteenth: 4
+                                                        // Measure: 4, Beat: 1: Sixteenth: 1
+                                                        // Measure: 4, Beat: 1: Sixteenth: 2
+                                                        // Measure: 4, Beat: 1: Sixteenth: 3
+                                                        // Measure: 4, Beat: 1: Sixteenth: 4
+                                                        // Measure: 4, Beat: 2: Sixteenth: 1
+                                                        // Measure: 4, Beat: 2: Sixteenth: 2
+                                                        // Measure: 4, Beat: 2: Sixteenth: 3
+                                                        // Measure: 4, Beat: 2: Sixteenth: 4
+                                                        // Measure: 4, Beat: 3: Sixteenth: 1
+                                                        // Measure: 4, Beat: 3: Sixteenth: 2
+                                                        // Measure: 4, Beat: 3: Sixteenth: 3
+                                                        // Measure: 4, Beat: 3: Sixteenth: 4
+    { 60 , 0 , 2 , 0 }, // Measure: 4, Beat: 4: Sixteenth: 1
+    { 60 , 1 , 2 , 0 },
+    { 60 , 2 , 2 , 0 },
+                                                        // Measure: 4, Beat: 4: Sixteenth: 2
+                                                        // Measure: 4, Beat: 4: Sixteenth: 3
+                                                        // Measure: 4, Beat: 4: Sixteenth: 4
+    { 64 , 0 , 2 , 100 }, // Measure: 5, Beat: 1: Sixteenth: 1
+    { 64 , 1 , 1 , 62 },
+    { 64 , 1 , 2 , 100 },
+    { 64 , 2 , 1 , 58 },
+    { 64 , 2 , 2 , 100 },
+                                                        // Measure: 5, Beat: 1: Sixteenth: 2
+                                                        // Measure: 5, Beat: 1: Sixteenth: 3
+                                                        // Measure: 5, Beat: 1: Sixteenth: 4
+                                                        // Measure: 5, Beat: 2: Sixteenth: 1
+                                                        // Measure: 5, Beat: 2: Sixteenth: 2
+                                                        // Measure: 5, Beat: 2: Sixteenth: 3
+                                                        // Measure: 5, Beat: 2: Sixteenth: 4
+                                                        // Measure: 5, Beat: 3: Sixteenth: 1
+                                                        // Measure: 5, Beat: 3: Sixteenth: 2
+                                                        // Measure: 5, Beat: 3: Sixteenth: 3
+    { 75 , 1 , 2 , 0 }, // Measure: 5, Beat: 3: Sixteenth: 4
+    { 75 , 2 , 2 , 0 },
+    { 76 , 1 , 2 , 100 }, // Measure: 5, Beat: 4: Sixteenth: 1
+    { 76 , 2 , 2 , 100 },
+    { 77 , 1 , 2 , 0 }, // Measure: 5, Beat: 4: Sixteenth: 2
+    { 77 , 2 , 2 , 0 },
+    { 78 , 1 , 1 , 65 }, // Measure: 5, Beat: 4: Sixteenth: 3
+    { 78 , 1 , 2 , 100 },
+    { 78 , 2 , 1 , 62 },
+    { 78 , 2 , 2 , 100 },
+                                                        // Measure: 5, Beat: 4: Sixteenth: 4
+                                                        // Measure: 6, Beat: 1: Sixteenth: 1
+                                                        // Measure: 6, Beat: 1: Sixteenth: 2
+                                                        // Measure: 6, Beat: 1: Sixteenth: 3
+                                                        // Measure: 6, Beat: 1: Sixteenth: 4
+                                                        // Measure: 6, Beat: 2: Sixteenth: 1
+                                                        // Measure: 6, Beat: 2: Sixteenth: 2
+                                                        // Measure: 6, Beat: 2: Sixteenth: 3
+                                                        // Measure: 6, Beat: 2: Sixteenth: 4
+                                                        // Measure: 6, Beat: 3: Sixteenth: 1
+                                                        // Measure: 6, Beat: 3: Sixteenth: 2
+                                                        // Measure: 6, Beat: 3: Sixteenth: 3
+    { 91 , 1 , 2 , 0 }, // Measure: 6, Beat: 3: Sixteenth: 4
+    { 91 , 2 , 2 , 0 },
+    { 92 , 1 , 2 , 100 }, // Measure: 6, Beat: 4: Sixteenth: 1
+    { 92 , 2 , 2 , 100 },
+    { 93 , 1 , 2 , 0 }, // Measure: 6, Beat: 4: Sixteenth: 2
+    { 93 , 2 , 2 , 0 },
+    { 94 , 1 , 1 , 64 }, // Measure: 6, Beat: 4: Sixteenth: 3
+    { 94 , 1 , 2 , 100 },
+    { 94 , 2 , 1 , 61 },
+    { 94 , 2 , 2 , 100 },
+                                                        // Measure: 6, Beat: 4: Sixteenth: 4
+                                                        // Measure: 7, Beat: 1: Sixteenth: 1
+                                                        // Measure: 7, Beat: 1: Sixteenth: 2
+                                                        // Measure: 7, Beat: 1: Sixteenth: 3
+                                                        // Measure: 7, Beat: 1: Sixteenth: 4
+                                                        // Measure: 7, Beat: 2: Sixteenth: 1
+                                                        // Measure: 7, Beat: 2: Sixteenth: 2
+                                                        // Measure: 7, Beat: 2: Sixteenth: 3
+                                                        // Measure: 7, Beat: 2: Sixteenth: 4
+                                                        // Measure: 7, Beat: 3: Sixteenth: 1
+                                                        // Measure: 7, Beat: 3: Sixteenth: 2
+                                                        // Measure: 7, Beat: 3: Sixteenth: 3
+    { 107 , 1 , 2 , 0 }, // Measure: 7, Beat: 3: Sixteenth: 4
+    { 107 , 2 , 2 , 0 },
+    { 108 , 1 , 2 , 100 }, // Measure: 7, Beat: 4: Sixteenth: 1
+    { 108 , 2 , 2 , 100 },
+    { 109 , 1 , 2 , 0 }, // Measure: 7, Beat: 4: Sixteenth: 2
+    { 109 , 2 , 2 , 0 },
+    { 110 , 1 , 1 , 67 }, // Measure: 7, Beat: 4: Sixteenth: 3
+    { 110 , 1 , 2 , 100 },
+    { 110 , 2 , 1 , 64 },
+    { 110 , 2 , 2 , 100 },
+                                                        // Measure: 7, Beat: 4: Sixteenth: 4
+                                                        // Measure: 8, Beat: 1: Sixteenth: 1
+                                                        // Measure: 8, Beat: 1: Sixteenth: 2
+                                                        // Measure: 8, Beat: 1: Sixteenth: 3
+                                                        // Measure: 8, Beat: 1: Sixteenth: 4
+                                                        // Measure: 8, Beat: 2: Sixteenth: 1
+                                                        // Measure: 8, Beat: 2: Sixteenth: 2
+                                                        // Measure: 8, Beat: 2: Sixteenth: 3
+                                                        // Measure: 8, Beat: 2: Sixteenth: 4
+                                                        // Measure: 8, Beat: 3: Sixteenth: 1
+                                                        // Measure: 8, Beat: 3: Sixteenth: 2
+                                                        // Measure: 8, Beat: 3: Sixteenth: 3
+                                                        // Measure: 8, Beat: 3: Sixteenth: 4
+    { 124 , 0 , 2 , 0 }, // Measure: 8, Beat: 4: Sixteenth: 1
+    { 124 , 1 , 2 , 0 },
+    { 124 , 2 , 2 , 0 },
+                                                        // Measure: 8, Beat: 4: Sixteenth: 2
+                                                        // Measure: 8, Beat: 4: Sixteenth: 3
+                                                        // Measure: 8, Beat: 4: Sixteenth: 4
+    { 128 , 0 , 1 , 36 }, // Measure: 9, Beat: 1: Sixteenth: 1
+    { 128 , 0 , 2 , 100 },
+    { 128 , 1 , 1 , 63 },
+    { 128 , 1 , 2 , 100 },
+    { 128 , 2 , 1 , 60 },
+    { 128 , 2 , 2 , 100 },
+                                                        // Measure: 9, Beat: 1: Sixteenth: 2
+                                                        // Measure: 9, Beat: 1: Sixteenth: 3
+                                                        // Measure: 9, Beat: 1: Sixteenth: 4
+                                                        // Measure: 9, Beat: 2: Sixteenth: 1
+                                                        // Measure: 9, Beat: 2: Sixteenth: 2
+                                                        // Measure: 9, Beat: 2: Sixteenth: 3
+                                                        // Measure: 9, Beat: 2: Sixteenth: 4
+                                                        // Measure: 9, Beat: 3: Sixteenth: 1
+                                                        // Measure: 9, Beat: 3: Sixteenth: 2
+                                                        // Measure: 9, Beat: 3: Sixteenth: 3
+    { 139 , 1 , 2 , 0 }, // Measure: 9, Beat: 3: Sixteenth: 4
+    { 139 , 2 , 2 , 0 },
+    { 140 , 1 , 2 , 100 }, // Measure: 9, Beat: 4: Sixteenth: 1
+    { 140 , 2 , 2 , 100 },
+    { 141 , 1 , 2 , 0 }, // Measure: 9, Beat: 4: Sixteenth: 2
+    { 141 , 2 , 2 , 0 },
+    { 142 , 1 , 1 , 67 }, // Measure: 9, Beat: 4: Sixteenth: 3
+    { 142 , 1 , 2 , 100 },
+    { 142 , 2 , 1 , 63 },
+    { 142 , 2 , 2 , 100 },
+                                                        // Measure: 9, Beat: 4: Sixteenth: 4
+                                                        // Measure: 10, Beat: 1: Sixteenth: 1
+                                                        // Measure: 10, Beat: 1: Sixteenth: 2
+                                                        // Measure: 10, Beat: 1: Sixteenth: 3
+                                                        // Measure: 10, Beat: 1: Sixteenth: 4
+                                                        // Measure: 10, Beat: 2: Sixteenth: 1
+                                                        // Measure: 10, Beat: 2: Sixteenth: 2
+                                                        // Measure: 10, Beat: 2: Sixteenth: 3
+                                                        // Measure: 10, Beat: 2: Sixteenth: 4
+                                                        // Measure: 10, Beat: 3: Sixteenth: 1
+                                                        // Measure: 10, Beat: 3: Sixteenth: 2
+                                                        // Measure: 10, Beat: 3: Sixteenth: 3
+    { 155 , 1 , 2 , 0 }, // Measure: 10, Beat: 3: Sixteenth: 4
+    { 155 , 2 , 2 , 0 },
+    { 156 , 1 , 2 , 100 }, // Measure: 10, Beat: 4: Sixteenth: 1
+    { 156 , 2 , 2 , 100 },
+    { 157 , 1 , 2 , 0 }, // Measure: 10, Beat: 4: Sixteenth: 2
+    { 157 , 2 , 2 , 0 },
+    { 158 , 1 , 1 , 66 }, // Measure: 10, Beat: 4: Sixteenth: 3
+    { 158 , 1 , 2 , 100 },
+    { 158 , 2 , 1 , 62 },
+    { 158 , 2 , 2 , 100 },
+                                                        // Measure: 10, Beat: 4: Sixteenth: 4
+                                                        // Measure: 11, Beat: 1: Sixteenth: 1
+                                                        // Measure: 11, Beat: 1: Sixteenth: 2
+                                                        // Measure: 11, Beat: 1: Sixteenth: 3
+                                                        // Measure: 11, Beat: 1: Sixteenth: 4
+                                                        // Measure: 11, Beat: 2: Sixteenth: 1
+                                                        // Measure: 11, Beat: 2: Sixteenth: 2
+                                                        // Measure: 11, Beat: 2: Sixteenth: 3
+                                                        // Measure: 11, Beat: 2: Sixteenth: 4
+                                                        // Measure: 11, Beat: 3: Sixteenth: 1
+                                                        // Measure: 11, Beat: 3: Sixteenth: 2
+                                                        // Measure: 11, Beat: 3: Sixteenth: 3
+    { 171 , 1 , 2 , 0 }, // Measure: 11, Beat: 3: Sixteenth: 4
+    { 171 , 2 , 2 , 0 },
+    { 172 , 1 , 2 , 100 }, // Measure: 11, Beat: 4: Sixteenth: 1
+    { 172 , 2 , 2 , 100 },
+    { 173 , 1 , 2 , 0 }, // Measure: 11, Beat: 4: Sixteenth: 2
+    { 173 , 2 , 2 , 0 },
+    { 174 , 1 , 1 , 69 }, // Measure: 11, Beat: 4: Sixteenth: 3
+    { 174 , 1 , 2 , 100 },
+    { 174 , 2 , 1 , 66 },
+    { 174 , 2 , 2 , 100 },
+                                                        // Measure: 11, Beat: 4: Sixteenth: 4
+                                                        // Measure: 12, Beat: 1: Sixteenth: 1
+                                                        // Measure: 12, Beat: 1: Sixteenth: 2
+                                                        // Measure: 12, Beat: 1: Sixteenth: 3
+                                                        // Measure: 12, Beat: 1: Sixteenth: 4
+                                                        // Measure: 12, Beat: 2: Sixteenth: 1
+                                                        // Measure: 12, Beat: 2: Sixteenth: 2
+                                                        // Measure: 12, Beat: 2: Sixteenth: 3
+                                                        // Measure: 12, Beat: 2: Sixteenth: 4
+                                                        // Measure: 12, Beat: 3: Sixteenth: 1
+                                                        // Measure: 12, Beat: 3: Sixteenth: 2
+                                                        // Measure: 12, Beat: 3: Sixteenth: 3
+                                                        // Measure: 12, Beat: 3: Sixteenth: 4
+    { 188 , 0 , 2 , 0 }, // Measure: 12, Beat: 4: Sixteenth: 1
+    { 188 , 1 , 2 , 0 },
+    { 188 , 2 , 2 , 0 },
+                                                        // Measure: 12, Beat: 4: Sixteenth: 2
+                                                        // Measure: 12, Beat: 4: Sixteenth: 3
+                                                        // Measure: 12, Beat: 4: Sixteenth: 4
+    { 192 , 0 , 2 , 100 }, // Measure: 13, Beat: 1: Sixteenth: 1
+    { 192 , 1 , 1 , 67 },
+    { 192 , 1 , 2 , 100 },
+    { 192 , 2 , 1 , 63 },
+    { 192 , 2 , 2 , 100 },
+                                                        // Measure: 13, Beat: 1: Sixteenth: 2
+                                                        // Measure: 13, Beat: 1: Sixteenth: 3
+                                                        // Measure: 13, Beat: 1: Sixteenth: 4
+                                                        // Measure: 13, Beat: 2: Sixteenth: 1
+                                                        // Measure: 13, Beat: 2: Sixteenth: 2
+                                                        // Measure: 13, Beat: 2: Sixteenth: 3
+                                                        // Measure: 13, Beat: 2: Sixteenth: 4
+                                                        // Measure: 13, Beat: 3: Sixteenth: 1
+                                                        // Measure: 13, Beat: 3: Sixteenth: 2
+                                                        // Measure: 13, Beat: 3: Sixteenth: 3
+    { 203 , 1 , 2 , 0 }, // Measure: 13, Beat: 3: Sixteenth: 4
+    { 203 , 2 , 2 , 0 },
+    { 204 , 1 , 2 , 100 }, // Measure: 13, Beat: 4: Sixteenth: 1
+    { 204 , 2 , 2 , 100 },
+    { 205 , 1 , 2 , 0 }, // Measure: 13, Beat: 4: Sixteenth: 2
+    { 205 , 2 , 2 , 0 },
+    { 206 , 1 , 1 , 70 }, // Measure: 13, Beat: 4: Sixteenth: 3
+    { 206 , 1 , 2 , 100 },
+    { 206 , 2 , 1 , 67 },
+    { 206 , 2 , 2 , 100 },
+                                                        // Measure: 13, Beat: 4: Sixteenth: 4
+                                                        // Measure: 14, Beat: 1: Sixteenth: 1
+                                                        // Measure: 14, Beat: 1: Sixteenth: 2
+                                                        // Measure: 14, Beat: 1: Sixteenth: 3
+                                                        // Measure: 14, Beat: 1: Sixteenth: 4
+                                                        // Measure: 14, Beat: 2: Sixteenth: 1
+                                                        // Measure: 14, Beat: 2: Sixteenth: 2
+                                                        // Measure: 14, Beat: 2: Sixteenth: 3
+                                                        // Measure: 14, Beat: 2: Sixteenth: 4
+                                                        // Measure: 14, Beat: 3: Sixteenth: 1
+                                                        // Measure: 14, Beat: 3: Sixteenth: 2
+                                                        // Measure: 14, Beat: 3: Sixteenth: 3
+    { 219 , 1 , 2 , 0 }, // Measure: 14, Beat: 3: Sixteenth: 4
+    { 219 , 2 , 2 , 0 },
+    { 220 , 1 , 2 , 100 }, // Measure: 14, Beat: 4: Sixteenth: 1
+    { 220 , 2 , 2 , 100 },
+    { 221 , 1 , 2 , 0 }, // Measure: 14, Beat: 4: Sixteenth: 2
+    { 221 , 2 , 2 , 0 },
+    { 222 , 1 , 1 , 69 }, // Measure: 14, Beat: 4: Sixteenth: 3
+    { 222 , 1 , 2 , 100 },
+    { 222 , 2 , 1 , 66 },
+    { 222 , 2 , 2 , 100 },
+                                                        // Measure: 14, Beat: 4: Sixteenth: 4
+                                                        // Measure: 15, Beat: 1: Sixteenth: 1
+                                                        // Measure: 15, Beat: 1: Sixteenth: 2
+                                                        // Measure: 15, Beat: 1: Sixteenth: 3
+                                                        // Measure: 15, Beat: 1: Sixteenth: 4
+                                                        // Measure: 15, Beat: 2: Sixteenth: 1
+                                                        // Measure: 15, Beat: 2: Sixteenth: 2
+                                                        // Measure: 15, Beat: 2: Sixteenth: 3
+                                                        // Measure: 15, Beat: 2: Sixteenth: 4
+                                                        // Measure: 15, Beat: 3: Sixteenth: 1
+                                                        // Measure: 15, Beat: 3: Sixteenth: 2
+                                                        // Measure: 15, Beat: 3: Sixteenth: 3
+    { 235 , 1 , 2 , 0 }, // Measure: 15, Beat: 3: Sixteenth: 4
+    { 235 , 2 , 2 , 0 },
+    { 236 , 1 , 2 , 100 }, // Measure: 15, Beat: 4: Sixteenth: 1
+    { 236 , 2 , 2 , 100 },
+    { 237 , 1 , 2 , 0 }, // Measure: 15, Beat: 4: Sixteenth: 2
+    { 237 , 2 , 2 , 0 },
+    { 238 , 1 , 1 , 72 }, // Measure: 15, Beat: 4: Sixteenth: 3
+    { 238 , 1 , 2 , 100 },
+    { 238 , 2 , 1 , 69 },
+    { 238 , 2 , 2 , 100 },
+                                                        // Measure: 15, Beat: 4: Sixteenth: 4
+                                                        // Measure: 16, Beat: 1: Sixteenth: 1
+                                                        // Measure: 16, Beat: 1: Sixteenth: 2
+                                                        // Measure: 16, Beat: 1: Sixteenth: 3
+                                                        // Measure: 16, Beat: 1: Sixteenth: 4
+                                                        // Measure: 16, Beat: 2: Sixteenth: 1
+                                                        // Measure: 16, Beat: 2: Sixteenth: 2
+                                                        // Measure: 16, Beat: 2: Sixteenth: 3
+                                                        // Measure: 16, Beat: 2: Sixteenth: 4
+                                                        // Measure: 16, Beat: 3: Sixteenth: 1
+    { 249 , 2 , 1 , 67 }, // Measure: 16, Beat: 3: Sixteenth: 2
+    { 250 , 1 , 1 , 73 }, // Measure: 16, Beat: 3: Sixteenth: 3
+    { 250 , 2 , 1 , 65 },
+    { 251 , 1 , 1 , 74 }, // Measure: 16, Beat: 3: Sixteenth: 4
+    { 251 , 2 , 1 , 63 },
+    { 252 , 0 , 2 , 0 }, // Measure: 16, Beat: 4: Sixteenth: 1
+    { 252 , 1 , 1 , 75 },
+    { 252 , 2 , 1 , 62 },
+    { 253 , 1 , 1 , 76 }, // Measure: 16, Beat: 4: Sixteenth: 2
+    { 253 , 2 , 1 , 60 },
+    { 254 , 1 , 1 , 77 }, // Measure: 16, Beat: 4: Sixteenth: 3
+    { 254 , 2 , 1 , 58 },
+    { 255 , 1 , 1 , 78 }, // Measure: 16, Beat: 4: Sixteenth: 4
+    { 255 , 2 , 1 , 57 },
+    { 256 , 0 , 1 , 31 }, // Measure: 17, Beat: 1: Sixteenth: 1
+    { 256 , 0 , 2 , 100 },
+    { 256 , 1 , 1 , 79 },
+    { 256 , 2 , 1 , 55 },
+                                                        // Measure: 17, Beat: 1: Sixteenth: 2
+                                                        // Measure: 17, Beat: 1: Sixteenth: 3
+                                                        // Measure: 17, Beat: 1: Sixteenth: 4
+    { 260 , 0 , 1 , 42 }, // Measure: 17, Beat: 2: Sixteenth: 1
+    { 260 , 1 , 2 , 56 },
+    { 260 , 2 , 2 , 56 },
+                                                        // Measure: 17, Beat: 2: Sixteenth: 2
+    { 262 , 0 , 1 , 43 }, // Measure: 17, Beat: 2: Sixteenth: 3
+                                                        // Measure: 17, Beat: 2: Sixteenth: 4
+    { 264 , 0 , 1 , 31 }, // Measure: 17, Beat: 3: Sixteenth: 1
+    { 264 , 1 , 2 , 30 },
+    { 264 , 2 , 2 , 30 },
+                                                        // Measure: 17, Beat: 3: Sixteenth: 2
+                                                        // Measure: 17, Beat: 3: Sixteenth: 3
+                                                        // Measure: 17, Beat: 3: Sixteenth: 4
+    { 268 , 0 , 1 , 42 }, // Measure: 17, Beat: 4: Sixteenth: 1
+    { 268 , 1 , 2 , 0 },
+    { 268 , 2 , 2 , 0 },
+                                                        // Measure: 17, Beat: 4: Sixteenth: 2
+    { 270 , 0 , 1 , 43 }, // Measure: 17, Beat: 4: Sixteenth: 3
+                                                        // Measure: 17, Beat: 4: Sixteenth: 4
+    { 272 , 0 , 1 , 31 }, // Measure: 18, Beat: 1: Sixteenth: 1
+                                                        // Measure: 18, Beat: 1: Sixteenth: 2
+                                                        // Measure: 18, Beat: 1: Sixteenth: 3
+                                                        // Measure: 18, Beat: 1: Sixteenth: 4
+    { 276 , 0 , 1 , 42 }, // Measure: 18, Beat: 2: Sixteenth: 1
+                                                        // Measure: 18, Beat: 2: Sixteenth: 2
+    { 278 , 0 , 1 , 43 }, // Measure: 18, Beat: 2: Sixteenth: 3
+                                                        // Measure: 18, Beat: 2: Sixteenth: 4
+    { 280 , 0 , 1 , 31 }, // Measure: 18, Beat: 3: Sixteenth: 1
+                                                        // Measure: 18, Beat: 3: Sixteenth: 2
+                                                        // Measure: 18, Beat: 3: Sixteenth: 3
+                                                        // Measure: 18, Beat: 3: Sixteenth: 4
+    { 284 , 0 , 1 , 42 }, // Measure: 18, Beat: 4: Sixteenth: 1
+                                                        // Measure: 18, Beat: 4: Sixteenth: 2
+    { 286 , 0 , 1 , 43 }, // Measure: 18, Beat: 4: Sixteenth: 3
+                                                        // Measure: 18, Beat: 4: Sixteenth: 4
+    { 288 , 0 , 1 , 31 }, // Measure: 19, Beat: 1: Sixteenth: 1
+                                                        // Measure: 19, Beat: 1: Sixteenth: 2
+                                                        // Measure: 19, Beat: 1: Sixteenth: 3
+                                                        // Measure: 19, Beat: 1: Sixteenth: 4
+    { 292 , 0 , 1 , 42 }, // Measure: 19, Beat: 2: Sixteenth: 1
+                                                        // Measure: 19, Beat: 2: Sixteenth: 2
+    { 294 , 0 , 1 , 43 }, // Measure: 19, Beat: 2: Sixteenth: 3
+                                                        // Measure: 19, Beat: 2: Sixteenth: 4
+    { 296 , 0 , 1 , 31 }, // Measure: 19, Beat: 3: Sixteenth: 1
+                                                        // Measure: 19, Beat: 3: Sixteenth: 2
+                                                        // Measure: 19, Beat: 3: Sixteenth: 3
+                                                        // Measure: 19, Beat: 3: Sixteenth: 4
+    { 300 , 0 , 1 , 42 }, // Measure: 19, Beat: 4: Sixteenth: 1
+                                                        // Measure: 19, Beat: 4: Sixteenth: 2
+    { 302 , 0 , 1 , 43 }, // Measure: 19, Beat: 4: Sixteenth: 3
+                                                        // Measure: 19, Beat: 4: Sixteenth: 4
+    { 304 , 0 , 1 , 31 }, // Measure: 20, Beat: 1: Sixteenth: 1
+                                                        // Measure: 20, Beat: 1: Sixteenth: 2
+    { 306 , 2 , 1 , 67 }, // Measure: 20, Beat: 1: Sixteenth: 3
+    { 306 , 2 , 2 , 100 },
+    { 307 , 2 , 1 , 79 }, // Measure: 20, Beat: 1: Sixteenth: 4
+    { 308 , 0 , 1 , 42 }, // Measure: 20, Beat: 2: Sixteenth: 1
+    { 308 , 2 , 1 , 67 },
+    { 309 , 2 , 1 , 79 }, // Measure: 20, Beat: 2: Sixteenth: 2
+    { 310 , 0 , 1 , 43 }, // Measure: 20, Beat: 2: Sixteenth: 3
+    { 310 , 2 , 1 , 62 },
+    { 311 , 2 , 1 , 74 }, // Measure: 20, Beat: 2: Sixteenth: 4
+    { 312 , 0 , 1 , 31 }, // Measure: 20, Beat: 3: Sixteenth: 1
+    { 312 , 2 , 1 , 62 },
+    { 313 , 2 , 1 , 74 }, // Measure: 20, Beat: 3: Sixteenth: 2
+    { 314 , 2 , 1 , 55 }, // Measure: 20, Beat: 3: Sixteenth: 3
+    { 315 , 2 , 1 , 67 }, // Measure: 20, Beat: 3: Sixteenth: 4
+    { 316 , 0 , 1 , 50 }, // Measure: 20, Beat: 4: Sixteenth: 1
+    { 316 , 2 , 1 , 55 },
+    { 317 , 0 , 1 , 46 }, // Measure: 20, Beat: 4: Sixteenth: 2
+    { 317 , 2 , 1 , 67 },
+    { 318 , 0 , 1 , 43 }, // Measure: 20, Beat: 4: Sixteenth: 3
+    { 318 , 2 , 2 , 0 },
+    { 319 , 0 , 1 , 38 }, // Measure: 20, Beat: 4: Sixteenth: 4
+    { 320 , 0 , 1 , 31 }, // Measure: 21, Beat: 1: Sixteenth: 1
+    { 320 , 1 , 1 , 67 },
+    { 320 , 1 , 2 , 100 },
+                                                        // Measure: 21, Beat: 1: Sixteenth: 2
+    { 322 , 1 , 1 , 74 }, // Measure: 21, Beat: 1: Sixteenth: 3
+    { 323 , 2 , 2 , 50 }, // Measure: 21, Beat: 1: Sixteenth: 4
+    { 324 , 0 , 1 , 42 }, // Measure: 21, Beat: 2: Sixteenth: 1
+    { 324 , 1 , 1 , 73 },
+    { 325 , 2 , 1 , 74 }, // Measure: 21, Beat: 2: Sixteenth: 2
+    { 326 , 0 , 1 , 43 }, // Measure: 21, Beat: 2: Sixteenth: 3
+    { 326 , 1 , 1 , 74 },
+    { 327 , 2 , 1 , 73 }, // Measure: 21, Beat: 2: Sixteenth: 4
+    { 328 , 0 , 1 , 31 }, // Measure: 21, Beat: 3: Sixteenth: 1
+    { 328 , 1 , 1 , 79 },
+    { 329 , 2 , 1 , 74 }, // Measure: 21, Beat: 3: Sixteenth: 2
+    { 330 , 1 , 1 , 74 }, // Measure: 21, Beat: 3: Sixteenth: 3
+    { 331 , 2 , 1 , 79 }, // Measure: 21, Beat: 3: Sixteenth: 4
+    { 332 , 0 , 1 , 42 }, // Measure: 21, Beat: 4: Sixteenth: 1
+    { 332 , 1 , 1 , 73 },
+    { 333 , 2 , 1 , 74 }, // Measure: 21, Beat: 4: Sixteenth: 2
+    { 334 , 0 , 1 , 43 }, // Measure: 21, Beat: 4: Sixteenth: 3
+    { 334 , 1 , 1 , 74 },
+    { 335 , 2 , 1 , 73 }, // Measure: 21, Beat: 4: Sixteenth: 4
+    { 336 , 0 , 1 , 31 }, // Measure: 22, Beat: 1: Sixteenth: 1
+    { 336 , 1 , 1 , 67 },
+    { 337 , 2 , 1 , 74 }, // Measure: 22, Beat: 1: Sixteenth: 2
+    { 338 , 1 , 1 , 74 }, // Measure: 22, Beat: 1: Sixteenth: 3
+    { 339 , 2 , 1 , 67 }, // Measure: 22, Beat: 1: Sixteenth: 4
+    { 340 , 0 , 1 , 42 }, // Measure: 22, Beat: 2: Sixteenth: 1
+    { 340 , 1 , 1 , 73 },
+    { 341 , 2 , 1 , 74 }, // Measure: 22, Beat: 2: Sixteenth: 2
+    { 342 , 0 , 1 , 43 }, // Measure: 22, Beat: 2: Sixteenth: 3
+    { 342 , 1 , 1 , 74 },
+    { 343 , 2 , 1 , 73 }, // Measure: 22, Beat: 2: Sixteenth: 4
+    { 344 , 0 , 1 , 31 }, // Measure: 22, Beat: 3: Sixteenth: 1
+    { 344 , 1 , 1 , 79 },
+    { 345 , 2 , 1 , 74 }, // Measure: 22, Beat: 3: Sixteenth: 2
+    { 346 , 1 , 1 , 78 }, // Measure: 22, Beat: 3: Sixteenth: 3
+    { 347 , 2 , 1 , 79 }, // Measure: 22, Beat: 3: Sixteenth: 4
+    { 348 , 0 , 1 , 42 }, // Measure: 22, Beat: 4: Sixteenth: 1
+    { 348 , 1 , 1 , 79 },
+    { 349 , 2 , 1 , 78 }, // Measure: 22, Beat: 4: Sixteenth: 2
+    { 350 , 0 , 1 , 43 }, // Measure: 22, Beat: 4: Sixteenth: 3
+    { 350 , 1 , 1 , 81 },
+    { 351 , 2 , 1 , 79 }, // Measure: 22, Beat: 4: Sixteenth: 4
+    { 352 , 0 , 1 , 33 }, // Measure: 23, Beat: 1: Sixteenth: 1
+    { 352 , 1 , 1 , 82 },
+    { 353 , 2 , 1 , 81 }, // Measure: 23, Beat: 1: Sixteenth: 2
+    { 354 , 1 , 1 , 84 }, // Measure: 23, Beat: 1: Sixteenth: 3
+    { 355 , 1 , 1 , 82 }, // Measure: 23, Beat: 1: Sixteenth: 4
+    { 355 , 2 , 1 , 82 },
+    { 356 , 0 , 1 , 44 }, // Measure: 23, Beat: 2: Sixteenth: 1
+    { 356 , 1 , 1 , 81 },
+    { 357 , 2 , 1 , 84 }, // Measure: 23, Beat: 2: Sixteenth: 2
+    { 358 , 0 , 1 , 45 }, // Measure: 23, Beat: 2: Sixteenth: 3
+    { 358 , 1 , 1 , 79 },
+    { 358 , 2 , 1 , 82 },
+    { 359 , 2 , 1 , 81 }, // Measure: 23, Beat: 2: Sixteenth: 4
+    { 360 , 0 , 1 , 33 }, // Measure: 23, Beat: 3: Sixteenth: 1
+    { 360 , 1 , 1 , 87 },
+    { 361 , 2 , 1 , 79 }, // Measure: 23, Beat: 3: Sixteenth: 2
+    { 362 , 1 , 1 , 89 }, // Measure: 23, Beat: 3: Sixteenth: 3
+    { 363 , 1 , 1 , 87 }, // Measure: 23, Beat: 3: Sixteenth: 4
+    { 363 , 2 , 1 , 87 },
+    { 364 , 0 , 1 , 44 }, // Measure: 23, Beat: 4: Sixteenth: 1
+    { 364 , 1 , 1 , 86 },
+    { 365 , 2 , 1 , 89 }, // Measure: 23, Beat: 4: Sixteenth: 2
+    { 366 , 0 , 1 , 45 }, // Measure: 23, Beat: 4: Sixteenth: 3
+    { 366 , 1 , 1 , 84 },
+    { 366 , 2 , 1 , 87 },
+    { 367 , 2 , 1 , 86 }, // Measure: 23, Beat: 4: Sixteenth: 4
+    { 368 , 0 , 1 , 38 }, // Measure: 24, Beat: 1: Sixteenth: 1
+    { 368 , 1 , 1 , 86 },
+    { 369 , 2 , 1 , 84 }, // Measure: 24, Beat: 1: Sixteenth: 2
+                                                        // Measure: 24, Beat: 1: Sixteenth: 3
+    { 371 , 2 , 1 , 86 }, // Measure: 24, Beat: 1: Sixteenth: 4
+    { 372 , 0 , 1 , 40 }, // Measure: 24, Beat: 2: Sixteenth: 1
+    { 372 , 1 , 2 , 85 },
+                                                        // Measure: 24, Beat: 2: Sixteenth: 2
+                                                        // Measure: 24, Beat: 2: Sixteenth: 3
+    { 375 , 2 , 2 , 42 }, // Measure: 24, Beat: 2: Sixteenth: 4
+    { 376 , 0 , 1 , 41 }, // Measure: 24, Beat: 3: Sixteenth: 1
+    { 376 , 1 , 2 , 48 },
+                                                        // Measure: 24, Beat: 3: Sixteenth: 2
+                                                        // Measure: 24, Beat: 3: Sixteenth: 3
+    { 379 , 2 , 2 , 24 }, // Measure: 24, Beat: 3: Sixteenth: 4
+    { 380 , 0 , 1 , 42 }, // Measure: 24, Beat: 4: Sixteenth: 1
+    { 380 , 1 , 2 , 0 },
+                                                        // Measure: 24, Beat: 4: Sixteenth: 2
+                                                        // Measure: 24, Beat: 4: Sixteenth: 3
+    { 383 , 2 , 2 , 0 }, // Measure: 24, Beat: 4: Sixteenth: 4
+    { 384 , 0 , 1 , 31 }, // Measure: 25, Beat: 1: Sixteenth: 1
+    { 384 , 1 , 1 , 67 },
+    { 384 , 1 , 2 , 100 },
+                                                        // Measure: 25, Beat: 1: Sixteenth: 2
+    { 386 , 1 , 1 , 74 }, // Measure: 25, Beat: 1: Sixteenth: 3
+    { 387 , 2 , 1 , 67 }, // Measure: 25, Beat: 1: Sixteenth: 4
+    { 387 , 2 , 2 , 50 },
+    { 388 , 0 , 1 , 42 }, // Measure: 25, Beat: 2: Sixteenth: 1
+    { 388 , 1 , 1 , 73 },
+    { 389 , 2 , 1 , 74 }, // Measure: 25, Beat: 2: Sixteenth: 2
+    { 390 , 0 , 1 , 43 }, // Measure: 25, Beat: 2: Sixteenth: 3
+    { 390 , 1 , 1 , 74 },
+    { 391 , 2 , 1 , 73 }, // Measure: 25, Beat: 2: Sixteenth: 4
+    { 392 , 0 , 1 , 31 }, // Measure: 25, Beat: 3: Sixteenth: 1
+    { 392 , 1 , 1 , 79 },
+    { 393 , 2 , 1 , 74 }, // Measure: 25, Beat: 3: Sixteenth: 2
+    { 394 , 1 , 1 , 74 }, // Measure: 25, Beat: 3: Sixteenth: 3
+    { 395 , 2 , 1 , 79 }, // Measure: 25, Beat: 3: Sixteenth: 4
+    { 396 , 0 , 1 , 42 }, // Measure: 25, Beat: 4: Sixteenth: 1
+    { 396 , 1 , 1 , 73 },
+    { 397 , 2 , 1 , 74 }, // Measure: 25, Beat: 4: Sixteenth: 2
+    { 398 , 0 , 1 , 43 }, // Measure: 25, Beat: 4: Sixteenth: 3
+    { 398 , 1 , 1 , 74 },
+    { 399 , 2 , 1 , 73 }, // Measure: 25, Beat: 4: Sixteenth: 4
+    { 400 , 0 , 1 , 31 }, // Measure: 26, Beat: 1: Sixteenth: 1
+    { 400 , 1 , 1 , 67 },
+    { 401 , 2 , 1 , 74 }, // Measure: 26, Beat: 1: Sixteenth: 2
+    { 402 , 1 , 1 , 74 }, // Measure: 26, Beat: 1: Sixteenth: 3
+    { 403 , 2 , 1 , 67 }, // Measure: 26, Beat: 1: Sixteenth: 4
+    { 404 , 0 , 1 , 42 }, // Measure: 26, Beat: 2: Sixteenth: 1
+    { 404 , 1 , 1 , 73 },
+    { 405 , 2 , 1 , 74 }, // Measure: 26, Beat: 2: Sixteenth: 2
+    { 406 , 0 , 1 , 43 }, // Measure: 26, Beat: 2: Sixteenth: 3
+    { 406 , 1 , 1 , 74 },
+    { 407 , 2 , 1 , 73 }, // Measure: 26, Beat: 2: Sixteenth: 4
+    { 408 , 0 , 1 , 31 }, // Measure: 26, Beat: 3: Sixteenth: 1
+    { 408 , 1 , 1 , 79 },
+    { 409 , 2 , 1 , 74 }, // Measure: 26, Beat: 3: Sixteenth: 2
+    { 410 , 1 , 1 , 78 }, // Measure: 26, Beat: 3: Sixteenth: 3
+    { 411 , 2 , 1 , 79 }, // Measure: 26, Beat: 3: Sixteenth: 4
+    { 412 , 0 , 1 , 42 }, // Measure: 26, Beat: 4: Sixteenth: 1
+    { 412 , 1 , 1 , 79 },
+    { 413 , 2 , 1 , 78 }, // Measure: 26, Beat: 4: Sixteenth: 2
+    { 414 , 0 , 1 , 43 }, // Measure: 26, Beat: 4: Sixteenth: 3
+    { 414 , 1 , 1 , 81 },
+    { 415 , 2 , 1 , 79 }, // Measure: 26, Beat: 4: Sixteenth: 4
+    { 416 , 0 , 1 , 33 }, // Measure: 27, Beat: 1: Sixteenth: 1
+    { 416 , 1 , 1 , 82 },
+    { 417 , 2 , 1 , 81 }, // Measure: 27, Beat: 1: Sixteenth: 2
+    { 418 , 1 , 1 , 84 }, // Measure: 27, Beat: 1: Sixteenth: 3
+    { 419 , 1 , 1 , 82 }, // Measure: 27, Beat: 1: Sixteenth: 4
+    { 419 , 2 , 1 , 82 },
+    { 420 , 0 , 1 , 44 }, // Measure: 27, Beat: 2: Sixteenth: 1
+    { 420 , 1 , 1 , 81 },
+    { 421 , 2 , 1 , 84 }, // Measure: 27, Beat: 2: Sixteenth: 2
+    { 422 , 0 , 1 , 45 }, // Measure: 27, Beat: 2: Sixteenth: 3
+    { 422 , 1 , 1 , 79 },
+    { 422 , 2 , 1 , 82 },
+    { 423 , 2 , 1 , 81 }, // Measure: 27, Beat: 2: Sixteenth: 4
+    { 424 , 0 , 1 , 33 }, // Measure: 27, Beat: 3: Sixteenth: 1
+    { 424 , 1 , 1 , 87 },
+    { 425 , 2 , 1 , 79 }, // Measure: 27, Beat: 3: Sixteenth: 2
+    { 426 , 1 , 1 , 89 }, // Measure: 27, Beat: 3: Sixteenth: 3
+    { 427 , 1 , 1 , 87 }, // Measure: 27, Beat: 3: Sixteenth: 4
+    { 427 , 2 , 1 , 87 },
+    { 428 , 0 , 1 , 44 }, // Measure: 27, Beat: 4: Sixteenth: 1
+    { 428 , 1 , 1 , 86 },
+    { 429 , 2 , 1 , 89 }, // Measure: 27, Beat: 4: Sixteenth: 2
+    { 430 , 0 , 1 , 45 }, // Measure: 27, Beat: 4: Sixteenth: 3
+    { 430 , 1 , 1 , 84 },
+    { 430 , 2 , 1 , 87 },
+    { 431 , 2 , 1 , 86 }, // Measure: 27, Beat: 4: Sixteenth: 4
+    { 432 , 0 , 1 , 38 }, // Measure: 28, Beat: 1: Sixteenth: 1
+    { 432 , 1 , 1 , 82 },
+    { 433 , 2 , 1 , 84 }, // Measure: 28, Beat: 1: Sixteenth: 2
+    { 434 , 1 , 1 , 84 }, // Measure: 28, Beat: 1: Sixteenth: 3
+    { 435 , 1 , 1 , 82 }, // Measure: 28, Beat: 1: Sixteenth: 4
+    { 435 , 2 , 1 , 82 },
+    { 436 , 0 , 1 , 49 }, // Measure: 28, Beat: 2: Sixteenth: 1
+    { 436 , 1 , 1 , 81 },
+    { 437 , 2 , 1 , 84 }, // Measure: 28, Beat: 2: Sixteenth: 2
+    { 438 , 0 , 1 , 50 }, // Measure: 28, Beat: 2: Sixteenth: 3
+    { 438 , 1 , 1 , 86 },
+    { 438 , 2 , 1 , 82 },
+    { 439 , 2 , 1 , 81 }, // Measure: 28, Beat: 2: Sixteenth: 4
+    { 440 , 0 , 1 , 31 }, // Measure: 28, Beat: 3: Sixteenth: 1
+    { 440 , 1 , 1 , 79 },
+    { 441 , 2 , 1 , 86 }, // Measure: 28, Beat: 3: Sixteenth: 2
+                                                        // Measure: 28, Beat: 3: Sixteenth: 3
+    { 443 , 2 , 1 , 79 }, // Measure: 28, Beat: 3: Sixteenth: 4
+    { 444 , 0 , 1 , 42 }, // Measure: 28, Beat: 4: Sixteenth: 1
+    { 444 , 1 , 2 , 0 },
+                                                        // Measure: 28, Beat: 4: Sixteenth: 2
+    { 446 , 0 , 1 , 43 }, // Measure: 28, Beat: 4: Sixteenth: 3
+    { 447 , 2 , 2 , 0 }, // Measure: 28, Beat: 4: Sixteenth: 4
+    { 448 , 0 , 1 , 36 }, // Measure: 29, Beat: 1: Sixteenth: 1
+    { 448 , 2 , 1 , 84 },
+    { 448 , 2 , 2 , 100 },
+                                                        // Measure: 29, Beat: 1: Sixteenth: 2
+                                                        // Measure: 29, Beat: 1: Sixteenth: 3
+                                                        // Measure: 29, Beat: 1: Sixteenth: 4
+    { 452 , 0 , 1 , 48 }, // Measure: 29, Beat: 2: Sixteenth: 1
+    { 452 , 1 , 1 , 67 },
+    { 452 , 1 , 2 , 50 },
+                                                        // Measure: 29, Beat: 2: Sixteenth: 2
+                                                        // Measure: 29, Beat: 2: Sixteenth: 3
+                                                        // Measure: 29, Beat: 2: Sixteenth: 4
+    { 456 , 0 , 1 , 36 }, // Measure: 29, Beat: 3: Sixteenth: 1
+    { 456 , 1 , 1 , 63 },
+                                                        // Measure: 29, Beat: 3: Sixteenth: 2
+                                                        // Measure: 29, Beat: 3: Sixteenth: 3
+                                                        // Measure: 29, Beat: 3: Sixteenth: 4
+    { 460 , 0 , 1 , 48 }, // Measure: 29, Beat: 4: Sixteenth: 1
+    { 460 , 1 , 1 , 60 },
+                                                        // Measure: 29, Beat: 4: Sixteenth: 2
+                                                        // Measure: 29, Beat: 4: Sixteenth: 3
+                                                        // Measure: 29, Beat: 4: Sixteenth: 4
+    { 464 , 0 , 1 , 32 }, // Measure: 30, Beat: 1: Sixteenth: 1
+    { 464 , 1 , 1 , 59 },
+                                                        // Measure: 30, Beat: 1: Sixteenth: 2
+                                                        // Measure: 30, Beat: 1: Sixteenth: 3
+                                                        // Measure: 30, Beat: 1: Sixteenth: 4
+    { 468 , 0 , 1 , 44 }, // Measure: 30, Beat: 2: Sixteenth: 1
+    { 468 , 1 , 2 , 31 },
+    { 468 , 2 , 1 , 87 },
+    { 469 , 2 , 1 , 86 }, // Measure: 30, Beat: 2: Sixteenth: 2
+    { 470 , 2 , 1 , 87 }, // Measure: 30, Beat: 2: Sixteenth: 3
+    { 471 , 2 , 1 , 86 }, // Measure: 30, Beat: 2: Sixteenth: 4
+    { 472 , 0 , 1 , 32 }, // Measure: 30, Beat: 3: Sixteenth: 1
+    { 472 , 1 , 2 , 17 },
+    { 472 , 2 , 1 , 87 },
+                                                        // Measure: 30, Beat: 3: Sixteenth: 2
+    { 474 , 2 , 1 , 89 }, // Measure: 30, Beat: 3: Sixteenth: 3
+                                                        // Measure: 30, Beat: 3: Sixteenth: 4
+    { 476 , 0 , 1 , 44 }, // Measure: 30, Beat: 4: Sixteenth: 1
+    { 476 , 1 , 2 , 0 },
+    { 476 , 2 , 1 , 87 },
+                                                        // Measure: 30, Beat: 4: Sixteenth: 2
+    { 478 , 2 , 1 , 86 }, // Measure: 30, Beat: 4: Sixteenth: 3
+                                                        // Measure: 30, Beat: 4: Sixteenth: 4
+    { 480 , 0 , 1 , 36 }, // Measure: 31, Beat: 1: Sixteenth: 1
+    { 480 , 2 , 1 , 84 },
+                                                        // Measure: 31, Beat: 1: Sixteenth: 2
+                                                        // Measure: 31, Beat: 1: Sixteenth: 3
+                                                        // Measure: 31, Beat: 1: Sixteenth: 4
+    { 484 , 0 , 1 , 48 }, // Measure: 31, Beat: 2: Sixteenth: 1
+    { 484 , 1 , 1 , 67 },
+    { 484 , 1 , 2 , 50 },
+                                                        // Measure: 31, Beat: 2: Sixteenth: 2
+                                                        // Measure: 31, Beat: 2: Sixteenth: 3
+                                                        // Measure: 31, Beat: 2: Sixteenth: 4
+    { 488 , 0 , 1 , 36 }, // Measure: 31, Beat: 3: Sixteenth: 1
+    { 488 , 1 , 1 , 63 },
+                                                        // Measure: 31, Beat: 3: Sixteenth: 2
+                                                        // Measure: 31, Beat: 3: Sixteenth: 3
+                                                        // Measure: 31, Beat: 3: Sixteenth: 4
+    { 492 , 0 , 1 , 48 }, // Measure: 31, Beat: 4: Sixteenth: 1
+    { 492 , 1 , 1 , 60 },
+                                                        // Measure: 31, Beat: 4: Sixteenth: 2
+                                                        // Measure: 31, Beat: 4: Sixteenth: 3
+                                                        // Measure: 31, Beat: 4: Sixteenth: 4
+    { 496 , 0 , 1 , 32 }, // Measure: 32, Beat: 1: Sixteenth: 1
+    { 496 , 1 , 1 , 59 },
+                                                        // Measure: 32, Beat: 1: Sixteenth: 2
+                                                        // Measure: 32, Beat: 1: Sixteenth: 3
+                                                        // Measure: 32, Beat: 1: Sixteenth: 4
+    { 500 , 0 , 1 , 44 }, // Measure: 32, Beat: 2: Sixteenth: 1
+    { 500 , 1 , 2 , 31 },
+    { 500 , 2 , 1 , 87 },
+    { 501 , 2 , 1 , 86 }, // Measure: 32, Beat: 2: Sixteenth: 2
+    { 502 , 2 , 1 , 87 }, // Measure: 32, Beat: 2: Sixteenth: 3
+    { 503 , 2 , 1 , 86 }, // Measure: 32, Beat: 2: Sixteenth: 4
+    { 504 , 0 , 1 , 32 }, // Measure: 32, Beat: 3: Sixteenth: 1
+    { 504 , 1 , 2 , 17 },
+    { 504 , 2 , 1 , 87 },
+                                                        // Measure: 32, Beat: 3: Sixteenth: 2
+    { 506 , 2 , 1 , 89 }, // Measure: 32, Beat: 3: Sixteenth: 3
+                                                        // Measure: 32, Beat: 3: Sixteenth: 4
+    { 508 , 0 , 1 , 44 }, // Measure: 32, Beat: 4: Sixteenth: 1
+    { 508 , 1 , 2 , 0 },
+    { 508 , 2 , 1 , 87 },
+                                                        // Measure: 32, Beat: 4: Sixteenth: 2
+    { 510 , 2 , 1 , 86 }, // Measure: 32, Beat: 4: Sixteenth: 3
+                                                        // Measure: 32, Beat: 4: Sixteenth: 4
+    { 512 , 0 , 1 , 37 }, // Measure: 33, Beat: 1: Sixteenth: 1
+    { 512 , 2 , 1 , 88 },
+                                                        // Measure: 33, Beat: 1: Sixteenth: 2
+                                                        // Measure: 33, Beat: 1: Sixteenth: 3
+                                                        // Measure: 33, Beat: 1: Sixteenth: 4
+    { 516 , 0 , 1 , 49 }, // Measure: 33, Beat: 2: Sixteenth: 1
+    { 516 , 1 , 1 , 68 },
+    { 516 , 1 , 2 , 50 },
+                                                        // Measure: 33, Beat: 2: Sixteenth: 2
+                                                        // Measure: 33, Beat: 2: Sixteenth: 3
+                                                        // Measure: 33, Beat: 2: Sixteenth: 4
+    { 520 , 0 , 1 , 37 }, // Measure: 33, Beat: 3: Sixteenth: 1
+    { 520 , 1 , 1 , 64 },
+                                                        // Measure: 33, Beat: 3: Sixteenth: 2
+                                                        // Measure: 33, Beat: 3: Sixteenth: 3
+                                                        // Measure: 33, Beat: 3: Sixteenth: 4
+    { 524 , 0 , 1 , 49 }, // Measure: 33, Beat: 4: Sixteenth: 1
+    { 524 , 1 , 1 , 61 },
+                                                        // Measure: 33, Beat: 4: Sixteenth: 2
+                                                        // Measure: 33, Beat: 4: Sixteenth: 3
+                                                        // Measure: 33, Beat: 4: Sixteenth: 4
+    { 528 , 0 , 1 , 33 }, // Measure: 34, Beat: 1: Sixteenth: 1
+    { 528 , 1 , 1 , 60 },
+                                                        // Measure: 34, Beat: 1: Sixteenth: 2
+                                                        // Measure: 34, Beat: 1: Sixteenth: 3
+                                                        // Measure: 34, Beat: 1: Sixteenth: 4
+    { 532 , 0 , 1 , 45 }, // Measure: 34, Beat: 2: Sixteenth: 1
+    { 532 , 1 , 2 , 31 },
+    { 532 , 2 , 1 , 91 },
+    { 533 , 2 , 1 , 90 }, // Measure: 34, Beat: 2: Sixteenth: 2
+    { 534 , 2 , 1 , 91 }, // Measure: 34, Beat: 2: Sixteenth: 3
+    { 535 , 2 , 1 , 90 }, // Measure: 34, Beat: 2: Sixteenth: 4
+    { 536 , 0 , 1 , 33 }, // Measure: 34, Beat: 3: Sixteenth: 1
+    { 536 , 1 , 2 , 17 },
+    { 536 , 2 , 1 , 91 },
+                                                        // Measure: 34, Beat: 3: Sixteenth: 2
+    { 538 , 2 , 1 , 93 }, // Measure: 34, Beat: 3: Sixteenth: 3
+                                                        // Measure: 34, Beat: 3: Sixteenth: 4
+    { 540 , 0 , 1 , 45 }, // Measure: 34, Beat: 4: Sixteenth: 1
+    { 540 , 1 , 2 , 0 },
+    { 540 , 2 , 1 , 91 },
+                                                        // Measure: 34, Beat: 4: Sixteenth: 2
+    { 542 , 2 , 1 , 90 }, // Measure: 34, Beat: 4: Sixteenth: 3
+                                                        // Measure: 34, Beat: 4: Sixteenth: 4
+    { 544 , 0 , 1 , 37 }, // Measure: 35, Beat: 1: Sixteenth: 1
+    { 544 , 2 , 1 , 88 },
+                                                        // Measure: 35, Beat: 1: Sixteenth: 2
+                                                        // Measure: 35, Beat: 1: Sixteenth: 3
+                                                        // Measure: 35, Beat: 1: Sixteenth: 4
+    { 548 , 0 , 1 , 49 }, // Measure: 35, Beat: 2: Sixteenth: 1
+    { 548 , 1 , 1 , 68 },
+    { 548 , 1 , 2 , 50 },
+                                                        // Measure: 35, Beat: 2: Sixteenth: 2
+                                                        // Measure: 35, Beat: 2: Sixteenth: 3
+                                                        // Measure: 35, Beat: 2: Sixteenth: 4
+    { 552 , 0 , 1 , 37 }, // Measure: 35, Beat: 3: Sixteenth: 1
+    { 552 , 1 , 1 , 64 },
+                                                        // Measure: 35, Beat: 3: Sixteenth: 2
+                                                        // Measure: 35, Beat: 3: Sixteenth: 3
+                                                        // Measure: 35, Beat: 3: Sixteenth: 4
+    { 556 , 0 , 1 , 49 }, // Measure: 35, Beat: 4: Sixteenth: 1
+    { 556 , 1 , 1 , 61 },
+                                                        // Measure: 35, Beat: 4: Sixteenth: 2
+                                                        // Measure: 35, Beat: 4: Sixteenth: 3
+                                                        // Measure: 35, Beat: 4: Sixteenth: 4
+    { 560 , 0 , 1 , 33 }, // Measure: 36, Beat: 1: Sixteenth: 1
+    { 560 , 1 , 1 , 60 },
+                                                        // Measure: 36, Beat: 1: Sixteenth: 2
+                                                        // Measure: 36, Beat: 1: Sixteenth: 3
+                                                        // Measure: 36, Beat: 1: Sixteenth: 4
+    { 564 , 0 , 1 , 45 }, // Measure: 36, Beat: 2: Sixteenth: 1
+    { 564 , 1 , 2 , 31 },
+    { 564 , 2 , 1 , 91 },
+    { 565 , 2 , 1 , 90 }, // Measure: 36, Beat: 2: Sixteenth: 2
+    { 566 , 2 , 1 , 91 }, // Measure: 36, Beat: 2: Sixteenth: 3
+    { 567 , 2 , 1 , 90 }, // Measure: 36, Beat: 2: Sixteenth: 4
+    { 568 , 0 , 1 , 33 }, // Measure: 36, Beat: 3: Sixteenth: 1
+    { 568 , 1 , 2 , 17 },
+    { 568 , 2 , 1 , 91 },
+                                                        // Measure: 36, Beat: 3: Sixteenth: 2
+    { 570 , 2 , 1 , 93 }, // Measure: 36, Beat: 3: Sixteenth: 3
+                                                        // Measure: 36, Beat: 3: Sixteenth: 4
+    { 572 , 0 , 1 , 45 }, // Measure: 36, Beat: 4: Sixteenth: 1
+    { 572 , 1 , 2 , 0 },
+    { 572 , 2 , 1 , 91 },
+                                                        // Measure: 36, Beat: 4: Sixteenth: 2
+    { 574 , 2 , 1 , 90 }, // Measure: 36, Beat: 4: Sixteenth: 3
+                                                        // Measure: 36, Beat: 4: Sixteenth: 4
+    { 576 , 0 , 1 , 38 }, // Measure: 37, Beat: 1: Sixteenth: 1
+    { 576 , 1 , 1 , 62 },
+    { 576 , 1 , 2 , 100 },
+    { 576 , 2 , 1 , 62 },
+    { 577 , 2 , 1 , 74 }, // Measure: 37, Beat: 1: Sixteenth: 2
+    { 578 , 1 , 1 , 65 }, // Measure: 37, Beat: 1: Sixteenth: 3
+    { 578 , 2 , 1 , 65 },
+    { 579 , 2 , 1 , 77 }, // Measure: 37, Beat: 1: Sixteenth: 4
+    { 580 , 0 , 1 , 50 }, // Measure: 37, Beat: 2: Sixteenth: 1
+    { 580 , 1 , 1 , 64 },
+    { 580 , 2 , 1 , 64 },
+    { 581 , 2 , 1 , 76 }, // Measure: 37, Beat: 2: Sixteenth: 2
+    { 582 , 1 , 1 , 65 }, // Measure: 37, Beat: 2: Sixteenth: 3
+    { 582 , 2 , 1 , 65 },
+    { 583 , 2 , 1 , 77 }, // Measure: 37, Beat: 2: Sixteenth: 4
+    { 584 , 0 , 1 , 38 }, // Measure: 37, Beat: 3: Sixteenth: 1
+    { 584 , 1 , 1 , 62 },
+    { 584 , 2 , 1 , 62 },
+    { 585 , 2 , 1 , 74 }, // Measure: 37, Beat: 3: Sixteenth: 2
+    { 586 , 1 , 2 , 0 }, // Measure: 37, Beat: 3: Sixteenth: 3
+    { 586 , 2 , 1 , 77 },
+    { 587 , 2 , 1 , 89 }, // Measure: 37, Beat: 3: Sixteenth: 4
+    { 588 , 0 , 1 , 50 }, // Measure: 37, Beat: 4: Sixteenth: 1
+    { 588 , 2 , 1 , 76 },
+    { 589 , 2 , 1 , 88 }, // Measure: 37, Beat: 4: Sixteenth: 2
+    { 590 , 2 , 1 , 74 }, // Measure: 37, Beat: 4: Sixteenth: 3
+    { 591 , 2 , 1 , 86 }, // Measure: 37, Beat: 4: Sixteenth: 4
+    { 592 , 0 , 1 , 33 }, // Measure: 38, Beat: 1: Sixteenth: 1
+    { 592 , 1 , 1 , 69 },
+    { 592 , 1 , 2 , 100 },
+    { 592 , 2 , 1 , 69 },
+    { 593 , 2 , 1 , 81 }, // Measure: 38, Beat: 1: Sixteenth: 2
+    { 594 , 1 , 1 , 72 }, // Measure: 38, Beat: 1: Sixteenth: 3
+    { 594 , 2 , 1 , 72 },
+    { 595 , 2 , 1 , 84 }, // Measure: 38, Beat: 1: Sixteenth: 4
+    { 596 , 0 , 1 , 45 }, // Measure: 38, Beat: 2: Sixteenth: 1
+    { 596 , 1 , 1 , 71 },
+    { 596 , 2 , 1 , 71 },
+    { 597 , 2 , 1 , 83 }, // Measure: 38, Beat: 2: Sixteenth: 2
+    { 598 , 1 , 1 , 72 }, // Measure: 38, Beat: 2: Sixteenth: 3
+    { 598 , 2 , 1 , 72 },
+    { 599 , 2 , 1 , 84 }, // Measure: 38, Beat: 2: Sixteenth: 4
+    { 600 , 0 , 1 , 33 }, // Measure: 38, Beat: 3: Sixteenth: 1
+    { 600 , 1 , 1 , 69 },
+    { 600 , 2 , 1 , 69 },
+    { 601 , 2 , 1 , 81 }, // Measure: 38, Beat: 3: Sixteenth: 2
+    { 602 , 1 , 2 , 0 }, // Measure: 38, Beat: 3: Sixteenth: 3
+    { 602 , 2 , 1 , 84 },
+    { 603 , 2 , 1 , 96 }, // Measure: 38, Beat: 3: Sixteenth: 4
+    { 604 , 0 , 1 , 45 }, // Measure: 38, Beat: 4: Sixteenth: 1
+    { 604 , 2 , 1 , 83 },
+    { 605 , 2 , 1 , 95 }, // Measure: 38, Beat: 4: Sixteenth: 2
+    { 606 , 2 , 1 , 81 }, // Measure: 38, Beat: 4: Sixteenth: 3
+    { 607 , 2 , 1 , 93 }, // Measure: 38, Beat: 4: Sixteenth: 4
+    { 608 , 0 , 1 , 36 }, // Measure: 39, Beat: 1: Sixteenth: 1
+    { 608 , 1 , 1 , 72 },
+    { 608 , 1 , 2 , 100 },
+    { 608 , 2 , 1 , 72 },
+    { 609 , 2 , 1 , 84 }, // Measure: 39, Beat: 1: Sixteenth: 2
+    { 610 , 1 , 1 , 75 }, // Measure: 39, Beat: 1: Sixteenth: 3
+    { 610 , 2 , 1 , 75 },
+    { 611 , 2 , 1 , 87 }, // Measure: 39, Beat: 1: Sixteenth: 4
+    { 612 , 0 , 1 , 48 }, // Measure: 39, Beat: 2: Sixteenth: 1
+    { 612 , 1 , 1 , 74 },
+    { 612 , 2 , 1 , 74 },
+    { 613 , 2 , 1 , 86 }, // Measure: 39, Beat: 2: Sixteenth: 2
+    { 614 , 1 , 1 , 75 }, // Measure: 39, Beat: 2: Sixteenth: 3
+    { 614 , 2 , 1 , 75 },
+    { 615 , 2 , 1 , 87 }, // Measure: 39, Beat: 2: Sixteenth: 4
+    { 616 , 0 , 1 , 36 }, // Measure: 39, Beat: 3: Sixteenth: 1
+    { 616 , 1 , 1 , 72 },
+    { 616 , 2 , 1 , 72 },
+    { 617 , 2 , 1 , 84 }, // Measure: 39, Beat: 3: Sixteenth: 2
+    { 618 , 1 , 2 , 0 }, // Measure: 39, Beat: 3: Sixteenth: 3
+    { 618 , 2 , 1 , 87 },
+    { 619 , 2 , 1 , 99 }, // Measure: 39, Beat: 3: Sixteenth: 4
+    { 620 , 0 , 1 , 48 }, // Measure: 39, Beat: 4: Sixteenth: 1
+    { 620 , 2 , 1 , 86 },
+    { 621 , 2 , 1 , 98 }, // Measure: 39, Beat: 4: Sixteenth: 2
+    { 622 , 2 , 1 , 84 }, // Measure: 39, Beat: 4: Sixteenth: 3
+    { 623 , 2 , 1 , 96 }, // Measure: 39, Beat: 4: Sixteenth: 4
+    { 624 , 0 , 1 , 31 }, // Measure: 40, Beat: 1: Sixteenth: 1
+    { 624 , 1 , 1 , 67 },
+    { 624 , 1 , 2 , 100 },
+    { 624 , 2 , 1 , 94 },
+    { 625 , 2 , 1 , 106 }, // Measure: 40, Beat: 1: Sixteenth: 2
+    { 626 , 1 , 1 , 70 }, // Measure: 40, Beat: 1: Sixteenth: 3
+    { 626 , 2 , 1 , 93 },
+    { 627 , 2 , 1 , 105 }, // Measure: 40, Beat: 1: Sixteenth: 4
+    { 628 , 0 , 1 , 43 }, // Measure: 40, Beat: 2: Sixteenth: 1
+    { 628 , 1 , 1 , 69 },
+    { 628 , 2 , 1 , 91 },
+    { 629 , 2 , 1 , 103 }, // Measure: 40, Beat: 2: Sixteenth: 2
+    { 630 , 1 , 1 , 70 }, // Measure: 40, Beat: 2: Sixteenth: 3
+    { 630 , 2 , 1 , 82 },
+    { 631 , 2 , 1 , 94 }, // Measure: 40, Beat: 2: Sixteenth: 4
+    { 632 , 0 , 1 , 31 }, // Measure: 40, Beat: 3: Sixteenth: 1
+    { 632 , 1 , 1 , 67 },
+    { 632 , 2 , 1 , 81 },
+    { 633 , 2 , 1 , 93 }, // Measure: 40, Beat: 3: Sixteenth: 2
+    { 634 , 1 , 2 , 0 }, // Measure: 40, Beat: 3: Sixteenth: 3
+    { 634 , 2 , 1 , 79 },
+    { 635 , 2 , 1 , 91 }, // Measure: 40, Beat: 3: Sixteenth: 4
+    { 636 , 0 , 1 , 43 }, // Measure: 40, Beat: 4: Sixteenth: 1
+    { 636 , 2 , 1 , 70 },
+    { 637 , 2 , 1 , 82 }, // Measure: 40, Beat: 4: Sixteenth: 2
+    { 638 , 2 , 1 , 69 }, // Measure: 40, Beat: 4: Sixteenth: 3
+    { 639 , 2 , 1 , 81 }, // Measure: 40, Beat: 4: Sixteenth: 4
+    { 640 , 0 , 1 , 38 }, // Measure: 41, Beat: 1: Sixteenth: 1
+    { 640 , 1 , 1 , 62 },
+    { 640 , 1 , 2 , 100 },
+    { 640 , 2 , 1 , 62 },
+    { 641 , 2 , 1 , 74 }, // Measure: 41, Beat: 1: Sixteenth: 2
+    { 642 , 1 , 1 , 65 }, // Measure: 41, Beat: 1: Sixteenth: 3
+    { 642 , 2 , 1 , 65 },
+    { 643 , 2 , 1 , 77 }, // Measure: 41, Beat: 1: Sixteenth: 4
+    { 644 , 0 , 1 , 50 }, // Measure: 41, Beat: 2: Sixteenth: 1
+    { 644 , 1 , 1 , 64 },
+    { 644 , 2 , 1 , 64 },
+    { 645 , 2 , 1 , 76 }, // Measure: 41, Beat: 2: Sixteenth: 2
+    { 646 , 1 , 1 , 65 }, // Measure: 41, Beat: 2: Sixteenth: 3
+    { 646 , 2 , 1 , 65 },
+    { 647 , 2 , 1 , 77 }, // Measure: 41, Beat: 2: Sixteenth: 4
+    { 648 , 0 , 1 , 38 }, // Measure: 41, Beat: 3: Sixteenth: 1
+    { 648 , 1 , 1 , 62 },
+    { 648 , 2 , 1 , 62 },
+    { 649 , 2 , 1 , 74 }, // Measure: 41, Beat: 3: Sixteenth: 2
+    { 650 , 1 , 2 , 0 }, // Measure: 41, Beat: 3: Sixteenth: 3
+    { 650 , 2 , 1 , 77 },
+    { 651 , 2 , 1 , 89 }, // Measure: 41, Beat: 3: Sixteenth: 4
+    { 652 , 0 , 1 , 50 }, // Measure: 41, Beat: 4: Sixteenth: 1
+    { 652 , 2 , 1 , 76 },
+    { 653 , 2 , 1 , 88 }, // Measure: 41, Beat: 4: Sixteenth: 2
+    { 654 , 2 , 1 , 74 }, // Measure: 41, Beat: 4: Sixteenth: 3
+    { 655 , 2 , 1 , 86 }, // Measure: 41, Beat: 4: Sixteenth: 4
+    { 656 , 0 , 1 , 33 }, // Measure: 42, Beat: 1: Sixteenth: 1
+    { 656 , 1 , 1 , 69 },
+    { 656 , 1 , 2 , 100 },
+    { 656 , 2 , 1 , 69 },
+    { 657 , 2 , 1 , 81 }, // Measure: 42, Beat: 1: Sixteenth: 2
+    { 658 , 1 , 1 , 72 }, // Measure: 42, Beat: 1: Sixteenth: 3
+    { 658 , 2 , 1 , 72 },
+    { 659 , 2 , 1 , 84 }, // Measure: 42, Beat: 1: Sixteenth: 4
+    { 660 , 0 , 1 , 45 }, // Measure: 42, Beat: 2: Sixteenth: 1
+    { 660 , 1 , 1 , 71 },
+    { 660 , 2 , 1 , 71 },
+    { 661 , 2 , 1 , 83 }, // Measure: 42, Beat: 2: Sixteenth: 2
+    { 662 , 1 , 1 , 72 }, // Measure: 42, Beat: 2: Sixteenth: 3
+    { 662 , 2 , 1 , 72 },
+    { 663 , 2 , 1 , 84 }, // Measure: 42, Beat: 2: Sixteenth: 4
+    { 664 , 0 , 1 , 33 }, // Measure: 42, Beat: 3: Sixteenth: 1
+    { 664 , 1 , 1 , 69 },
+    { 664 , 2 , 1 , 69 },
+    { 665 , 2 , 1 , 81 }, // Measure: 42, Beat: 3: Sixteenth: 2
+    { 666 , 1 , 2 , 0 }, // Measure: 42, Beat: 3: Sixteenth: 3
+    { 666 , 2 , 1 , 84 },
+    { 667 , 2 , 1 , 96 }, // Measure: 42, Beat: 3: Sixteenth: 4
+    { 668 , 0 , 1 , 45 }, // Measure: 42, Beat: 4: Sixteenth: 1
+    { 668 , 2 , 1 , 83 },
+    { 669 , 2 , 1 , 95 }, // Measure: 42, Beat: 4: Sixteenth: 2
+    { 670 , 2 , 1 , 81 }, // Measure: 42, Beat: 4: Sixteenth: 3
+    { 671 , 2 , 1 , 93 }, // Measure: 42, Beat: 4: Sixteenth: 4
+    { 672 , 0 , 1 , 36 }, // Measure: 43, Beat: 1: Sixteenth: 1
+    { 672 , 1 , 1 , 72 },
+    { 672 , 1 , 2 , 100 },
+    { 672 , 2 , 1 , 72 },
+    { 673 , 2 , 1 , 84 }, // Measure: 43, Beat: 1: Sixteenth: 2
+    { 674 , 1 , 1 , 75 }, // Measure: 43, Beat: 1: Sixteenth: 3
+    { 674 , 2 , 1 , 75 },
+    { 675 , 2 , 1 , 87 }, // Measure: 43, Beat: 1: Sixteenth: 4
+    { 676 , 0 , 1 , 48 }, // Measure: 43, Beat: 2: Sixteenth: 1
+    { 676 , 1 , 1 , 74 },
+    { 676 , 2 , 1 , 74 },
+    { 677 , 2 , 1 , 86 }, // Measure: 43, Beat: 2: Sixteenth: 2
+    { 678 , 1 , 1 , 75 }, // Measure: 43, Beat: 2: Sixteenth: 3
+    { 678 , 2 , 1 , 75 },
+    { 679 , 2 , 1 , 87 }, // Measure: 43, Beat: 2: Sixteenth: 4
+    { 680 , 0 , 1 , 36 }, // Measure: 43, Beat: 3: Sixteenth: 1
+    { 680 , 1 , 1 , 72 },
+    { 680 , 2 , 1 , 72 },
+    { 681 , 2 , 1 , 84 }, // Measure: 43, Beat: 3: Sixteenth: 2
+    { 682 , 1 , 2 , 0 }, // Measure: 43, Beat: 3: Sixteenth: 3
+    { 682 , 2 , 1 , 87 },
+    { 683 , 2 , 1 , 99 }, // Measure: 43, Beat: 3: Sixteenth: 4
+    { 684 , 0 , 1 , 48 }, // Measure: 43, Beat: 4: Sixteenth: 1
+    { 684 , 2 , 1 , 86 },
+    { 685 , 2 , 1 , 98 }, // Measure: 43, Beat: 4: Sixteenth: 2
+    { 686 , 2 , 1 , 84 }, // Measure: 43, Beat: 4: Sixteenth: 3
+    { 687 , 2 , 1 , 96 }, // Measure: 43, Beat: 4: Sixteenth: 4
+    { 688 , 0 , 1 , 40 }, // Measure: 44, Beat: 1: Sixteenth: 1
+    { 688 , 1 , 1 , 67 },
+    { 688 , 1 , 2 , 100 },
+    { 688 , 2 , 1 , 76 },
+    { 689 , 2 , 1 , 88 }, // Measure: 44, Beat: 1: Sixteenth: 2
+    { 690 , 1 , 1 , 70 }, // Measure: 44, Beat: 1: Sixteenth: 3
+    { 690 , 2 , 1 , 79 },
+    { 691 , 2 , 1 , 91 }, // Measure: 44, Beat: 1: Sixteenth: 4
+    { 692 , 0 , 1 , 52 }, // Measure: 44, Beat: 2: Sixteenth: 1
+    { 692 , 1 , 1 , 69 },
+    { 692 , 2 , 1 , 78 },
+    { 693 , 2 , 1 , 90 }, // Measure: 44, Beat: 2: Sixteenth: 2
+    { 694 , 1 , 1 , 70 }, // Measure: 44, Beat: 2: Sixteenth: 3
+    { 694 , 2 , 1 , 79 },
+    { 695 , 2 , 1 , 91 }, // Measure: 44, Beat: 2: Sixteenth: 4
+    { 696 , 0 , 1 , 40 }, // Measure: 44, Beat: 3: Sixteenth: 1
+    { 696 , 1 , 1 , 67 },
+    { 696 , 2 , 1 , 76 },
+    { 697 , 2 , 1 , 88 }, // Measure: 44, Beat: 3: Sixteenth: 2
+    { 698 , 1 , 2 , 0 }, // Measure: 44, Beat: 3: Sixteenth: 3
+    { 698 , 2 , 1 , 79 },
+    { 699 , 2 , 1 , 91 }, // Measure: 44, Beat: 3: Sixteenth: 4
+    { 700 , 0 , 1 , 37 }, // Measure: 44, Beat: 4: Sixteenth: 1
+    { 700 , 2 , 1 , 82 },
+    { 701 , 2 , 1 , 94 }, // Measure: 44, Beat: 4: Sixteenth: 2
+    { 702 , 2 , 1 , 85 }, // Measure: 44, Beat: 4: Sixteenth: 3
+    { 703 , 2 , 1 , 97 }, // Measure: 44, Beat: 4: Sixteenth: 4
+    { 704 , 0 , 1 , 38 }, // Measure: 45, Beat: 1: Sixteenth: 1
+    { 704 , 1 , 1 , 78 },
+    { 704 , 1 , 2 , 100 },
+    { 704 , 2 , 1 , 86 },
+    { 705 , 0 , 2 , 0 }, // Measure: 45, Beat: 1: Sixteenth: 2
+    { 705 , 1 , 2 , 0 },
+    { 705 , 2 , 2 , 0 },
+    { 706 , 0 , 2 , 100 }, // Measure: 45, Beat: 1: Sixteenth: 3
+    { 706 , 1 , 2 , 100 },
+    { 706 , 2 , 2 , 100 },
+                                                        // Measure: 45, Beat: 1: Sixteenth: 4
+    { 708 , 0 , 2 , 0 }, // Measure: 45, Beat: 2: Sixteenth: 1
+    { 708 , 1 , 2 , 0 },
+    { 708 , 2 , 2 , 0 },
+                                                        // Measure: 45, Beat: 2: Sixteenth: 2
+    { 710 , 0 , 1 , 39 }, // Measure: 45, Beat: 2: Sixteenth: 3
+    { 710 , 0 , 2 , 100 },
+    { 710 , 1 , 1 , 79 },
+    { 710 , 1 , 2 , 100 },
+    { 710 , 2 , 1 , 87 },
+    { 710 , 2 , 2 , 100 },
+                                                        // Measure: 45, Beat: 2: Sixteenth: 4
+    { 712 , 0 , 2 , 0 }, // Measure: 45, Beat: 3: Sixteenth: 1
+    { 712 , 1 , 2 , 0 },
+    { 712 , 2 , 2 , 0 },
+                                                        // Measure: 45, Beat: 3: Sixteenth: 2
+    { 714 , 0 , 1 , 38 }, // Measure: 45, Beat: 3: Sixteenth: 3
+    { 714 , 0 , 2 , 100 },
+    { 714 , 1 , 1 , 78 },
+    { 714 , 1 , 2 , 100 },
+    { 714 , 2 , 1 , 86 },
+    { 714 , 2 , 2 , 100 },
+                                                        // Measure: 45, Beat: 3: Sixteenth: 4
+    { 716 , 0 , 2 , 0 }, // Measure: 45, Beat: 4: Sixteenth: 1
+    { 716 , 1 , 2 , 0 },
+    { 716 , 2 , 2 , 0 },
+                                                        // Measure: 45, Beat: 4: Sixteenth: 2
+    { 718 , 0 , 1 , 37 }, // Measure: 45, Beat: 4: Sixteenth: 3
+    { 718 , 0 , 2 , 100 },
+    { 718 , 1 , 1 , 75 },
+    { 718 , 1 , 2 , 100 },
+    { 718 , 2 , 1 , 85 },
+    { 718 , 2 , 2 , 100 },
+                                                        // Measure: 45, Beat: 4: Sixteenth: 4
+    { 720 , 0 , 1 , 38 }, // Measure: 46, Beat: 1: Sixteenth: 1
+    { 720 , 1 , 1 , 74 },
+    { 720 , 2 , 1 , 86 },
+    { 721 , 1 , 2 , 0 }, // Measure: 46, Beat: 1: Sixteenth: 2
+    { 721 , 2 , 2 , 0 },
+    { 722 , 1 , 1 , 85 }, // Measure: 46, Beat: 1: Sixteenth: 3
+    { 722 , 1 , 2 , 100 },
+    { 722 , 2 , 2 , 100 },
+    { 723 , 1 , 1 , 90 }, // Measure: 46, Beat: 1: Sixteenth: 4
+    { 723 , 2 , 1 , 91 },
+    { 724 , 1 , 1 , 97 }, // Measure: 46, Beat: 2: Sixteenth: 1
+    { 724 , 2 , 1 , 98 },
+    { 725 , 1 , 2 , 0 }, // Measure: 46, Beat: 2: Sixteenth: 2
+    { 725 , 2 , 2 , 0 },
+    { 726 , 0 , 2 , 0 }, // Measure: 46, Beat: 2: Sixteenth: 3
+                                                        // Measure: 46, Beat: 2: Sixteenth: 4
+    { 728 , 0 , 1 , 50 }, // Measure: 46, Beat: 3: Sixteenth: 1
+    { 728 , 0 , 2 , 100 },
+    { 728 , 1 , 1 , 61 },
+    { 728 , 1 , 2 , 100 },
+                                                        // Measure: 46, Beat: 3: Sixteenth: 2
+    { 730 , 0 , 1 , 48 }, // Measure: 46, Beat: 3: Sixteenth: 3
+    { 730 , 1 , 1 , 62 },
+    { 731 , 0 , 1 , 46 }, // Measure: 46, Beat: 3: Sixteenth: 4
+    { 731 , 1 , 1 , 61 },
+    { 732 , 0 , 1 , 45 }, // Measure: 46, Beat: 4: Sixteenth: 1
+    { 732 , 1 , 1 , 62 },
+    { 733 , 0 , 1 , 43 }, // Measure: 46, Beat: 4: Sixteenth: 2
+    { 733 , 1 , 1 , 61 },
+    { 734 , 0 , 1 , 38 }, // Measure: 46, Beat: 4: Sixteenth: 3
+    { 734 , 1 , 1 , 62 },
+                                                        // Measure: 46, Beat: 4: Sixteenth: 4
+    { 736 , 0 , 2 , 0 }, // Measure: 47, Beat: 1: Sixteenth: 1
+    { 736 , 1 , 2 , 0 },
+    { 0, 0, 4, 0 }
+};
+DacNoteEvent The_M_U_L_E[] = {
+    { 0 , 1 , 3 , 12 },
+    { 0 , 2 , 3 , 25 },
+    { 0 , 0 , 1 , 41 }, // Measure: 1, Beat: 1: Sixteenth: 1
+    { 0 , 0 , 2 , 118 },
+    { 0 , 2 , 1 , 53 },
+    { 0 , 2 , 2 , 118 },
+    { 1 , 2 , 2 , 0 }, // Measure: 1, Beat: 1: Sixteenth: 2
+    { 2 , 0 , 1 , 53 }, // Measure: 1, Beat: 1: Sixteenth: 3
+    { 2 , 2 , 1 , 65 },
+    { 2 , 2 , 2 , 118 },
+    { 3 , 2 , 2 , 0 }, // Measure: 1, Beat: 1: Sixteenth: 4
+    { 4 , 0 , 1 , 33 }, // Measure: 1, Beat: 2: Sixteenth: 1
+    { 4 , 2 , 1 , 45 },
+    { 4 , 2 , 2 , 118 },
+    { 5 , 2 , 2 , 0 }, // Measure: 1, Beat: 2: Sixteenth: 2
+    { 6 , 0 , 1 , 45 }, // Measure: 1, Beat: 2: Sixteenth: 3
+    { 6 , 2 , 1 , 57 },
+    { 6 , 2 , 2 , 118 },
+    { 7 , 2 , 2 , 0 }, // Measure: 1, Beat: 2: Sixteenth: 4
+    { 8 , 0 , 1 , 34 }, // Measure: 1, Beat: 3: Sixteenth: 1
+    { 8 , 2 , 1 , 46 },
+    { 8 , 2 , 2 , 118 },
+    { 9 , 2 , 2 , 0 }, // Measure: 1, Beat: 3: Sixteenth: 2
+    { 10 , 0 , 1 , 46 }, // Measure: 1, Beat: 3: Sixteenth: 3
+    { 10 , 2 , 1 , 58 },
+    { 10 , 2 , 2 , 118 },
+    { 11 , 2 , 2 , 0 }, // Measure: 1, Beat: 3: Sixteenth: 4
+    { 12 , 0 , 1 , 35 }, // Measure: 1, Beat: 4: Sixteenth: 1
+    { 12 , 2 , 1 , 47 },
+    { 12 , 2 , 2 , 118 },
+    { 13 , 2 , 2 , 0 }, // Measure: 1, Beat: 4: Sixteenth: 2
+    { 14 , 0 , 1 , 47 }, // Measure: 1, Beat: 4: Sixteenth: 3
+    { 14 , 2 , 1 , 59 },
+    { 14 , 2 , 2 , 118 },
+    { 15 , 2 , 2 , 0 }, // Measure: 1, Beat: 4: Sixteenth: 4
+    { 16 , 0 , 1 , 36 }, // Measure: 2, Beat: 1: Sixteenth: 1
+    { 16 , 2 , 1 , 48 },
+    { 16 , 2 , 2 , 118 },
+    { 17 , 2 , 2 , 0 }, // Measure: 2, Beat: 1: Sixteenth: 2
+    { 18 , 0 , 1 , 48 }, // Measure: 2, Beat: 1: Sixteenth: 3
+    { 18 , 2 , 1 , 60 },
+    { 18 , 2 , 2 , 118 },
+    { 19 , 2 , 2 , 0 }, // Measure: 2, Beat: 1: Sixteenth: 4
+    { 20 , 0 , 1 , 38 }, // Measure: 2, Beat: 2: Sixteenth: 1
+    { 20 , 2 , 1 , 50 },
+    { 20 , 2 , 2 , 118 },
+    { 21 , 2 , 2 , 0 }, // Measure: 2, Beat: 2: Sixteenth: 2
+    { 22 , 0 , 1 , 50 }, // Measure: 2, Beat: 2: Sixteenth: 3
+    { 22 , 2 , 1 , 62 },
+    { 22 , 2 , 2 , 118 },
+    { 23 , 2 , 2 , 0 }, // Measure: 2, Beat: 2: Sixteenth: 4
+    { 24 , 0 , 1 , 39 }, // Measure: 2, Beat: 3: Sixteenth: 1
+    { 24 , 2 , 1 , 51 },
+    { 24 , 2 , 2 , 118 },
+    { 25 , 2 , 2 , 0 }, // Measure: 2, Beat: 3: Sixteenth: 2
+    { 26 , 0 , 1 , 51 }, // Measure: 2, Beat: 3: Sixteenth: 3
+    { 26 , 2 , 1 , 63 },
+    { 26 , 2 , 2 , 118 },
+    { 27 , 2 , 2 , 0 }, // Measure: 2, Beat: 3: Sixteenth: 4
+    { 28 , 0 , 1 , 40 }, // Measure: 2, Beat: 4: Sixteenth: 1
+    { 28 , 2 , 1 , 52 },
+    { 28 , 2 , 2 , 118 },
+    { 29 , 2 , 2 , 0 }, // Measure: 2, Beat: 4: Sixteenth: 2
+    { 30 , 0 , 1 , 52 }, // Measure: 2, Beat: 4: Sixteenth: 3
+    { 30 , 2 , 1 , 64 },
+    { 30 , 2 , 2 , 118 },
+    { 31 , 2 , 2 , 0 }, // Measure: 2, Beat: 4: Sixteenth: 4
+    { 32 , 0 , 1 , 41 }, // Measure: 3, Beat: 1: Sixteenth: 1
+    { 32 , 2 , 1 , 53 },
+    { 32 , 2 , 2 , 118 },
+    { 33 , 2 , 2 , 0 }, // Measure: 3, Beat: 1: Sixteenth: 2
+    { 34 , 0 , 1 , 53 }, // Measure: 3, Beat: 1: Sixteenth: 3
+    { 34 , 2 , 1 , 65 },
+    { 34 , 2 , 2 , 118 },
+    { 35 , 2 , 2 , 0 }, // Measure: 3, Beat: 1: Sixteenth: 4
+    { 36 , 0 , 1 , 33 }, // Measure: 3, Beat: 2: Sixteenth: 1
+    { 36 , 2 , 1 , 45 },
+    { 36 , 2 , 2 , 118 },
+    { 37 , 2 , 2 , 0 }, // Measure: 3, Beat: 2: Sixteenth: 2
+    { 38 , 0 , 1 , 45 }, // Measure: 3, Beat: 2: Sixteenth: 3
+    { 38 , 2 , 1 , 57 },
+    { 38 , 2 , 2 , 118 },
+    { 39 , 2 , 2 , 0 }, // Measure: 3, Beat: 2: Sixteenth: 4
+    { 40 , 0 , 1 , 34 }, // Measure: 3, Beat: 3: Sixteenth: 1
+    { 40 , 2 , 1 , 46 },
+    { 40 , 2 , 2 , 118 },
+    { 41 , 2 , 2 , 0 }, // Measure: 3, Beat: 3: Sixteenth: 2
+    { 42 , 0 , 1 , 46 }, // Measure: 3, Beat: 3: Sixteenth: 3
+    { 42 , 2 , 1 , 58 },
+    { 42 , 2 , 2 , 118 },
+    { 43 , 2 , 2 , 0 }, // Measure: 3, Beat: 3: Sixteenth: 4
+    { 44 , 0 , 1 , 35 }, // Measure: 3, Beat: 4: Sixteenth: 1
+    { 44 , 2 , 1 , 47 },
+    { 44 , 2 , 2 , 118 },
+    { 45 , 2 , 2 , 0 }, // Measure: 3, Beat: 4: Sixteenth: 2
+    { 46 , 0 , 1 , 47 }, // Measure: 3, Beat: 4: Sixteenth: 3
+    { 46 , 2 , 1 , 59 },
+    { 46 , 2 , 2 , 118 },
+    { 47 , 2 , 2 , 0 }, // Measure: 3, Beat: 4: Sixteenth: 4
+    { 48 , 0 , 1 , 36 }, // Measure: 4, Beat: 1: Sixteenth: 1
+    { 48 , 2 , 1 , 48 },
+    { 48 , 2 , 2 , 118 },
+    { 49 , 2 , 2 , 0 }, // Measure: 4, Beat: 1: Sixteenth: 2
+    { 50 , 0 , 1 , 48 }, // Measure: 4, Beat: 1: Sixteenth: 3
+    { 50 , 2 , 1 , 60 },
+    { 50 , 2 , 2 , 118 },
+    { 51 , 2 , 2 , 0 }, // Measure: 4, Beat: 1: Sixteenth: 4
+    { 52 , 0 , 1 , 38 }, // Measure: 4, Beat: 2: Sixteenth: 1
+    { 52 , 2 , 1 , 50 },
+    { 52 , 2 , 2 , 118 },
+    { 53 , 2 , 2 , 0 }, // Measure: 4, Beat: 2: Sixteenth: 2
+    { 54 , 0 , 1 , 50 }, // Measure: 4, Beat: 2: Sixteenth: 3
+    { 54 , 2 , 1 , 62 },
+    { 54 , 2 , 2 , 118 },
+    { 55 , 2 , 2 , 0 }, // Measure: 4, Beat: 2: Sixteenth: 4
+    { 56 , 0 , 1 , 39 }, // Measure: 4, Beat: 3: Sixteenth: 1
+    { 56 , 2 , 1 , 51 },
+    { 56 , 2 , 2 , 118 },
+    { 57 , 2 , 2 , 0 }, // Measure: 4, Beat: 3: Sixteenth: 2
+    { 58 , 0 , 1 , 51 }, // Measure: 4, Beat: 3: Sixteenth: 3
+    { 58 , 2 , 1 , 63 },
+    { 58 , 2 , 2 , 118 },
+    { 59 , 2 , 2 , 0 }, // Measure: 4, Beat: 3: Sixteenth: 4
+    { 60 , 0 , 1 , 40 }, // Measure: 4, Beat: 4: Sixteenth: 1
+    { 60 , 2 , 1 , 52 },
+    { 60 , 2 , 2 , 118 },
+    { 61 , 2 , 2 , 0 }, // Measure: 4, Beat: 4: Sixteenth: 2
+    { 62 , 0 , 1 , 52 }, // Measure: 4, Beat: 4: Sixteenth: 3
+    { 62 , 2 , 1 , 64 },
+    { 62 , 2 , 2 , 118 },
+    { 63 , 2 , 2 , 0 }, // Measure: 4, Beat: 4: Sixteenth: 4
+    { 64 , 0 , 1 , 41 }, // Measure: 5, Beat: 1: Sixteenth: 1
+    { 64 , 1 , 1 , 72 },
+    { 64 , 1 , 2 , 118 },
+    { 65 , 1 , 2 , 0 }, // Measure: 5, Beat: 1: Sixteenth: 2
+    { 66 , 0 , 1 , 53 }, // Measure: 5, Beat: 1: Sixteenth: 3
+    { 66 , 1 , 2 , 118 },
+    { 66 , 2 , 1 , 72 },
+    { 66 , 2 , 2 , 78 },
+    { 67 , 2 , 2 , 0 }, // Measure: 5, Beat: 1: Sixteenth: 4
+    { 68 , 0 , 1 , 33 }, // Measure: 5, Beat: 2: Sixteenth: 1
+    { 68 , 1 , 1 , 77 },
+    { 68 , 2 , 2 , 78 },
+                                                        // Measure: 5, Beat: 2: Sixteenth: 2
+    { 70 , 0 , 1 , 45 }, // Measure: 5, Beat: 2: Sixteenth: 3
+    { 70 , 2 , 1 , 77 },
+                                                        // Measure: 5, Beat: 2: Sixteenth: 4
+    { 72 , 0 , 1 , 34 }, // Measure: 5, Beat: 3: Sixteenth: 1
+                                                        // Measure: 5, Beat: 3: Sixteenth: 2
+    { 74 , 0 , 1 , 46 }, // Measure: 5, Beat: 3: Sixteenth: 3
+    { 74 , 1 , 1 , 72 },
+    { 75 , 1 , 1 , 77 }, // Measure: 5, Beat: 3: Sixteenth: 4
+    { 76 , 0 , 1 , 35 }, // Measure: 5, Beat: 4: Sixteenth: 1
+    { 76 , 1 , 1 , 81 },
+    { 76 , 2 , 1 , 72 },
+    { 77 , 1 , 1 , 79 }, // Measure: 5, Beat: 4: Sixteenth: 2
+    { 77 , 2 , 1 , 77 },
+    { 78 , 0 , 1 , 47 }, // Measure: 5, Beat: 4: Sixteenth: 3
+    { 78 , 1 , 1 , 77 },
+    { 78 , 2 , 1 , 81 },
+    { 79 , 2 , 1 , 79 }, // Measure: 5, Beat: 4: Sixteenth: 4
+    { 80 , 0 , 1 , 39 }, // Measure: 6, Beat: 1: Sixteenth: 1
+    { 80 , 1 , 1 , 75 },
+    { 80 , 2 , 1 , 77 },
+    { 81 , 1 , 2 , 0 }, // Measure: 6, Beat: 1: Sixteenth: 2
+    { 82 , 0 , 1 , 51 }, // Measure: 6, Beat: 1: Sixteenth: 3
+    { 82 , 1 , 2 , 118 },
+    { 82 , 2 , 1 , 75 },
+    { 83 , 2 , 2 , 0 }, // Measure: 6, Beat: 1: Sixteenth: 4
+    { 84 , 0 , 1 , 37 }, // Measure: 6, Beat: 2: Sixteenth: 1
+    { 84 , 1 , 1 , 82 },
+    { 84 , 2 , 2 , 78 },
+                                                        // Measure: 6, Beat: 2: Sixteenth: 2
+    { 86 , 0 , 1 , 49 }, // Measure: 6, Beat: 2: Sixteenth: 3
+    { 86 , 2 , 1 , 82 },
+                                                        // Measure: 6, Beat: 2: Sixteenth: 4
+    { 88 , 0 , 1 , 39 }, // Measure: 6, Beat: 3: Sixteenth: 1
+                                                        // Measure: 6, Beat: 3: Sixteenth: 2
+    { 90 , 0 , 1 , 51 }, // Measure: 6, Beat: 3: Sixteenth: 3
+    { 90 , 1 , 1 , 75 },
+    { 91 , 1 , 1 , 79 }, // Measure: 6, Beat: 3: Sixteenth: 4
+    { 92 , 0 , 1 , 37 }, // Measure: 6, Beat: 4: Sixteenth: 1
+    { 92 , 1 , 1 , 82 },
+    { 92 , 2 , 1 , 75 },
+    { 93 , 1 , 1 , 81 }, // Measure: 6, Beat: 4: Sixteenth: 2
+    { 93 , 2 , 1 , 79 },
+    { 94 , 0 , 1 , 49 }, // Measure: 6, Beat: 4: Sixteenth: 3
+    { 94 , 1 , 1 , 79 },
+    { 94 , 2 , 1 , 82 },
+    { 95 , 1 , 2 , 0 }, // Measure: 6, Beat: 4: Sixteenth: 4
+    { 95 , 2 , 1 , 81 },
+    { 96 , 0 , 1 , 41 }, // Measure: 7, Beat: 1: Sixteenth: 1
+    { 96 , 1 , 1 , 72 },
+    { 96 , 1 , 2 , 118 },
+    { 96 , 2 , 1 , 79 },
+    { 97 , 1 , 2 , 0 }, // Measure: 7, Beat: 1: Sixteenth: 2
+    { 97 , 2 , 2 , 0 },
+    { 98 , 0 , 1 , 53 }, // Measure: 7, Beat: 1: Sixteenth: 3
+    { 98 , 1 , 2 , 118 },
+    { 98 , 2 , 1 , 72 },
+    { 98 , 2 , 2 , 78 },
+    { 99 , 2 , 2 , 0 }, // Measure: 7, Beat: 1: Sixteenth: 4
+    { 100 , 0 , 1 , 33 }, // Measure: 7, Beat: 2: Sixteenth: 1
+    { 100 , 1 , 1 , 77 },
+    { 100 , 2 , 2 , 78 },
+                                                        // Measure: 7, Beat: 2: Sixteenth: 2
+    { 102 , 0 , 1 , 45 }, // Measure: 7, Beat: 2: Sixteenth: 3
+    { 102 , 2 , 1 , 77 },
+                                                        // Measure: 7, Beat: 2: Sixteenth: 4
+    { 104 , 0 , 1 , 34 }, // Measure: 7, Beat: 3: Sixteenth: 1
+                                                        // Measure: 7, Beat: 3: Sixteenth: 2
+    { 106 , 0 , 1 , 46 }, // Measure: 7, Beat: 3: Sixteenth: 3
+    { 106 , 1 , 1 , 72 },
+    { 107 , 1 , 1 , 77 }, // Measure: 7, Beat: 3: Sixteenth: 4
+    { 108 , 0 , 1 , 35 }, // Measure: 7, Beat: 4: Sixteenth: 1
+    { 108 , 1 , 1 , 81 },
+    { 108 , 2 , 1 , 72 },
+    { 109 , 1 , 1 , 79 }, // Measure: 7, Beat: 4: Sixteenth: 2
+    { 109 , 2 , 1 , 77 },
+    { 110 , 0 , 1 , 47 }, // Measure: 7, Beat: 4: Sixteenth: 3
+    { 110 , 1 , 1 , 77 },
+    { 110 , 2 , 1 , 81 },
+    { 111 , 2 , 1 , 79 }, // Measure: 7, Beat: 4: Sixteenth: 4
+    { 112 , 0 , 1 , 39 }, // Measure: 8, Beat: 1: Sixteenth: 1
+    { 112 , 1 , 1 , 75 },
+    { 112 , 2 , 1 , 77 },
+                                                        // Measure: 8, Beat: 1: Sixteenth: 2
+    { 114 , 0 , 1 , 51 }, // Measure: 8, Beat: 1: Sixteenth: 3
+    { 114 , 2 , 1 , 75 },
+                                                        // Measure: 8, Beat: 1: Sixteenth: 4
+    { 116 , 0 , 1 , 37 }, // Measure: 8, Beat: 2: Sixteenth: 1
+                                                        // Measure: 8, Beat: 2: Sixteenth: 2
+    { 118 , 0 , 1 , 49 }, // Measure: 8, Beat: 2: Sixteenth: 3
+                                                        // Measure: 8, Beat: 2: Sixteenth: 4
+    { 120 , 0 , 1 , 39 }, // Measure: 8, Beat: 3: Sixteenth: 1
+                                                        // Measure: 8, Beat: 3: Sixteenth: 2
+    { 122 , 0 , 1 , 51 }, // Measure: 8, Beat: 3: Sixteenth: 3
+                                                        // Measure: 8, Beat: 3: Sixteenth: 4
+    { 124 , 0 , 1 , 37 }, // Measure: 8, Beat: 4: Sixteenth: 1
+                                                        // Measure: 8, Beat: 4: Sixteenth: 2
+    { 126 , 0 , 1 , 49 }, // Measure: 8, Beat: 4: Sixteenth: 3
+    { 126 , 1 , 2 , 0 },
+                                                        // Measure: 8, Beat: 4: Sixteenth: 4
+    { 128 , 0 , 1 , 41 }, // Measure: 9, Beat: 1: Sixteenth: 1
+    { 128 , 1 , 1 , 72 },
+    { 128 , 1 , 2 , 118 },
+    { 128 , 2 , 2 , 0 },
+    { 129 , 1 , 2 , 0 }, // Measure: 9, Beat: 1: Sixteenth: 2
+    { 130 , 0 , 1 , 53 }, // Measure: 9, Beat: 1: Sixteenth: 3
+    { 130 , 1 , 2 , 118 },
+    { 130 , 2 , 1 , 72 },
+    { 130 , 2 , 2 , 78 },
+    { 131 , 2 , 2 , 0 }, // Measure: 9, Beat: 1: Sixteenth: 4
+    { 132 , 0 , 1 , 33 }, // Measure: 9, Beat: 2: Sixteenth: 1
+    { 132 , 1 , 1 , 77 },
+    { 132 , 2 , 2 , 78 },
+                                                        // Measure: 9, Beat: 2: Sixteenth: 2
+    { 134 , 0 , 1 , 45 }, // Measure: 9, Beat: 2: Sixteenth: 3
+    { 134 , 2 , 1 , 77 },
+                                                        // Measure: 9, Beat: 2: Sixteenth: 4
+    { 136 , 0 , 1 , 34 }, // Measure: 9, Beat: 3: Sixteenth: 1
+                                                        // Measure: 9, Beat: 3: Sixteenth: 2
+    { 138 , 0 , 1 , 46 }, // Measure: 9, Beat: 3: Sixteenth: 3
+    { 138 , 1 , 1 , 72 },
+    { 139 , 1 , 1 , 77 }, // Measure: 9, Beat: 3: Sixteenth: 4
+    { 140 , 0 , 1 , 35 }, // Measure: 9, Beat: 4: Sixteenth: 1
+    { 140 , 1 , 1 , 81 },
+    { 140 , 2 , 1 , 72 },
+    { 141 , 1 , 1 , 79 }, // Measure: 9, Beat: 4: Sixteenth: 2
+    { 141 , 2 , 1 , 77 },
+    { 142 , 0 , 1 , 47 }, // Measure: 9, Beat: 4: Sixteenth: 3
+    { 142 , 1 , 1 , 77 },
+    { 142 , 2 , 1 , 81 },
+    { 143 , 2 , 1 , 79 }, // Measure: 9, Beat: 4: Sixteenth: 4
+    { 144 , 0 , 1 , 39 }, // Measure: 10, Beat: 1: Sixteenth: 1
+    { 144 , 1 , 1 , 75 },
+    { 144 , 2 , 1 , 77 },
+    { 145 , 1 , 2 , 0 }, // Measure: 10, Beat: 1: Sixteenth: 2
+    { 146 , 0 , 1 , 51 }, // Measure: 10, Beat: 1: Sixteenth: 3
+    { 146 , 1 , 2 , 118 },
+    { 146 , 2 , 1 , 75 },
+    { 147 , 2 , 2 , 0 }, // Measure: 10, Beat: 1: Sixteenth: 4
+    { 148 , 0 , 1 , 37 }, // Measure: 10, Beat: 2: Sixteenth: 1
+    { 148 , 1 , 1 , 82 },
+    { 148 , 2 , 2 , 78 },
+                                                        // Measure: 10, Beat: 2: Sixteenth: 2
+    { 150 , 0 , 1 , 49 }, // Measure: 10, Beat: 2: Sixteenth: 3
+    { 150 , 2 , 1 , 82 },
+                                                        // Measure: 10, Beat: 2: Sixteenth: 4
+    { 152 , 0 , 1 , 39 }, // Measure: 10, Beat: 3: Sixteenth: 1
+                                                        // Measure: 10, Beat: 3: Sixteenth: 2
+    { 154 , 0 , 1 , 51 }, // Measure: 10, Beat: 3: Sixteenth: 3
+    { 154 , 1 , 1 , 75 },
+    { 155 , 1 , 1 , 79 }, // Measure: 10, Beat: 3: Sixteenth: 4
+    { 156 , 0 , 1 , 37 }, // Measure: 10, Beat: 4: Sixteenth: 1
+    { 156 , 1 , 1 , 82 },
+    { 156 , 2 , 1 , 75 },
+    { 157 , 1 , 1 , 81 }, // Measure: 10, Beat: 4: Sixteenth: 2
+    { 157 , 2 , 1 , 79 },
+    { 158 , 0 , 1 , 49 }, // Measure: 10, Beat: 4: Sixteenth: 3
+    { 158 , 1 , 1 , 79 },
+    { 158 , 2 , 1 , 82 },
+    { 159 , 2 , 1 , 81 }, // Measure: 10, Beat: 4: Sixteenth: 4
+    { 160 , 0 , 1 , 41 }, // Measure: 11, Beat: 1: Sixteenth: 1
+    { 160 , 1 , 1 , 77 },
+    { 160 , 2 , 1 , 79 },
+    { 161 , 1 , 2 , 0 }, // Measure: 11, Beat: 1: Sixteenth: 2
+    { 162 , 0 , 1 , 53 }, // Measure: 11, Beat: 1: Sixteenth: 3
+    { 162 , 1 , 2 , 118 },
+    { 162 , 2 , 1 , 77 },
+    { 163 , 2 , 2 , 0 }, // Measure: 11, Beat: 1: Sixteenth: 4
+    { 164 , 0 , 1 , 33 }, // Measure: 11, Beat: 2: Sixteenth: 1
+    { 164 , 1 , 1 , 84 },
+    { 164 , 2 , 2 , 78 },
+                                                        // Measure: 11, Beat: 2: Sixteenth: 2
+    { 166 , 0 , 1 , 45 }, // Measure: 11, Beat: 2: Sixteenth: 3
+    { 166 , 2 , 1 , 84 },
+                                                        // Measure: 11, Beat: 2: Sixteenth: 4
+    { 168 , 0 , 1 , 34 }, // Measure: 11, Beat: 3: Sixteenth: 1
+                                                        // Measure: 11, Beat: 3: Sixteenth: 2
+    { 170 , 0 , 1 , 46 }, // Measure: 11, Beat: 3: Sixteenth: 3
+    { 170 , 1 , 1 , 77 },
+    { 171 , 1 , 1 , 81 }, // Measure: 11, Beat: 3: Sixteenth: 4
+    { 172 , 0 , 1 , 35 }, // Measure: 11, Beat: 4: Sixteenth: 1
+    { 172 , 1 , 1 , 84 },
+    { 172 , 2 , 1 , 77 },
+    { 173 , 1 , 1 , 82 }, // Measure: 11, Beat: 4: Sixteenth: 2
+    { 173 , 2 , 1 , 81 },
+    { 174 , 0 , 1 , 47 }, // Measure: 11, Beat: 4: Sixteenth: 3
+    { 174 , 1 , 1 , 81 },
+    { 174 , 2 , 1 , 84 },
+    { 175 , 2 , 1 , 82 }, // Measure: 11, Beat: 4: Sixteenth: 4
+    { 176 , 0 , 1 , 39 }, // Measure: 12, Beat: 1: Sixteenth: 1
+    { 176 , 1 , 1 , 79 },
+    { 176 , 2 , 1 , 81 },
+                                                        // Measure: 12, Beat: 1: Sixteenth: 2
+    { 178 , 0 , 1 , 51 }, // Measure: 12, Beat: 1: Sixteenth: 3
+    { 178 , 2 , 1 , 79 },
+                                                        // Measure: 12, Beat: 1: Sixteenth: 4
+    { 180 , 0 , 1 , 37 }, // Measure: 12, Beat: 2: Sixteenth: 1
+                                                        // Measure: 12, Beat: 2: Sixteenth: 2
+    { 182 , 0 , 1 , 49 }, // Measure: 12, Beat: 2: Sixteenth: 3
+                                                        // Measure: 12, Beat: 2: Sixteenth: 4
+    { 184 , 0 , 1 , 39 }, // Measure: 12, Beat: 3: Sixteenth: 1
+                                                        // Measure: 12, Beat: 3: Sixteenth: 2
+    { 186 , 0 , 1 , 51 }, // Measure: 12, Beat: 3: Sixteenth: 3
+    { 187 , 1 , 2 , 0 }, // Measure: 12, Beat: 3: Sixteenth: 4
+    { 188 , 0 , 1 , 37 }, // Measure: 12, Beat: 4: Sixteenth: 1
+    { 189 , 2 , 2 , 0 }, // Measure: 12, Beat: 4: Sixteenth: 2
+    { 190 , 0 , 1 , 49 }, // Measure: 12, Beat: 4: Sixteenth: 3
+                                                        // Measure: 12, Beat: 4: Sixteenth: 4
+    { 192 , 0 , 1 , 41 }, // Measure: 13, Beat: 1: Sixteenth: 1
+    { 192 , 1 , 1 , 89 },
+    { 192 , 1 , 2 , 118 },
+    { 193 , 1 , 2 , 0 }, // Measure: 13, Beat: 1: Sixteenth: 2
+    { 194 , 0 , 2 , 0 }, // Measure: 13, Beat: 1: Sixteenth: 3
+    { 194 , 1 , 1 , 84 },
+    { 194 , 1 , 2 , 118 },
+    { 195 , 1 , 2 , 0 }, // Measure: 13, Beat: 1: Sixteenth: 4
+    { 195 , 2 , 1 , 89 },
+    { 195 , 2 , 2 , 78 },
+    { 196 , 1 , 1 , 89 }, // Measure: 13, Beat: 2: Sixteenth: 1
+    { 196 , 1 , 2 , 118 },
+    { 196 , 2 , 2 , 0 },
+    { 197 , 1 , 2 , 0 }, // Measure: 13, Beat: 2: Sixteenth: 2
+    { 197 , 2 , 1 , 84 },
+    { 197 , 2 , 2 , 78 },
+    { 198 , 0 , 1 , 53 }, // Measure: 13, Beat: 2: Sixteenth: 3
+    { 198 , 0 , 2 , 118 },
+    { 198 , 1 , 1 , 84 },
+    { 198 , 1 , 2 , 118 },
+    { 198 , 2 , 2 , 0 },
+    { 199 , 1 , 2 , 0 }, // Measure: 13, Beat: 2: Sixteenth: 4
+    { 199 , 2 , 1 , 89 },
+    { 199 , 2 , 2 , 78 },
+    { 200 , 0 , 1 , 41 }, // Measure: 13, Beat: 3: Sixteenth: 1
+    { 200 , 2 , 2 , 0 },
+    { 201 , 2 , 1 , 84 }, // Measure: 13, Beat: 3: Sixteenth: 2
+    { 201 , 2 , 2 , 78 },
+    { 202 , 0 , 2 , 0 }, // Measure: 13, Beat: 3: Sixteenth: 3
+    { 202 , 1 , 2 , 118 },
+    { 202 , 2 , 2 , 0 },
+    { 203 , 1 , 2 , 0 }, // Measure: 13, Beat: 3: Sixteenth: 4
+    { 204 , 1 , 1 , 89 }, // Measure: 13, Beat: 4: Sixteenth: 1
+    { 204 , 1 , 2 , 118 },
+    { 205 , 1 , 2 , 0 }, // Measure: 13, Beat: 4: Sixteenth: 2
+    { 205 , 2 , 2 , 78 },
+    { 206 , 1 , 1 , 84 }, // Measure: 13, Beat: 4: Sixteenth: 3
+    { 206 , 1 , 2 , 118 },
+    { 206 , 2 , 2 , 0 },
+    { 207 , 1 , 2 , 0 }, // Measure: 13, Beat: 4: Sixteenth: 4
+    { 207 , 2 , 1 , 89 },
+    { 207 , 2 , 2 , 78 },
+    { 208 , 0 , 1 , 39 }, // Measure: 14, Beat: 1: Sixteenth: 1
+    { 208 , 0 , 2 , 118 },
+    { 208 , 1 , 1 , 87 },
+    { 208 , 1 , 2 , 118 },
+    { 208 , 2 , 2 , 0 },
+    { 209 , 1 , 2 , 0 }, // Measure: 14, Beat: 1: Sixteenth: 2
+    { 209 , 2 , 1 , 84 },
+    { 209 , 2 , 2 , 78 },
+    { 210 , 0 , 2 , 0 }, // Measure: 14, Beat: 1: Sixteenth: 3
+    { 210 , 1 , 1 , 82 },
+    { 210 , 1 , 2 , 118 },
+    { 210 , 2 , 2 , 0 },
+    { 211 , 1 , 2 , 0 }, // Measure: 14, Beat: 1: Sixteenth: 4
+    { 211 , 2 , 1 , 87 },
+    { 211 , 2 , 2 , 78 },
+    { 212 , 1 , 1 , 87 }, // Measure: 14, Beat: 2: Sixteenth: 1
+    { 212 , 1 , 2 , 118 },
+    { 212 , 2 , 2 , 0 },
+    { 213 , 1 , 2 , 0 }, // Measure: 14, Beat: 2: Sixteenth: 2
+    { 213 , 2 , 1 , 82 },
+    { 213 , 2 , 2 , 78 },
+    { 214 , 0 , 1 , 51 }, // Measure: 14, Beat: 2: Sixteenth: 3
+    { 214 , 0 , 2 , 118 },
+    { 214 , 1 , 1 , 82 },
+    { 214 , 1 , 2 , 118 },
+    { 214 , 2 , 2 , 0 },
+    { 215 , 1 , 2 , 0 }, // Measure: 14, Beat: 2: Sixteenth: 4
+    { 215 , 2 , 1 , 87 },
+    { 215 , 2 , 2 , 78 },
+    { 216 , 0 , 1 , 39 }, // Measure: 14, Beat: 3: Sixteenth: 1
+    { 216 , 2 , 2 , 0 },
+    { 217 , 2 , 1 , 82 }, // Measure: 14, Beat: 3: Sixteenth: 2
+    { 217 , 2 , 2 , 78 },
+    { 218 , 0 , 2 , 0 }, // Measure: 14, Beat: 3: Sixteenth: 3
+    { 218 , 1 , 2 , 118 },
+    { 218 , 2 , 2 , 0 },
+    { 219 , 1 , 2 , 0 }, // Measure: 14, Beat: 3: Sixteenth: 4
+    { 220 , 1 , 1 , 87 }, // Measure: 14, Beat: 4: Sixteenth: 1
+    { 220 , 1 , 2 , 118 },
+    { 221 , 1 , 2 , 0 }, // Measure: 14, Beat: 4: Sixteenth: 2
+    { 221 , 2 , 2 , 78 },
+    { 222 , 1 , 1 , 82 }, // Measure: 14, Beat: 4: Sixteenth: 3
+    { 222 , 1 , 2 , 118 },
+    { 222 , 2 , 2 , 0 },
+    { 223 , 1 , 2 , 0 }, // Measure: 14, Beat: 4: Sixteenth: 4
+    { 223 , 2 , 1 , 87 },
+    { 223 , 2 , 2 , 78 },
+    { 224 , 0 , 1 , 37 }, // Measure: 15, Beat: 1: Sixteenth: 1
+    { 224 , 0 , 2 , 118 },
+    { 224 , 1 , 1 , 85 },
+    { 224 , 1 , 2 , 118 },
+    { 224 , 2 , 2 , 0 },
+    { 225 , 1 , 2 , 0 }, // Measure: 15, Beat: 1: Sixteenth: 2
+    { 225 , 2 , 1 , 82 },
+    { 225 , 2 , 2 , 78 },
+    { 226 , 0 , 2 , 0 }, // Measure: 15, Beat: 1: Sixteenth: 3
+    { 226 , 1 , 1 , 80 },
+    { 226 , 1 , 2 , 118 },
+    { 226 , 2 , 2 , 0 },
+    { 227 , 1 , 2 , 0 }, // Measure: 15, Beat: 1: Sixteenth: 4
+    { 227 , 2 , 1 , 85 },
+    { 227 , 2 , 2 , 78 },
+    { 228 , 1 , 1 , 85 }, // Measure: 15, Beat: 2: Sixteenth: 1
+    { 228 , 1 , 2 , 118 },
+    { 228 , 2 , 2 , 0 },
+    { 229 , 1 , 2 , 0 }, // Measure: 15, Beat: 2: Sixteenth: 2
+    { 229 , 2 , 1 , 80 },
+    { 229 , 2 , 2 , 78 },
+    { 230 , 0 , 1 , 49 }, // Measure: 15, Beat: 2: Sixteenth: 3
+    { 230 , 0 , 2 , 118 },
+    { 230 , 1 , 1 , 80 },
+    { 230 , 1 , 2 , 118 },
+    { 230 , 2 , 2 , 0 },
+    { 231 , 1 , 2 , 0 }, // Measure: 15, Beat: 2: Sixteenth: 4
+    { 231 , 2 , 1 , 85 },
+    { 231 , 2 , 2 , 78 },
+    { 232 , 0 , 1 , 37 }, // Measure: 15, Beat: 3: Sixteenth: 1
+    { 232 , 2 , 2 , 0 },
+    { 233 , 2 , 1 , 80 }, // Measure: 15, Beat: 3: Sixteenth: 2
+    { 233 , 2 , 2 , 78 },
+    { 234 , 0 , 2 , 0 }, // Measure: 15, Beat: 3: Sixteenth: 3
+    { 234 , 1 , 2 , 118 },
+    { 234 , 2 , 2 , 0 },
+    { 235 , 1 , 2 , 0 }, // Measure: 15, Beat: 3: Sixteenth: 4
+    { 236 , 1 , 1 , 85 }, // Measure: 15, Beat: 4: Sixteenth: 1
+    { 236 , 1 , 2 , 118 },
+    { 237 , 1 , 2 , 0 }, // Measure: 15, Beat: 4: Sixteenth: 2
+    { 237 , 2 , 2 , 78 },
+    { 238 , 1 , 1 , 80 }, // Measure: 15, Beat: 4: Sixteenth: 3
+    { 238 , 1 , 2 , 118 },
+    { 238 , 2 , 2 , 0 },
+    { 239 , 1 , 2 , 0 }, // Measure: 15, Beat: 4: Sixteenth: 4
+    { 239 , 2 , 1 , 85 },
+    { 239 , 2 , 2 , 78 },
+    { 240 , 0 , 1 , 36 }, // Measure: 16, Beat: 1: Sixteenth: 1
+    { 240 , 0 , 2 , 118 },
+    { 240 , 1 , 1 , 84 },
+    { 240 , 1 , 2 , 118 },
+    { 240 , 2 , 2 , 0 },
+    { 241 , 1 , 2 , 0 }, // Measure: 16, Beat: 1: Sixteenth: 2
+    { 241 , 2 , 1 , 80 },
+    { 241 , 2 , 2 , 78 },
+    { 242 , 0 , 2 , 0 }, // Measure: 16, Beat: 1: Sixteenth: 3
+    { 242 , 1 , 1 , 79 },
+    { 242 , 1 , 2 , 118 },
+    { 242 , 2 , 2 , 0 },
+    { 243 , 1 , 2 , 0 }, // Measure: 16, Beat: 1: Sixteenth: 4
+    { 243 , 2 , 1 , 84 },
+    { 243 , 2 , 2 , 78 },
+    { 244 , 1 , 1 , 84 }, // Measure: 16, Beat: 2: Sixteenth: 1
+    { 244 , 1 , 2 , 118 },
+    { 244 , 2 , 2 , 0 },
+    { 245 , 1 , 2 , 0 }, // Measure: 16, Beat: 2: Sixteenth: 2
+    { 245 , 2 , 1 , 79 },
+    { 245 , 2 , 2 , 78 },
+    { 246 , 0 , 1 , 48 }, // Measure: 16, Beat: 2: Sixteenth: 3
+    { 246 , 0 , 2 , 118 },
+    { 246 , 1 , 1 , 79 },
+    { 246 , 1 , 2 , 118 },
+    { 246 , 2 , 2 , 0 },
+    { 247 , 1 , 2 , 0 }, // Measure: 16, Beat: 2: Sixteenth: 4
+    { 247 , 2 , 1 , 84 },
+    { 247 , 2 , 2 , 78 },
+    { 248 , 0 , 1 , 36 }, // Measure: 16, Beat: 3: Sixteenth: 1
+    { 248 , 2 , 2 , 0 },
+    { 249 , 2 , 1 , 79 }, // Measure: 16, Beat: 3: Sixteenth: 2
+    { 249 , 2 , 2 , 78 },
+    { 250 , 0 , 2 , 0 }, // Measure: 16, Beat: 3: Sixteenth: 3
+    { 250 , 1 , 2 , 118 },
+    { 250 , 2 , 2 , 0 },
+    { 251 , 1 , 2 , 0 }, // Measure: 16, Beat: 3: Sixteenth: 4
+    { 252 , 1 , 1 , 84 }, // Measure: 16, Beat: 4: Sixteenth: 1
+    { 252 , 1 , 2 , 118 },
+    { 252 , 2 , 1 , 60 },
+    { 252 , 2 , 2 , 115 },
+    { 253 , 1 , 2 , 0 }, // Measure: 16, Beat: 4: Sixteenth: 2
+    { 253 , 2 , 1 , 62 },
+    { 254 , 1 , 1 , 79 }, // Measure: 16, Beat: 4: Sixteenth: 3
+    { 254 , 1 , 2 , 118 },
+    { 254 , 2 , 1 , 63 },
+    { 255 , 1 , 2 , 0 }, // Measure: 16, Beat: 4: Sixteenth: 4
+    { 255 , 2 , 1 , 64 },
+    { 256 , 0 , 1 , 41 }, // Measure: 17, Beat: 1: Sixteenth: 1
+    { 256 , 0 , 2 , 118 },
+    { 256 , 1 , 1 , 89 },
+    { 256 , 1 , 2 , 118 },
+    { 256 , 2 , 1 , 65 },
+    { 257 , 1 , 2 , 0 }, // Measure: 17, Beat: 1: Sixteenth: 2
+    { 258 , 0 , 1 , 53 }, // Measure: 17, Beat: 1: Sixteenth: 3
+    { 258 , 1 , 1 , 84 },
+    { 258 , 1 , 2 , 118 },
+    { 259 , 1 , 2 , 0 }, // Measure: 17, Beat: 1: Sixteenth: 4
+    { 260 , 0 , 1 , 41 }, // Measure: 17, Beat: 2: Sixteenth: 1
+    { 260 , 1 , 1 , 89 },
+    { 260 , 1 , 2 , 118 },
+    { 261 , 1 , 2 , 0 }, // Measure: 17, Beat: 2: Sixteenth: 2
+    { 262 , 0 , 1 , 53 }, // Measure: 17, Beat: 2: Sixteenth: 3
+    { 262 , 1 , 1 , 84 },
+    { 262 , 1 , 2 , 118 },
+    { 262 , 2 , 1 , 60 },
+    { 263 , 1 , 2 , 0 }, // Measure: 17, Beat: 2: Sixteenth: 4
+    { 264 , 0 , 1 , 41 }, // Measure: 17, Beat: 3: Sixteenth: 1
+                                                        // Measure: 17, Beat: 3: Sixteenth: 2
+    { 266 , 0 , 1 , 53 }, // Measure: 17, Beat: 3: Sixteenth: 3
+    { 266 , 1 , 2 , 118 },
+    { 267 , 1 , 2 , 0 }, // Measure: 17, Beat: 3: Sixteenth: 4
+    { 268 , 0 , 1 , 41 }, // Measure: 17, Beat: 4: Sixteenth: 1
+    { 268 , 1 , 1 , 89 },
+    { 268 , 1 , 2 , 118 },
+    { 268 , 2 , 1 , 65 },
+    { 269 , 1 , 2 , 0 }, // Measure: 17, Beat: 4: Sixteenth: 2
+    { 270 , 0 , 1 , 53 }, // Measure: 17, Beat: 4: Sixteenth: 3
+    { 270 , 1 , 1 , 84 },
+    { 270 , 1 , 2 , 118 },
+    { 271 , 1 , 2 , 0 }, // Measure: 17, Beat: 4: Sixteenth: 4
+    { 272 , 0 , 1 , 39 }, // Measure: 18, Beat: 1: Sixteenth: 1
+    { 272 , 1 , 1 , 87 },
+    { 272 , 1 , 2 , 118 },
+    { 272 , 2 , 1 , 63 },
+    { 273 , 1 , 2 , 0 }, // Measure: 18, Beat: 1: Sixteenth: 2
+    { 274 , 0 , 1 , 51 }, // Measure: 18, Beat: 1: Sixteenth: 3
+    { 274 , 1 , 1 , 82 },
+    { 274 , 1 , 2 , 118 },
+    { 275 , 1 , 2 , 0 }, // Measure: 18, Beat: 1: Sixteenth: 4
+    { 276 , 0 , 1 , 39 }, // Measure: 18, Beat: 2: Sixteenth: 1
+    { 276 , 1 , 1 , 87 },
+    { 276 , 1 , 2 , 118 },
+    { 277 , 1 , 2 , 0 }, // Measure: 18, Beat: 2: Sixteenth: 2
+    { 278 , 0 , 1 , 51 }, // Measure: 18, Beat: 2: Sixteenth: 3
+    { 278 , 1 , 1 , 82 },
+    { 278 , 1 , 2 , 118 },
+    { 278 , 2 , 1 , 58 },
+    { 279 , 1 , 2 , 0 }, // Measure: 18, Beat: 2: Sixteenth: 4
+    { 280 , 0 , 1 , 39 }, // Measure: 18, Beat: 3: Sixteenth: 1
+                                                        // Measure: 18, Beat: 3: Sixteenth: 2
+    { 282 , 0 , 1 , 51 }, // Measure: 18, Beat: 3: Sixteenth: 3
+    { 282 , 1 , 2 , 118 },
+    { 283 , 1 , 2 , 0 }, // Measure: 18, Beat: 3: Sixteenth: 4
+    { 284 , 0 , 1 , 39 }, // Measure: 18, Beat: 4: Sixteenth: 1
+    { 284 , 1 , 1 , 87 },
+    { 284 , 1 , 2 , 118 },
+    { 284 , 2 , 1 , 63 },
+    { 285 , 1 , 2 , 0 }, // Measure: 18, Beat: 4: Sixteenth: 2
+    { 286 , 0 , 1 , 51 }, // Measure: 18, Beat: 4: Sixteenth: 3
+    { 286 , 1 , 1 , 82 },
+    { 286 , 1 , 2 , 118 },
+    { 287 , 1 , 2 , 0 }, // Measure: 18, Beat: 4: Sixteenth: 4
+    { 288 , 0 , 1 , 37 }, // Measure: 19, Beat: 1: Sixteenth: 1
+    { 288 , 1 , 1 , 85 },
+    { 288 , 1 , 2 , 118 },
+    { 288 , 2 , 1 , 61 },
+    { 289 , 1 , 2 , 0 }, // Measure: 19, Beat: 1: Sixteenth: 2
+    { 290 , 0 , 1 , 49 }, // Measure: 19, Beat: 1: Sixteenth: 3
+    { 290 , 1 , 1 , 80 },
+    { 290 , 1 , 2 , 118 },
+    { 291 , 1 , 2 , 0 }, // Measure: 19, Beat: 1: Sixteenth: 4
+    { 292 , 0 , 1 , 37 }, // Measure: 19, Beat: 2: Sixteenth: 1
+    { 292 , 1 , 1 , 85 },
+    { 292 , 1 , 2 , 118 },
+    { 293 , 1 , 2 , 0 }, // Measure: 19, Beat: 2: Sixteenth: 2
+    { 294 , 0 , 1 , 49 }, // Measure: 19, Beat: 2: Sixteenth: 3
+    { 294 , 1 , 1 , 80 },
+    { 294 , 1 , 2 , 118 },
+    { 294 , 2 , 1 , 56 },
+    { 295 , 1 , 2 , 0 }, // Measure: 19, Beat: 2: Sixteenth: 4
+    { 296 , 0 , 1 , 37 }, // Measure: 19, Beat: 3: Sixteenth: 1
+                                                        // Measure: 19, Beat: 3: Sixteenth: 2
+    { 298 , 0 , 1 , 49 }, // Measure: 19, Beat: 3: Sixteenth: 3
+    { 298 , 1 , 2 , 118 },
+    { 299 , 1 , 2 , 0 }, // Measure: 19, Beat: 3: Sixteenth: 4
+    { 300 , 0 , 1 , 37 }, // Measure: 19, Beat: 4: Sixteenth: 1
+    { 300 , 1 , 1 , 85 },
+    { 300 , 1 , 2 , 118 },
+    { 300 , 2 , 1 , 61 },
+    { 301 , 1 , 2 , 0 }, // Measure: 19, Beat: 4: Sixteenth: 2
+    { 302 , 0 , 1 , 49 }, // Measure: 19, Beat: 4: Sixteenth: 3
+    { 302 , 1 , 1 , 80 },
+    { 302 , 1 , 2 , 118 },
+    { 303 , 1 , 2 , 0 }, // Measure: 19, Beat: 4: Sixteenth: 4
+    { 304 , 0 , 1 , 36 }, // Measure: 20, Beat: 1: Sixteenth: 1
+    { 304 , 1 , 1 , 84 },
+    { 304 , 1 , 2 , 118 },
+    { 304 , 2 , 1 , 60 },
+    { 305 , 1 , 2 , 0 }, // Measure: 20, Beat: 1: Sixteenth: 2
+    { 306 , 0 , 1 , 48 }, // Measure: 20, Beat: 1: Sixteenth: 3
+    { 306 , 1 , 1 , 79 },
+    { 306 , 1 , 2 , 118 },
+    { 307 , 1 , 2 , 0 }, // Measure: 20, Beat: 1: Sixteenth: 4
+    { 308 , 0 , 1 , 36 }, // Measure: 20, Beat: 2: Sixteenth: 1
+    { 308 , 1 , 1 , 84 },
+    { 308 , 1 , 2 , 118 },
+    { 309 , 1 , 2 , 0 }, // Measure: 20, Beat: 2: Sixteenth: 2
+    { 310 , 0 , 1 , 48 }, // Measure: 20, Beat: 2: Sixteenth: 3
+    { 310 , 1 , 1 , 79 },
+    { 310 , 1 , 2 , 118 },
+    { 311 , 1 , 2 , 0 }, // Measure: 20, Beat: 2: Sixteenth: 4
+    { 311 , 2 , 2 , 0 },
+    { 312 , 0 , 1 , 39 }, // Measure: 20, Beat: 3: Sixteenth: 1
+                                                        // Measure: 20, Beat: 3: Sixteenth: 2
+    { 314 , 0 , 1 , 51 }, // Measure: 20, Beat: 3: Sixteenth: 3
+    { 314 , 1 , 2 , 118 },
+    { 314 , 2 , 1 , 55 },
+    { 314 , 2 , 2 , 115 },
+    { 315 , 1 , 1 , 83 }, // Measure: 20, Beat: 3: Sixteenth: 4
+    { 315 , 1 , 2 , 115 },
+    { 315 , 2 , 1 , 59 },
+    { 316 , 0 , 1 , 40 }, // Measure: 20, Beat: 4: Sixteenth: 1
+    { 316 , 1 , 1 , 84 },
+    { 316 , 1 , 2 , 118 },
+    { 316 , 2 , 1 , 60 },
+    { 317 , 1 , 2 , 0 }, // Measure: 20, Beat: 4: Sixteenth: 2
+    { 317 , 2 , 2 , 0 },
+    { 318 , 0 , 1 , 52 }, // Measure: 20, Beat: 4: Sixteenth: 3
+    { 318 , 1 , 1 , 79 },
+    { 318 , 1 , 2 , 118 },
+    { 318 , 2 , 1 , 55 },
+    { 318 , 2 , 2 , 115 },
+    { 319 , 1 , 2 , 0 }, // Measure: 20, Beat: 4: Sixteenth: 4
+    { 319 , 2 , 2 , 0 },
+    { 320 , 0 , 2 , 0 }, // Measure: 21, Beat: 1: Sixteenth: 1
+    { 0, 0, 4, 0 }
+};
+# 12 "Source/main/main.c" 2
+# 1 "./Source/dac\\effect.h" 1
+
+
+// Jump sound effect
+DacNoteEvent Jump_Effect[] = {
+    { 0, 2, 3, 8 },
+    { 0, 2, 2, 127 },
+    { 0, 2, 1, 75 }, // D#5
+    { 1, 2, 1, 79 }, // G5
+    { 2, 2, 1, 83 }, // B5
+    { 3, 2, 2, 0 },
+    { 0, 0, 4, 0 }
+};
+
+// Death sound effect
+DacNoteEvent Dead_Effect[] = {
+    { 0, 2, 3, 50 },
+    { 0, 2, 2, 127 },
+    { 0, 2, 1, 79 }, // G5
+    { 1, 2, 1, 75 }, // D#5
+    { 2, 2, 1, 70 }, // A#4
+    { 3, 2, 1, 67 }, // G4
+    { 4, 2, 3, 15 },
+    { 4, 2, 1, 63 }, // D#4
+    { 5, 2, 1, 57 }, // A3
+    { 6, 2, 2, 70 },
+    { 7, 2, 1, 51 }, // D#3
+    { 9, 2, 2, 0 },
+    { 0, 0, 4, 0 }
+};
+
+// Bonus jingle
+DacNoteEvent Bonus_Effect[] = {
+    { 0, 2, 3, 12 },
+    { 0, 2, 2, 127 },
+    { 0, 2, 1, 79 }, // G5
+    { 1, 2, 1, 83 }, // B5
+    { 2, 2, 1, 86 }, // D6
+    { 3, 2, 1, 90 }, // F#6
+    { 4, 2, 1, 86 }, // D6
+    { 5, 2, 1, 90 }, // F#6
+    { 6, 2, 1, 95 }, // B6
+    { 7, 2, 3, 25 },
+    { 7, 2, 1, 98 }, // D7
+    { 9, 2, 2, 0 },
+    { 0, 0, 4, 0 }
+};
+# 13 "Source/main/main.c" 2
 
 
 
@@ -2557,6 +5072,9 @@ void GameReady() {
     if(FixedScreenDrawn) return;
     FixedScreenDrawn = 1;
 
+ // Play theme song
+ DacSetSequence(Monty_On_The_Run);
+
     // Draw title screen
     LcdClear(0xFFFF);
 
@@ -2683,7 +5201,7 @@ void GameRunUI() {
         (ClockTime % 1000) / 100,
         GameMultiplier
     );
-# 577 "Source/main/main.c"
+# 583 "Source/main/main.c"
     // Touch panel buttons
     TouchButton(
         8, 236,
@@ -2732,7 +5250,7 @@ void DebugCollider(
     Vector2 bounds,
     color col
 ) {
-# 634 "Source/main/main.c"
+# 640 "Source/main/main.c"
 }
 
 // Collision detection helper
@@ -2783,7 +5301,6 @@ const char* SpecialString(SpecialEventType event) {
     }
 }
 
-// Checks whether special event was completed
 // Checks whether special event was completed
 int SpecialDone(SpecialEventType event) {
     // event to poll map
@@ -2863,9 +5380,26 @@ void GameResetCall() {
     __asm("svc 0");
 }
 
+// Death variables
+static uint32_t DeadTimer = 0;
+static const char* DeathCause = 0;
+
+// Kills Dino
+void KillDinosaur(const char* cause) {
+ DeadTimer = 60;
+ DeathCause = cause;
+ Dino.state = DINOSAUR_DEAD;
+
+ DacSequenceStop();
+ DacSoundEffect(Dead_Effect);
+}
+
 // Run state handler
 void GameRun() {
     LcdPrintf(0, 320 - 16, 0x0000, 0xFFFF, "Gioco in esecuzione");
+
+ // Play music
+ if(Dino.state != DINOSAUR_DEAD) DacSetSequence(The_M_U_L_E);
 
     // Draw UI
     GameRunUI();
@@ -2896,6 +5430,8 @@ void GameRun() {
         int ret = SpecialDone(CurrentSpecial);
         switch(ret) {
             case 1:
+    DacSoundEffect(Bonus_Effect);
+
                 GameMultiplier++;
                 if(GameMultiplier > 3) GameMultiplier = 3;
                 CurrentSpecial = SPECIAL_NONE;
@@ -2919,16 +5455,9 @@ void GameRun() {
         }
     }
 
-
-    // Death variables
-    static uint32_t deadTimer = 0;
-    static const char* deathCause = 0;
-
     // If timeout, same as dead
     if(TimeOut && Dino.state != DINOSAUR_DEAD) {
-        deadTimer = 60;
-        deathCause = "    Hai esaurito il tempo!    ";
-        Dino.state = DINOSAUR_DEAD;
+  KillDinosaur("    Hai esaurito il tempo!    ");
     }
 
     // If dead, show death screen
@@ -2942,11 +5471,11 @@ void GameRun() {
 
         // Show death cause
         LcdPrintf(0, 64, 0xF800, 0xFFFF,
-            "%s", deathCause
+            "%s", DeathCause
         );
 
-        deadTimer--;
-        if(deadTimer == 0) {
+        DeadTimer--;
+        if(DeadTimer == 0) {
             GameResetCall();
         }
 
@@ -2973,6 +5502,8 @@ void GameRun() {
             Dino.verticalVelocity = JumpVelocity;
             Dino.airborneState--;
             gravityTick = 0;
+
+   DacSoundEffect(Jump_Effect);
         }
 
         // Integrate velocity
@@ -3034,11 +5565,8 @@ void GameRun() {
                     ob->position, data->bounds
                 )) {
                     // Dino is dead by obstacle
-                    TimeOut = 1;
-                    deadTimer = 60;
-                    deathCause = (ob->type == OBSTACLE_BIRD) ?
-                        "Hai colpito uno pterodattilo! " : " Ti sei punto con un cactus!  ";
-                    Dino.state = DINOSAUR_DEAD;
+                    KillDinosaur(ob->type == OBSTACLE_BIRD ?
+                        "Hai colpito uno pterodattilo! " : " Ti sei punto con un cactus!  ");
                 }
 
                 // After jump
@@ -3143,6 +5671,9 @@ void GameStats() {
     if(FixedScreenDrawn) return;
     FixedScreenDrawn = 1;
 
+ // Play results theme
+ DacSetSequence(Commando_High_Score);
+
     // Draw stats screen
     LcdClear(0xFFFF);
 
@@ -3185,6 +5716,7 @@ int main(void) {
     LcdInit(); // LCD initialization
     AdcInit(); // ADC initialization
     TouchInit(); // Touch panel initialization
+    DacInit(); // DAC initialization
 
     // Setup LCD and touch panel
     LcdClear(0xFFFF);
@@ -3194,7 +5726,7 @@ int main(void) {
     // Setup timer 0
     TimerInit(
         0,
-        10, // enough for ADC readings
+        10 * 1000, // enough for ADC readings
         TIMER_REPEAT,
         TimerCallback0
     );
@@ -3203,7 +5735,7 @@ int main(void) {
     // Setup timer 1
     TimerInit(
         1,
-        16 // 16 ms per frame (approx. 60 FPS),
+        16 // 16 ms per frame (approx. 60 FPS) * 1000,
         TIMER_REPEAT,
         TimerCallback1
     );
@@ -3212,11 +5744,20 @@ int main(void) {
     // Setup timer 2
     TimerInit(
         2,
-        100 // enough to count seconds,
+        100 // enough to count seconds * 1000,
         TIMER_REPEAT,
         TimerCallback2
     );
     TimerEnable(2);
+
+ // Setup timer 3 for DAC audio
+ TimerInit(
+  3,
+  (1000 * 1000) / 22050 // not CD quality but low enough to keep the game code running,
+  TIMER_REPEAT,
+  DacSequenceCallback
+ );
+    TimerEnable(3);
 
     // Setup button callbacks
     RitSetInputCallback(StartButtonCallback, BUTTON_INT0, INPUT_PRESS);

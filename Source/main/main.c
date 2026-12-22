@@ -9,6 +9,7 @@
 #include "touch.h"
 #include "dac.h"
 #include "sequence.h"
+#include "effect.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag;
@@ -440,6 +441,9 @@ void GameReady() {
     if(FixedScreenDrawn) return;
     FixedScreenDrawn = 1;
     
+	// Play theme song
+	DacSetSequence(Monty_On_The_Run);
+	
     // Draw title screen
     LcdClear(COLOR_WHITE);
 
@@ -684,7 +688,6 @@ const char* SpecialString(SpecialEventType event) {
 }
 
 // Checks whether special event was completed
-// Checks whether special event was completed
 int SpecialDone(SpecialEventType event) {
     // event to poll map
     int polls[] = {
@@ -762,11 +765,28 @@ void GameReset() {
 void GameResetCall() {
     __asm("svc 0");
 }
+    
+// Death variables
+static uint32_t DeadTimer = 0;
+static const char* DeathCause = 0;
+
+// Kills Dino
+void KillDinosaur(const char* cause) {
+	DeadTimer = DEAD_TIME;
+	DeathCause = cause;
+	Dino.state = DINOSAUR_DEAD;
+	
+	DacSequenceStop();
+	DacSoundEffect(Dead_Effect);
+}
 
 // Run state handler
 void GameRun() {
     LcdPrintf(0, MAX_Y - 16, COLOR_BLACK, COLOR_WHITE, "Gioco in esecuzione");
     
+	// Play music
+	if(Dino.state != DINOSAUR_DEAD) DacSetSequence(The_M_U_L_E);
+	
     // Draw UI
     GameRunUI();
 
@@ -796,6 +816,8 @@ void GameRun() {
         int ret = SpecialDone(CurrentSpecial);
         switch(ret) {
             case 1:
+				DacSoundEffect(Bonus_Effect);
+				
                 GameMultiplier++;
                 if(GameMultiplier > MAX_MULTIPLIER) GameMultiplier = MAX_MULTIPLIER;
                 CurrentSpecial = SPECIAL_NONE;
@@ -819,16 +841,9 @@ void GameRun() {
         }
     }
     
-
-    // Death variables
-    static uint32_t deadTimer = 0;
-    static const char* deathCause = 0;
-    
     // If timeout, same as dead
     if(TimeOut && Dino.state != DINOSAUR_DEAD) {
-        deadTimer = DEAD_TIME;
-        deathCause = TIMER_DEATH_CAUSE;
-        Dino.state = DINOSAUR_DEAD;
+		KillDinosaur(TIMER_DEATH_CAUSE);
     }
     
     // If dead, show death screen
@@ -842,11 +857,11 @@ void GameRun() {
         
         // Show death cause
         LcdPrintf(0, POPUP_HEIGHT, COLOR_RED, COLOR_WHITE,
-            "%s", deathCause
+            "%s", DeathCause
         );
         
-        deadTimer--;
-        if(deadTimer == 0) {
+        DeadTimer--;
+        if(DeadTimer == 0) {
             GameResetCall();
         }
         
@@ -873,6 +888,8 @@ void GameRun() {
             Dino.verticalVelocity = JumpVelocity;
             Dino.airborneState--;
             gravityTick = 0;
+			
+			DacSoundEffect(Jump_Effect);
         }
 
         // Integrate velocity
@@ -934,11 +951,8 @@ void GameRun() {
                     ob->position,  data->bounds
                 )) {
                     // Dino is dead by obstacle
-                    TimeOut = 1;
-                    deadTimer = DEAD_TIME;
-                    deathCause = (ob->type == OBSTACLE_BIRD) ?
-                        BIRD_DEATH_CAUSE : CACTUS_DEATH_CAUSE;
-                    Dino.state = DINOSAUR_DEAD;
+                    KillDinosaur(ob->type == OBSTACLE_BIRD ?
+                        BIRD_DEATH_CAUSE : CACTUS_DEATH_CAUSE);
                 }
                 
                 // After jump
@@ -1043,6 +1057,9 @@ void GameStats() {
     if(FixedScreenDrawn) return;
     FixedScreenDrawn = 1;
     
+	// Play results theme
+	DacSetSequence(Commando_High_Score);
+	
     // Draw stats screen
     LcdClear(COLOR_WHITE);
 
@@ -1127,9 +1144,6 @@ int main(void) {
 		DacSequenceCallback
 	);
     TimerEnable(3);
-   
-	// Do test sequence
-	DacSetSequence(Test_Sequence);
 
     // Setup button callbacks
     RitSetInputCallback(StartButtonCallback, BUTTON_INT0, INPUT_PRESS);

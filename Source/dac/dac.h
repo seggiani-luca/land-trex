@@ -10,7 +10,7 @@ void DacInit(void);
 void DacWrite(uint16_t val);
 
 // Sample rate of DAC (in Hz)
-#define DAC_SAMPLE_RATE 16000
+#define DAC_SAMPLE_RATE 22050 // not CD quality but low enough to keep the game code running
 
 // Type for audio sampler functions 
 typedef struct DacAudioChannel DacAudioChannel;
@@ -57,40 +57,30 @@ extern DacAudioChannel DacChannelTable[DAC_CHANNELS];
 #define FREQUENCY 1
 #define VELOCITY  2
 #define PWM       3
-#define SENTINEL  100
+#define SENTINEL  4
+
+// Global volume divisor
+#define DAC_VOLUME_DIVISOR 3
 
 // Definition of note event
-typedef struct {
-	// Tick of event
-	uint16_t tick;
-
-	// Channel affected by event
-	uint16_t channel;
-
-	// effect
-	uint16_t effect;
-
-	// new value
-	uint16_t value;
+typedef struct __attribute__((packed)) {
+    uint16_t tick   : 12;
+    uint16_t channel: 2;
+    uint16_t effect : 3;
+    uint16_t value  : 7;
 } DacNoteEvent;
 
 // Sentinel for end of sequence
 #define SEQUENCE_SENTINEL { 0, 0, SENTINEL, 0 }
 
 // Update rate of DAC sequencer (in Hz)
-#define DAC_SEQUENCE_RATE 8 // sixteenth note at 120 BPM, should be helpful 
+#define DAC_SEQUENCE_RATE 10 // sixteenth note at 120 BPM, should be enough
+
+// Channel designated to SFX
+#define DAC_SFX_CHANNEL 2
 
 // A sequence is a series of note events
 typedef DacNoteEvent* DacSequence;
-
-// Current sequence pointer
-extern volatile DacSequence DacCurrentSequence; 
-
-// Current sequence tick
-extern volatile uint16_t DacCurrentTick;
-
-// Current DAC sample 
-extern volatile uint32_t DacCurrentSample;
 
 // Callback for sequence playback
 // Just call this in a timer at DAC_SAMPLE_RATE and listen to the music
@@ -101,5 +91,8 @@ void DacSequenceStop();
 
 // Sets current DAC sequence
 void DacSetSequence(DacSequence sequence);
+
+// Plays sound on top of music
+void DacSoundEffect(DacSequence sequence);
 
 #endif

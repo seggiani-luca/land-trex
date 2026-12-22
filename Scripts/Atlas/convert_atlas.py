@@ -53,8 +53,8 @@ with open(HEADER_PATH, "w") as f:
     f.write(f"#define ATLAS_HEIGHT {h}\n\n")
 
     for name, data, comment in [
-        ("atlas_color", color_data, "// Color (black / white) information of sprites"),
-        ("atlas_alpha", alpha_data, "// Alpha (blending) information of sprites"),
+        ("atlas_color", color_data, "// Color (black / white) information of sprites")
+        # i used to do alpha too
     ]:
         f.write(f"{comment}\n")
         f.write(f"static const uint8_t {name}[] = {{\n")

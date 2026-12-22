@@ -5,14 +5,14 @@ from pathlib import Path
 MIDI_FILES = list(Path(".").glob("*.mid"))
 HEADER_PATH = "../../Source/dac/sequence.h"
 
-DAC_SEQUENCE_RATE = 8
 DAC_CHANNELS = 3
-DAC_MAX_VELOCITY = 1023
+DAC_MAX_VELOCITY = 127
 DAC_MAX_FREQUENCY = 7999
 
 # helper for MIDI note frequency
 def note_frequency(note):
-    return round(440.0 * 2 ** ((note - 69) / 12))
+    # use note as is
+    return note
 
 # helper for MIDI note velocity
 def midi_velocity(velocity):
@@ -30,7 +30,7 @@ def convert_sequence(filename):
     # initialize event container
     ticks = []
 
-    ## adds event to channel, at tick
+    # adds event to channel, at tick
     def add_event(tick, channel, event):
         while len(ticks) <= tick:
             ticks.append([[] for _ in range(DAC_CHANNELS)])
@@ -43,14 +43,11 @@ def convert_sequence(filename):
 
     # merge tracks while preserving MIDI timing
     for msg in mido.merge_tracks(midi.tracks):
-        # get elapsed time 
-        elapsed += (
-            msg.time * tempo /
-            (midi.ticks_per_beat * 1_000_000)
-        )
+        # get elapsed MIDI ticks
+        elapsed += msg.time
 
-        # get current tick
-        tick = round(elapsed * DAC_SEQUENCE_RATE)
+        # get current sixteenth note
+        tick = round(elapsed * 4 / midi.ticks_per_beat)
 
         # if set_tempo message, set tempo
         if msg.is_meta:
@@ -129,6 +126,13 @@ def convert_sequence(filename):
 
     # return sequence string
     lines = [f"DacNoteEvent {song_name(filename)}[] = {{"]
+
+    lines.append(
+        f"    {{ {0:<8} , {1:<8} , {"PWM":<12} , {12:<8} }},"
+    )
+    lines.append(
+        f"    {{ {0:<8} , {2:<8} , {"PWM":<12} , {25:<8} }},"
+    )
 
     # write events to header
     event_index = 0

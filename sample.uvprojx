@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source\button;.\Source\bsp;.\Source\joystick;.\Source\led;.\Source\rit;.\Source\timer;.\Source;.\Source\bsp\cmsis_core;.\Source\lcd;.\Source\adc;.\Source\touch</IncludePath>
+              <IncludePath>.\Source\button;.\Source\bsp;.\Source\joystick;.\Source\led;.\Source\rit;.\Source\timer;.\Source;.\Source\bsp\cmsis_core;.\Source\lcd;.\Source\adc;.\Source\touch;.\Source\dac</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -579,6 +579,31 @@
               <FileName>touch.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\touch\touch.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>dac</GroupName>
+          <Files>
+            <File>
+              <FileName>dac.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\dac\dac.h</FilePath>
+            </File>
+            <File>
+              <FileName>lib_dac.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\dac\lib_dac.c</FilePath>
+            </File>
+            <File>
+              <FileName>sequence.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\dac\sequence.h</FilePath>
+            </File>
+            <File>
+              <FileName>effect.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\dac\effect.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -918,7 +943,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\main;.\Source\led;.\Source\joystick;.\Source\button;.\Source\timer;.\Source\rit;.\Source\bsp;.\Source\bsp\cmsis_core;.\Source\lcd;.\Source\adc</IncludePath>
+              <IncludePath>.\Source;.\Source\main;.\Source\led;.\Source\joystick;.\Source\button;.\Source\timer;.\Source\rit;.\Source\bsp;.\Source\bsp\cmsis_core;.\Source\lcd;.\Source\adc;.\Source\dac;.\Source\touch</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1156,6 +1181,31 @@
               <FileName>touch.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\touch\touch.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>dac</GroupName>
+          <Files>
+            <File>
+              <FileName>dac.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\dac\dac.h</FilePath>
+            </File>
+            <File>
+              <FileName>lib_dac.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\dac\lib_dac.c</FilePath>
+            </File>
+            <File>
+              <FileName>sequence.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\dac\sequence.h</FilePath>
+            </File>
+            <File>
+              <FileName>effect.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\dac\effect.h</FilePath>
             </File>
           </Files>
         </Group>

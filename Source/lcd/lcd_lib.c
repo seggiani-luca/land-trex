@@ -257,10 +257,10 @@ void LcdSetPoint(uint16_t x, uint16_t y, color col) {
 	LcdWriteReg(0x0022, col);
 }
 
-// Struct for atlas color / alpha info
+// Struct for atlas color info
 typedef struct {
 	uint8_t color;
-	uint8_t alpha;
+	// There used to be alpha info here
 } AtlasRow;
 
 // Gets 8-bit row from atlas 
@@ -269,7 +269,6 @@ static AtlasRow GetAtlasRow(uint16_t u, uint16_t v) {
 
 	AtlasRow result;
 	result.color = atlas_color[idx];
-	result.alpha = atlas_alpha[idx];
 	return result;
 }
 
@@ -355,9 +354,7 @@ static void LcdDecodeRow(
     for(x = 0; x < width; x++) {
         mask = 1U << (7 - (x % 8));
 
-        dst[x] = !(row.alpha & mask)
-            ? bg
-            : ((row.color & mask) ? fg : bg);
+        dst[x] = ((row.color & mask) ? fg : bg);
     }
 }
 
@@ -401,9 +398,7 @@ void LcdPutSprite(
             for (bit = 0; bit < 8; bit++) {
                 mask = 1U << (7 - bit);
 
-                pixels[col * 8 + bit] = !(atlasRow.alpha & mask)
-                    ? bg
-                    : ((atlasRow.color & mask) ? fg : bg);
+                pixels[col * 8 + bit] = (atlasRow.color & mask) ? fg : bg;
             }
         }
 
