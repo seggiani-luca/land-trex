@@ -19,16 +19,11 @@ typedef uint32_t (*DacSampler)(DacAudioChannel* channel);
 // Definition of settings per audio channel
 typedef struct {
 	// Normal channel settings
-	uint32_t frequency;   // in Hertz, below half the sampling rate to make Nyquist happy
-	uint32_t velocity;    // velocity, must be in range [0-1023]
+	uint32_t frequency; // in Hertz, below half the sampling rate to make Nyquist happy
+	uint32_t velocity;  // velocity, must be in range [0-1023]
 
 	// Sampler-specific settings
-	union {
-		// Pulse wave settings
-		struct {
-			uint32_t pwm; // PWM of pulse wave, over 100
-		} pulse;
-	} samplerSettings;
+	uint32_t pwm;       // PWM of pulse wave, over 100
 } DacChannelSettings;
 
 // Definition of audio channel
@@ -58,33 +53,44 @@ uint32_t TriangleSampler(DacAudioChannel* channel);
 // Channel table
 extern DacAudioChannel DacChannelTable[DAC_CHANNELS];
 
+// Possible affected values by note event
+#define FREQUENCY 1
+#define VELOCITY  2
+#define PWM       3
+#define SENTINEL  100
+
 // Definition of note event
 typedef struct {
 	// Tick of event
-	uint32_t tick;
+	uint16_t tick;
 
 	// Channel affected by event
-	uint32_t channel;
+	uint16_t channel;
 
-	// New channel settings at tick
-	// Frequency at 0 signals end of sequence
-	DacChannelSettings settings;
+	// effect
+	uint16_t effect;
+
+	// new value
+	uint16_t value;
 } DacNoteEvent;
 
+// Sentinel for end of sequence
+#define SEQUENCE_SENTINEL { 0, 0, SENTINEL, 0 }
+
 // Update rate of DAC sequencer (in Hz)
-#define DAC_SEQUENCE_RATE 10 
+#define DAC_SEQUENCE_RATE 8 // sixteenth note at 120 BPM, should be helpful 
 
 // A sequence is a series of note events
 typedef DacNoteEvent* DacSequence;
 
 // Current sequence pointer
-extern DacSequence DacCurrentSequence; 
+extern volatile DacSequence DacCurrentSequence; 
 
 // Current sequence tick
-extern uint32_t DacCurrentTick;
+extern volatile uint16_t DacCurrentTick;
 
 // Current DAC sample 
-extern uint32_t DacCurrentSample;
+extern volatile uint32_t DacCurrentSample;
 
 // Callback for sequence playback
 // Just call this in a timer at DAC_SAMPLE_RATE and listen to the music

@@ -1,12 +1,11 @@
 import mido
-import math
 from pathlib import Path
 
 # constants
 MIDI_FILES = list(Path(".").glob("*.mid"))
 HEADER_PATH = "../../Source/dac/sequence.h"
 
-DAC_SEQUENCE_RATE = 1600
+DAC_SEQUENCE_RATE = 8
 DAC_CHANNELS = 3
 DAC_MAX_VELOCITY = 1023
 DAC_MAX_FREQUENCY = 7999
@@ -25,10 +24,18 @@ def song_name(filename):
 
 # converts a single sequence
 def convert_sequence(filename):
+    # open midi file
     midi = mido.MidiFile(filename)
 
-    events = []
-    order = 0
+    # initialize event container
+    ticks = []
+
+    ## adds event to channel, at tick
+    def add_event(tick, channel, event):
+        while len(ticks) <= tick:
+            ticks.append([[] for _ in range(DAC_CHANNELS)])
+
+        ticks[tick][channel].append(event)
 
     # absolute time in seconds
     elapsed = 0.0
@@ -36,56 +43,113 @@ def convert_sequence(filename):
 
     # merge tracks while preserving MIDI timing
     for msg in mido.merge_tracks(midi.tracks):
+        # get elapsed time 
         elapsed += (
             msg.time * tempo /
             (midi.ticks_per_beat * 1_000_000)
         )
 
+        # get current tick
         tick = round(elapsed * DAC_SEQUENCE_RATE)
 
+        # if set_tempo message, set tempo
         if msg.is_meta:
             if msg.type == "set_tempo":
                 tempo = msg.tempo
             continue
 
+        # ignore all other messages
         if msg.type not in ("note_on", "note_off"):
             continue
 
         # MIDI channels 0, 1, 2 map directly to DAC channels 0, 1, 2
+        # ignore all other channels
         channel = msg.channel
         if channel >= DAC_CHANNELS:
             continue
 
-
+        # velocity 0 means note off 
         is_on = msg.type == "note_on" and msg.velocity > 0
 
-        # get frequency
+        # get frequency, ignore frequencies outside the DAC's Nyquist range
         frequency = note_frequency(msg.note)
-
-        # ignore frequencies outside the DAC's Nyquist range
         if frequency > DAC_MAX_FREQUENCY:
             continue
 
-        # note on / note off
+        # get velocity
         velocity = midi_velocity(msg.velocity) if is_on else 0
-        events.append((
-            tick, order, channel,
-            frequency, velocity, 50
-        ))
-        order += 1
 
-    # sort events by ascending tick
-    events.sort(key=lambda e: (e[0], e[1]))
+        # note on / note off
+        add_event(tick, channel, (
+            frequency, velocity
+        ))
+
+    # transform this into an event stream 
+    events = []
+
+    # keep track of current state per channel to avoid useless events
+    current = [
+        {"frequency": 0, "velocity": 0}
+        for _ in range(DAC_CHANNELS)
+    ]
+
+    # go through ticks
+    for tick, channels in enumerate(ticks):
+        for channel, channel_events in enumerate(channels):
+            if not channel_events:
+                continue
+
+            # select event with highest velocity
+            frequency, velocity = max(
+                channel_events,
+                key=lambda event: event[1]
+            )
+
+            # add, checking state
+            state = current[channel]
+            if velocity == 0:
+                if state["velocity"] != 0:
+                    events.append(
+                        (tick, channel, "VELOCITY", 0)
+                    )
+                    state["velocity"] = 0
+
+            else:
+                if state["frequency"] != frequency:
+                    events.append(
+                        (tick, channel, "FREQUENCY", frequency)
+                    )
+                    state["frequency"] = frequency
+
+                if state["velocity"] != velocity:
+                    events.append(
+                        (tick, channel, "VELOCITY", velocity)
+                    )
+                    state["velocity"] = velocity
 
     # return sequence string
     lines = [f"DacNoteEvent {song_name(filename)}[] = {{"]
 
-    for tick, _, channel, frequency, velocity, pwm in events:
-        lines.append(
-            f"    {{ {tick}, {channel}, "
-            f"{{ {frequency}, {velocity}, "
-            f"{{ {{ {pwm} }} }} }} }},"
-        )
+    # write events to header
+    event_index = 0
+    for tick in range(events[-1][0] + 1 if events else 0):
+        measure = tick // 16 + 1
+        beat = (tick % 16) // 4 + 1
+        sixteenth = tick % 4 + 1
+        help_string = f" // Measure: {measure}, Beat: {beat}: Sixteenth: {sixteenth}"
+
+        if event_index < len(events) and events[event_index][0] == tick:
+            while event_index < len(events) and events[event_index][0] == tick:
+                _, channel, effect, value = events[event_index]
+
+                lines.append(
+                    f"    {{ {tick:<8} , {channel:<8} , {effect:<12} , {value:<8} }}, {help_string}"
+                )
+
+                help_string = ""
+                event_index += 1
+        else:
+            lines.append(f"    {'':51}{help_string}")   
 
     lines.append("    SEQUENCE_SENTINEL")
     lines.append("};\n")
@@ -101,9 +165,6 @@ with open(HEADER_PATH, "w") as f:
     for filename in MIDI_FILES:
         f.write(f"// {filename}\n")
     f.write("\n")
-
-    f.write("// Sentinel for end of sequence\n")
-    f.write("#define SEQUENCE_SENTINEL { 0, 0, { 0, 0, { { 0 } } } }\n\n")
 
     for filename in MIDI_FILES:
         f.write(convert_sequence(filename))
