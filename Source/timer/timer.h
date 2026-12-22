@@ -22,7 +22,7 @@ typedef void (*TimerCallback)(void);
 // Initialize timer
 void TimerInit(
     uint8_t timerNum,
-    uint32_t timerPeriod,
+    uint32_t timerPeriod, // in us
     TimerType type,
     TimerCallback cback
 );

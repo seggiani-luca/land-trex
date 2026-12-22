@@ -7,6 +7,8 @@
 #include "lcd.h"
 #include "adc.h"
 #include "touch.h"
+#include "dac.h"
+#include "sequence.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag;
@@ -1083,7 +1085,8 @@ int main(void) {
     LcdInit();            // LCD initialization
     AdcInit();            // ADC initialization
     TouchInit();          // Touch panel initialization
-    
+   	DacInit();            // DAC initialization
+
     // Setup LCD and touch panel
     LcdClear(COLOR_WHITE);
     TouchCalibrate();
@@ -1092,7 +1095,7 @@ int main(void) {
     // Setup timer 0
     TimerInit(
         0,
-        10, // enough for ADC readings
+        10 * 1000, // enough for ADC readings
         TIMER_REPEAT,
         TimerCallback0
     );
@@ -1101,7 +1104,7 @@ int main(void) {
     // Setup timer 1
     TimerInit(
         1,
-        GAME_TICK_TIME,
+        GAME_TICK_TIME * 1000,
         TIMER_REPEAT,
         TimerCallback1
     );
@@ -1110,12 +1113,24 @@ int main(void) {
     // Setup timer 2
     TimerInit(
         2,
-        CLOCK_TICK,
+        CLOCK_TICK * 1000,
         TIMER_REPEAT,
         TimerCallback2
     );
     TimerEnable(2);
-    
+
+	// Setup timer 3 for DAC audio
+	TimerInit(
+		3,
+		(1000 * 1000) / DAC_SAMPLE_RATE,
+		TIMER_REPEAT,
+		DacSequenceCallback
+	);
+    TimerEnable(3);
+   
+	// Do test sequence
+	DacSetSequence(Test_Sequence);
+
     // Setup button callbacks
     RitSetInputCallback(StartButtonCallback, BUTTON_INT0, INPUT_PRESS);
     RitSetInputCallback(PauseButtonCallback, BUTTON_KEY1, INPUT_PRESS);

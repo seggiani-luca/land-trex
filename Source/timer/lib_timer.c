@@ -17,7 +17,7 @@ static int SelectTimer(int which, LPC_TIM_TypeDef** timer, uint32_t* irq) {
 
 // Gets control word per timer period
 uint32_t TimerPeriodWord(uint32_t period) {
-	uint32_t word = (TIMER_CORE_FREQ / 1000) * period - 1;
+	uint32_t word = (TIMER_CORE_FREQ / (1000 * 1000)) * period - 1;
     return word;
 }
 

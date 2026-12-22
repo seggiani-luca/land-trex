@@ -1131,25 +1131,25 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       182          0         32          0          0       2588   funct_led.o
-        26          0          0          0          2       1074   irq_adc.o
-       192          0          0          0          0       3977   irq_button.o
-       772          0          0          0        140       6608   irq_rit.o
-       124          0          0          0         16       1476   irq_timer.o
-      6336          0       5120          0          0      19589   lcd_lib.o
-        90          0          0          0          0       4143   lib_adc.o
-       120          0          0          0          0       4485   lib_button.o
-        98          0          0          0          0       2516   lib_joystick.o
-        38          0          0          0          0       2533   lib_led.o
-       140          0          0          0          0       4357   lib_rit.o
-       358         16          0          0          0       5507   lib_timer.o
-      5552        512        132        175        413      16953   main.o
-        56         22        204          0       8192       1004   startup_lpc17xx.o
-       398          8          0          4          0       1975   system_lpc17xx.o
-      2932         32          0         12         72      11974   touch.o
+       182          0         32          0          0       2580   funct_led.o
+        26          0          0          0          2       1066   irq_adc.o
+       192          0          0          0          0       3969   irq_button.o
+       772          0          0          0        140       6600   irq_rit.o
+       124          0          0          0         16       1468   irq_timer.o
+      6336          0       5120          0          0      19581   lcd_lib.o
+        90          0          0          0          0       4135   lib_adc.o
+       120          0          0          0          0       4477   lib_button.o
+        98          0          0          0          0       2508   lib_joystick.o
+        38          0          0          0          0       2525   lib_led.o
+       140          0          0          0          0       4349   lib_rit.o
+       358         16          0          0          0       5499   lib_timer.o
+      5552        512        132        175        413      16945   main.o
+        56         22        204          0       8192        988   startup_lpc17xx.o
+       398          8          0          4          0       1967   system_lpc17xx.o
+      2932         32          0         12         72      11966   touch.o
 
     ----------------------------------------------------------------------
-     17426        590       5536        196       8844      90759   Object Totals
+     17426        590       5536        196       8844      90623   Object Totals
          0          0         48          0          0          0   (incl. Generated)
         12          0          0          5          9          0   (incl. Padding)
 
@@ -1221,8 +1221,8 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     21880        894       5536        196       8940      92135   Grand Totals
-     21880        894       5536        196       8940      92135   ELF Image Totals
+     21880        894       5536        196       8940      91999   Grand Totals
+     21880        894       5536        196       8940      91999   ELF Image Totals
      21880        894       5536        196          0          0   ROM Totals
 
 ==============================================================================
